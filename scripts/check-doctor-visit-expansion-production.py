@@ -1,0 +1,122 @@
+"""Check the fictional doctor dialogue on a served static export or TEST_ORIGIN."""
+import functools
+import http.server
+import json
+import os
+import pathlib
+import threading
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = pathlib.Path.cwd()
+SOURCE = ROOT / 'src/data/realLifeSimulationsData.ts'
+LOCALES = ROOT / 'src/i18n/locales'
+OVERLAYS = ROOT / 'public/data/app-i18n/realLifeSimulationsData'
+SCENARIOS = json.loads(SOURCE.read_text().split('export const REAL_LIFE_SCENARIOS: SimulationScenario[] = ', 1)[1].strip().rstrip(';'))
+VISIT = next(item for item in SCENARIOS if item['id'] == 'sim-doctor-appointment')
+ARTIFACTS = pathlib.Path(os.environ.get('TEST_ARTIFACTS', '/downloads'))
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *_args):
+        pass
+
+
+def read_json(path):
+    return json.loads(path.read_text())
+
+
+def exercise(browser, origin, width, lang):
+    page = browser.new_page(viewport={'width': width, 'height': 1150}, reduced_motion='reduce')
+    page.route('**/api/**', lambda route: route.fulfill(status=503, json={'error': 'UI test'}))
+    page.route('**/henglish-api.hnz.workers.dev/**', lambda route: route.fulfill(status=503, json={'error': 'UI test'}))
+    terms = read_json(LOCALES / 'en.json') | read_json(LOCALES / f'{lang}.json')
+    overlay = {} if lang == 'ar' else read_json(OVERLAYS / 'en.json') | read_json(OVERLAYS / f'{lang}.json')
+    tag = 'live-' if origin.startswith('https:') else ''
+
+    def meaning(text):
+        return overlay.get(text, text)
+
+    def screenshot(stage):
+        page.screenshot(path=ARTIFACTS / f'henglish-{tag}doctor-expansion-{stage}-{width}-{lang}.png')
+
+    try:
+        page.goto(f'{origin}/real-life/?lang={lang}')
+        photo = page.get_by_role('img', name=terms['rle.topicPhoto'].replace('{title}', VISIT['title']), exact=True)
+        card = page.get_by_role('button').filter(has=photo)
+        expect(card.get_by_text(meaning(VISIT['descriptionAr']), exact=True)).to_be_visible()
+        expect(card).to_contain_text('4 ' + terms['rle.stops'])
+        card.scroll_into_view_if_needed()
+        photo.evaluate('(image) => image.decode()')
+        screenshot('card')
+        card.click()
+        panel = page.get_by_role('region', name=terms['rle.review.title'], exact=True)
+        for correct in [False, True]:
+            selected = []
+            for i, turn in enumerate(VISIT['turns']):
+                expect(page.get_by_text('"' + turn['textEn'] + '"', exact=True)).to_be_visible()
+                if meaning(turn['textAr']) != turn['textEn']:
+                    expect(page.get_by_text(meaning(turn['textAr']), exact=True)).to_be_visible()
+                else:
+                    expect(page.get_by_text(turn['textEn'], exact=True)).to_have_count(0)
+                expect(page.get_by_role('img', name=turn['speaker'], exact=True)).to_have_count(0)
+                expect(panel).to_have_count(0)
+                options = page.locator('button[lang="en"]')
+                expect(options).to_have_count(4)
+                next_label = 'rle.continueDialogue' if i < 3 else 'rle.finishScenario'
+                advance = page.get_by_role('button', name=terms[next_label], exact=True)
+                expect(advance).to_be_disabled()
+                chosen = next(answer for answer in turn['options'] if answer['isOptimal'] == correct)
+                selected.append(chosen)
+                options.filter(has_text=chosen['textEn']).click()
+                expect(advance).to_be_enabled()
+                expect(page.get_by_text(meaning(chosen['feedbackAr']), exact=True)).to_be_visible()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                if correct and i == 3:
+                    page.get_by_text('"' + turn['textEn'] + '"', exact=True).evaluate(
+                        '(e) => window.scrollTo({top: scrollY + e.getBoundingClientRect().top - 240, behavior: "instant"})'
+                    )
+                    screenshot('final')
+                advance.click()
+            expect(panel).to_be_visible()
+            review_buttons = panel.locator('button[aria-expanded]')
+            expect(review_buttons).to_have_count(4)
+            for i, turn in enumerate(VISIT['turns']):
+                review_buttons.nth(i).click()
+                expect(panel.get_by_text(turn['textEn'], exact=True)).to_be_visible()
+                expect(panel.get_by_text(selected[i]['textEn'], exact=True)).to_be_visible()
+                expect(panel.get_by_role('heading', name=terms['rle.review.model'], exact=True)).to_have_count(0 if correct else 1)
+                draft = panel.get_by_role('textbox', name=terms['rle.review.rewrite'], exact=True)
+                expect(draft).to_have_value('')
+                example = f'Example reply for fictional turn {i + 1}.'
+                draft.fill(example)
+                review_buttons.nth(i).click()
+                review_buttons.nth(i).click()
+                expect(draft).to_have_value(example)
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.get_by_role('button', name=terms['rle.replay'], exact=True).click()
+            expect(panel).to_have_count(0)
+        page.get_by_role('button', name=terms['rle.allScenarios'], exact=True).click()
+        card.click()
+        expect(panel).to_have_count(0)
+        expect(page.get_by_text('"' + VISIT['turns'][0]['textEn'] + '"', exact=True)).to_be_visible()
+        print(width, lang, 'photo, four turns, wrong/correct feedback, review drafts, replay, reentry, responsive layout: PASS', flush=True)
+    finally:
+        page.close()
+
+
+if __name__ == '__main__':
+    ARTIFACTS.mkdir(exist_ok=True, parents=True)
+    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(ROOT / 'out')))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        origin = os.environ.get('TEST_ORIGIN', f'http://127.0.0.1:{server.server_port}').rstrip('/')
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(executable_path='/opt/google/chrome/chrome', headless=True, args=['--no-sandbox'])
+            for width in [320, 390]:
+                for lang in os.environ.get('TEST_LANGS', 'en,ar').split(','):
+                    exercise(browser, origin, width, lang)
+            browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()

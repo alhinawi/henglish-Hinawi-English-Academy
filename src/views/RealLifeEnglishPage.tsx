@@ -4,7 +4,7 @@ import { ScenarioConversationReview } from '../components/ScenarioConversationRe
 import { ScenarioReplyPractice } from '../components/ScenarioReplyPractice';
 import { ScenarioVocabulary } from '../components/ScenarioVocabulary';
 import { LessonSpeechButton } from '../components/LessonSpeechButton';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { PageRoute } from '../types';
 import { 
   REAL_LIFE_SCENARIOS, 
@@ -12,6 +12,7 @@ import {
   SimulationTurn,
   DialogueOption 
 } from '../data/realLifeSimulationsData';
+import { ENGLISH_APP_TEXT_MAPS } from '../data/englishAppTextMaps';
 import { txText, useAppTextMap } from '../services/contentI18nService';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Interactive3DWorld } from '../components/Interactive3DWorld';
@@ -50,9 +51,13 @@ const SCENARIO_ICONS: Record<string, React.ComponentType<{ className?: string }>
 };
 
 export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavigate }) => {
-  const { t, dir } = useLanguage();
+  const { t, dir, lang } = useLanguage();
   useEffect(() => () => { stopSpeech(); }, []);
-  const appText = useAppTextMap('realLifeSimulationsData');
+  const localizedText = useAppTextMap('realLifeSimulationsData');
+  // New lessons are usable in English while the other language overlays catch up.
+  const appText = useMemo(() => lang === 'ar' || lang === 'en' ? localizedText : {
+    ...ENGLISH_APP_TEXT_MAPS.realLifeSimulationsData, ...localizedText,
+  }, [lang, localizedText]);
   const [selectedScenarioId, setSelectedScenarioId] = useState<string | null>(() => {
     try {
       const requested = sessionStorage.getItem('henglish-world-scenario');
@@ -263,6 +268,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
 
   /* ============ FOCUSED SIMULATION SCREEN: one conversation only ============ */
   const currentTurn: SimulationTurn = scenario.turns[currentTurnIdx] || scenario.turns[0];
+  const promptMeaning = txText(appText, currentTurn.textAr);
   const progressPct = Math.round(
     ((currentTurnIdx + (scenarioCompleted ? 1 : 0)) / scenario.turns.length) * 100
   );
@@ -328,16 +334,18 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
           <div className="p-2 sm:p-10 space-y-8">
             {/* Character Dialogue Bubble */}
             <div className="flex flex-col sm:flex-row items-start gap-2 sm:gap-4 p-2 sm:p-6 rounded-2xl bg-black/40 border border-white/10">
-              <img
+              {currentTurn.speakerAvatar ? <img
                 src={currentTurn.speakerAvatar}
-                alt={currentTurn.speaker}
+                alt=""
                 className="w-10 h-10 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-[#ffd166] shrink-0"
-              />
+              /> : <div aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-2xl border border-[#ffd166]/40 bg-[#ffd166]/10 text-[#ffd166] sm:size-16">
+                <Stethoscope className="size-5 sm:size-7" />
+              </div>}
               <div className="space-y-2 w-full flex-1 min-w-0">
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                  <div>
+                  <div dir="ltr" lang="en" className="flex flex-wrap items-baseline gap-x-1.5">
                     <span className="text-sm font-black text-white">{currentTurn.speaker}</span>
-                    <span className="text-xs text-[#b9b6d5] mr-2">({currentTurn.speakerRole})</span>
+                    <span className="text-xs text-[#b9b6d5]">({currentTurn.speakerRole})</span>
                   </div>
 
                   <LessonSpeechButton key={currentTurn.id} text={currentTurn.textEn} label={t('rle.playAudio')} className="min-h-11 min-w-11 p-2 rounded-xl bg-white/10 hover:bg-[#ffd166] text-[#ffd166] hover:text-[#0c0b20] transition-colors cursor-pointer flex items-center gap-1 text-xs font-bold" />
@@ -346,9 +354,9 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
                 <p className="text-left font-sans text-base sm:text-lg font-bold text-white leading-relaxed" dir="ltr" lang="en">
                   "{currentTurn.textEn}"
                 </p>
-                <p className="text-xs sm:text-sm text-[#dedbf4]">
-                  {txText(appText, currentTurn.textAr)}
-                </p>
+                {promptMeaning !== currentTurn.textEn && <p className="text-xs sm:text-sm text-[#dedbf4]">
+                  {promptMeaning}
+                </p>}
               </div>
             </div>
 
@@ -370,6 +378,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
               <div className="space-y-2.5">
                 {currentTurn.options.map((opt, optIdx) => {
                   const isChosen = selectedOption === opt;
+                  const optionMeaning = txText(appText, opt.textAr);
 
                   return (
                     <div key={optIdx} className="space-y-1.5">
@@ -388,7 +397,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
                       >
                         <div className="flex-1 space-y-1 text-left min-w-0 break-words" dir="ltr">
                           <div dir="ltr" lang="en">{opt.textEn}</div>
-                          <div className="text-xs text-[#b9b6d5] text-start font-sans font-normal" dir={dir}>{txText(appText, opt.textAr)}</div>
+                          {optionMeaning !== opt.textEn && <div className="text-xs text-[#b9b6d5] text-start font-sans font-normal" dir={dir}>{optionMeaning}</div>}
                         </div>
 
                         {isChosen && (
