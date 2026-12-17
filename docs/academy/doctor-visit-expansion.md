@@ -2,7 +2,7 @@
 
 The fictional B1 doctor visit grows from one turn to four. Learners describe symptoms, explain a time-of-day pattern, compare a change since the start, and ask for the meaning of an unfamiliar phrase. This is language practice only. The dialogue does not diagnose conditions or tell learners what treatment to take.
 
-Each turn has four replies and one best answer, with its position rotated. Partial-credit replies explain the detail that is missing. The existing clinic photo, optional reply writing, end-of-dialogue review, replay, and reward configuration remain. A stethoscope icon replaces the unrelated portrait in the doctor dialogue.
+Each turn has four replies and one best answer, with its position rotated. Partial-credit replies explain the detail that is missing. A consultation illustration shows the doctor listening, with both faces visible in the card. The glossary uses phrases from this dialogue. Reply writing, end-of-dialogue review, replay, and reward are unchanged. A stethoscope icon replaces the unrelated portrait.
 
 New copy is authored in Egyptian Arabic and has English and German overlays. Other languages keep their existing translations; new copy without an overlay falls back to English rather than Arabic. An identical translation is not repeated beneath an English prompt or answer.
 

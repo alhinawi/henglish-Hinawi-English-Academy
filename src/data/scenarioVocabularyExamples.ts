@@ -10,10 +10,7 @@ export const SCENARIO_VOCABULARY_EXAMPLES: Record<string,string> = {
   "Allergic to": "I am allergic to nuts. Could you check the ingredients?",
   "Could we have the bill?": "Could we have the bill when you have a moment, please?",
   "Sparkling or still water": "Would you prefer sparkling or still water with your meal?",
-  "Symptoms": "Could I describe my symptoms before you ask your questions?",
-  "Severe headache": "I have a severe headache and would like to speak to a doctor.",
   "Prescription": "Could you explain what this prescription says?",
-  "Dizziness / Drowsy": "I feel dizzy rather than drowsy. How can I explain the difference?",
   "Side effects": "Could you explain which side effects I should ask the pharmacist about?",
   "Accomplishment": "My biggest accomplishment was helping the team finish a difficult project.",
   "Cross-functional team": "I worked with a cross-functional team of designers and engineers.",
@@ -37,5 +34,11 @@ export const SCENARIO_VOCABULARY_EXAMPLES: Record<string,string> = {
   "Price": "Could you confirm the price before I decide?",
   "Aisle": "Which aisle has the rice?",
   "Receipt": "Could I have a receipt, please?",
-  "Checkout": "Is this checkout open?"
+  "Checkout": "Is this checkout open?",
+  "Throbbing headache": "I woke up with a throbbing headache.",
+  "Fever": "The fever started on Tuesday.",
+  "Gets worse": "The headache gets worse in the morning.",
+  "Eases": "The pain usually eases after lunch.",
+  "Has changed": "The pattern of my headaches has changed since last week.",
+  "Follow-up appointment": "Could you tell me what a follow-up appointment is?"
 };

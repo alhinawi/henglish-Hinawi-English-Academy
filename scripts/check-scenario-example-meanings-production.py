@@ -17,6 +17,6 @@ try:
     page.get_by_role('button',name=t['rle.recall.start'],exact=True).click();expect(cards.get_by_text(t['rle.exampleMeaning.title'],exact=True)).to_have_count(0);cards.first.get_by_role('button',name=t['rle.recall.reveal'],exact=True).click();cards.first.get_by_text(t['rle.vocabExample.title'],exact=True).click();hintDetails=cards.first.locator('details').filter(has=page.get_by_text(t['rle.exampleMeaning.title'],exact=True)).last;assert not hintDetails.evaluate('(el)=>el.open');hintDetails.locator('summary').click();expect(cards.first.get_by_label(t['rle.vocabDraft.label'],exact=True)).to_have_value('My own sentence')
     if scenario==data[0]:hintDetails.evaluate('(el)=>window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-140,behavior:"instant"})');page.screenshot(path=f'/downloads/henglish-{prefix}scenario-example-meanings-{lang}.png')
     page.get_by_role('button',name=t['rle.allScenarios'],exact=True).click()
-   print(lang,'all9scenarios38EgyptianArabicmeanings,closednesteddefault,Arabiclanguage/direction,recallgate/reset,draft/audio-preserved,390px PASS; noactualaudio');page.close()
+   print(lang,'all9scenariosEgyptianArabicmeanings,closednesteddefault,Arabiclanguage/direction,recallgate/reset,draft/audio-preserved,390px PASS; noactualaudio');page.close()
   b.close()
 finally:server.shutdown();server.server_close()

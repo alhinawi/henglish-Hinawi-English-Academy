@@ -357,33 +357,32 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
     "level": "B1",
     "locationName": "St. Mary Medical Center",
     "locationIcon": "",
-    "backdropImage": "/images/reallife/sim-doctor-appointment.webp",
+    "backdropImage": "/images/reallife/doctor-history-taking.webp",
     "descriptionAr": "زيارة خيالية في 4 خطوات: احكي عن الأعراض، وضّح إمتى بتزيد، قول إيه اللي اتغيّر، واسأل عن اللي مش واضح. ده تدريب على الإنجليزي، مش نصيحة طبية.",
     "keyVocabulary": [
       {
-        "en": "Symptoms",
-        "ar": "الأعراض المرضية",
-        "phonetic": "/ˈsɪmptəmz/"
+        "en": "Throbbing headache",
+        "ar": "صداع نابض"
       },
       {
-        "en": "Severe headache",
-        "ar": "صداع حاد ومؤلم",
-        "phonetic": "/sɪˈvɪər ˈhedeɪk/"
+        "en": "Fever",
+        "ar": "سخونية"
       },
       {
-        "en": "Prescription",
-        "ar": "روشتة أو وصفة طبية",
-        "phonetic": "/prɪˈskrɪpʃn/"
+        "en": "Gets worse",
+        "ar": "بيزيد أو بيبقى أشدّ"
       },
       {
-        "en": "Dizziness / Drowsy",
-        "ar": "دوار وشعور بالنعاس",
-        "phonetic": "/ˈdɪzinəs/"
+        "en": "Eases",
+        "ar": "بيخفّ شوية"
       },
       {
-        "en": "Side effects",
-        "ar": "الآثار والآثار الجانبية للدواء",
-        "phonetic": "/saɪd ɪˈfekts/"
+        "en": "Has changed",
+        "ar": "اتغيّر"
+      },
+      {
+        "en": "Follow-up appointment",
+        "ar": "زيارة متابعة"
       }
     ],
     "rewardXp": 150,
@@ -393,7 +392,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
         "speaker": "Dr. Emily Watson",
         "speakerRole": "General Practitioner",
         "textEn": "Hello there, please take a seat. What seems to be the problem today?",
-        "textAr": "مرحباً بك، تفضل بالجلوس من فضلك. ما هي المشكلة أو الأعراض التي تشعر بها اليوم؟",
+        "textAr": "أهلاً بيك، اتفضل اقعد. إيه المشكلة اللي جايباك النهاردة؟",
         "grammarTipAr": "لو الصداع مستمر من الثلاثاء، ممكن تقول: \"I have had a headache since Tuesday\". ولو بتوصف أعراض متكررة خلال الفترة، ممكن تستخدم صيغة مستمرة. الزمن حسب المعنى، مش قاعدة واحدة لكل الأعراض.",
         "expectedKeywordsForFreeText": [
           "headache",
@@ -412,7 +411,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
           },
           {
             "textEn": "Doctor, I have been experiencing a severe throbbing headache and fever for the past three days.",
-            "textAr": "دكتورة، أعاني من صداع نابض حاد وارتفاع في درجة الحرارة طوال الأيام الثلاثة الماضية.",
+            "textAr": "دكتورة، عندي صداع نابض شديد وسخونية من 3 أيام.",
             "isOptimal": true,
             "score": 10,
             "feedbackAr": "وصف طبي رائع ودقيق باستخدام المضارع التام المستمر (have been experiencing)."
@@ -464,7 +463,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
           },
           {
             "textEn": "It is usually worse in the morning and eases a little by the afternoon.",
-            "textAr": "غالبًا الصداع بيزيد الصبح وبيخفّ شوية مع دخول بعد الضهر.",
+            "textAr": "غالبًا الصداع بيزيد الصبح وبعد الضهر بيخفّ شوية.",
             "isOptimal": true,
             "score": 10,
             "feedbackAr": "كده حدّدت إمتى الصداع بيزيد، ووضّحت إنه بيخف بعد الضهر من غير ما تقول إنه بيروح خالص."
@@ -475,8 +474,8 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
         "id": "doc-turn-3",
         "speaker": "Dr. Emily Watson",
         "speakerRole": "General Practitioner",
-        "textEn": "Has your fever changed since it started?",
-        "textAr": "السخونية اتغيّرت من ساعة ما بدأت؟",
+        "textEn": "What has changed about your fever since it started?",
+        "textAr": "إيه اللي اتغيّر في السخونية من ساعة ما بدأت؟",
         "grammarTipAr": "قارن البداية بدلوقتي: \"It was higher on the first day\" وبعدين \"it has been lower since then\". الأولى عن وقت خلص، والتانية عن الفترة من وقتها لحد دلوقتي.",
         "options": [
           {
@@ -526,7 +525,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
           },
           {
             "textEn": "Could you say \"follow-up\" again, please?",
-            "textAr": "ممكن تقولي كلمة المتابعة تاني، من فضلك؟",
+            "textAr": "ممكن تقولي «زيارة متابعة» تاني، من فضلك؟",
             "isOptimal": false,
             "score": 3,
             "feedbackAr": "ده طلب تكرار. لو سمعت الكلمة بس مش فاهم معناها، اطلب شرحها."
@@ -1188,7 +1187,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
       },
       {
         "en": "Side effects",
-        "ar": "الأعراض الجانبية",
+        "ar": "الآثار الجانبية للدواء",
         "phonetic": "/saɪd ɪˈfekts/"
       },
       {

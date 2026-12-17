@@ -40,6 +40,8 @@ interface RealLifeEnglishPageProps {
   onNavigate: (route: PageRoute, lessonId?: string) => void;
 }
 
+const DOCTOR_VISIT_ID = 'sim-doctor-appointment';
+
 const SCENARIO_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   'sim-airport-checkin': Plane,
   'sim-restaurant-ordering': UtensilsCrossed,
@@ -238,7 +240,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
                 onClick={() => handleSelectScenario(sc.id)}
                 className="group overflow-hidden rounded-2xl border text-start transition-colors cursor-pointer flex flex-col glass-panel border-white/10 hover:border-[#ffd166]/60 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-cyan-200"
               >
-                <img src={sc.backdropImage} alt={t('rle.topicPhoto').replace('{title}', sc.title)} loading="lazy" className="h-40 w-full object-cover" />
+                <img src={sc.backdropImage} alt={t('rle.topicPhoto').replace('{title}', sc.title)} loading="lazy" className={`w-full object-cover ${sc.id === DOCTOR_VISIT_ID ? 'aspect-[3/2] sm:aspect-auto sm:h-40' : 'h-40'}`} />
                 <div className="flex grow flex-col justify-between gap-4 px-2 py-5 sm:px-5">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -267,8 +269,11 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
   }
 
   /* ============ FOCUSED SIMULATION SCREEN: one conversation only ============ */
+  const isDoctorVisit = scenario.id === DOCTOR_VISIT_ID;
   const currentTurn: SimulationTurn = scenario.turns[currentTurnIdx] || scenario.turns[0];
   const promptMeaning = txText(appText, currentTurn.textAr);
+  const translationLanguage = (source: string, meaning: string) =>
+    lang !== 'ar' && ENGLISH_APP_TEXT_MAPS.realLifeSimulationsData[source] === meaning ? 'en' : lang;
   const progressPct = Math.round(
     ((currentTurnIdx + (scenarioCompleted ? 1 : 0)) / scenario.turns.length) * 100
   );
@@ -277,18 +282,18 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
     <div className="space-y-6 pb-16 text-start max-w-3xl mx-auto" dir={dir}>
 
       {/* Focused top bar: back to list + progress */}
-      <div className="sticky top-0 z-30 -mx-2 px-2 py-3 bg-[#0c0b20]/95 backdrop-blur-md border-b border-white/10">
+      <div className="sticky top-20 z-30 -mx-2 px-2 py-3 bg-[#0c0b20]/95 backdrop-blur-md border-b border-white/10">
         <div className="flex items-center gap-3">
           <button
             onClick={handleBackToList}
             className="shrink-0 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5"
           >
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight aria-hidden="true" className={`w-4 h-4 ${dir === 'ltr' ? 'rotate-180' : ''}`} />
             <span>{t('rle.allScenarios')}</span>
           </button>
 
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-black text-white truncate">{txText(appText, scenario.titleAr)}</h1>
+            <h1 className="text-sm font-black leading-snug text-white [overflow-wrap:anywhere]">{txText(appText, scenario.titleAr)}</h1>
             <div className="text-[10px] font-mono text-[#b9b6d5]" dir="ltr">
               {scenarioCompleted ? scenario.turns.length : currentTurnIdx + 1} / {scenario.turns.length}
             </div>
@@ -310,22 +315,22 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
       {!scenarioCompleted ? (
         <section className="glass-panel rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
           {/* Backdrop Visual Environment */}
-          <div className="relative h-40 sm:h-56 w-full overflow-hidden">
+          <div className={`relative w-full overflow-hidden ${isDoctorVisit ? '' : 'h-40 sm:h-56'}`}>
             <img
               src={scenario.backdropImage}
-              alt={txText(appText, scenario.locationName)}
-              className="w-full h-full object-cover filter brightness-[0.35]"
+              alt={isDoctorVisit ? t('rle.topicPhoto').replace('{title}', scenario.title) : txText(appText, scenario.locationName)}
+              className={`w-full object-cover ${isDoctorVisit ? 'aspect-[3/2] sm:aspect-video object-[50%_38%]' : 'h-full brightness-[0.35]'}`}
             />
-            <div className="absolute inset-0 bg-linear-to-t from-[#0c0b20] via-[#0c0b20]/60 to-transparent" />
+            {!isDoctorVisit && <div className="absolute inset-0 bg-linear-to-t from-[#0c0b20] via-[#0c0b20]/60 to-transparent" />}
 
-            <div className="absolute top-4 right-4 flex items-center gap-2">
+            <div className={`flex items-center gap-2 ${isDoctorVisit ? 'mt-4 px-4' : 'absolute top-4 right-4'}`}>
               <span className="px-3.5 py-1.5 rounded-full text-xs font-black bg-[#ffd166] text-[#0c0b20] shadow-lg flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>{txText(appText, scenario.locationName)}</span>
               </span>
             </div>
 
-            <div className="absolute bottom-4 right-6 left-6">
+            <div className={isDoctorVisit ? 'px-4 pb-2 pt-3' : 'absolute bottom-4 right-6 left-6'}>
               <span className="text-xs text-[#ffd166] font-bold">{t('rle.scene')} {currentTurnIdx + 1} {t('rle.of')} {scenario.turns.length}</span>
               <h2 className="text-xl sm:text-2xl font-black text-white">{txText(appText, scenario.titleAr)}</h2>
             </div>
@@ -354,7 +359,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
                 <p className="text-left font-sans text-base sm:text-lg font-bold text-white leading-relaxed" dir="ltr" lang="en">
                   "{currentTurn.textEn}"
                 </p>
-                {promptMeaning !== currentTurn.textEn && <p className="text-xs sm:text-sm text-[#dedbf4]">
+                {promptMeaning !== currentTurn.textEn && <p lang={translationLanguage(currentTurn.textAr, promptMeaning)} className="text-xs sm:text-sm text-[#dedbf4]">
                   {promptMeaning}
                 </p>}
               </div>
@@ -385,7 +390,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
                       <button
                         onClick={() => handleChooseOption(opt)}
                         disabled={selectedOption !== null}
-                        dir="ltr"
+                        dir={dir}
                         lang="en"
                         className={`w-full min-h-11 px-2 py-4 sm:p-4 rounded-xl border text-left font-sans text-sm sm:text-base font-semibold transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                           isChosen
@@ -397,13 +402,13 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
                       >
                         <div className="flex-1 space-y-1 text-left min-w-0 break-words" dir="ltr">
                           <div dir="ltr" lang="en">{opt.textEn}</div>
-                          {optionMeaning !== opt.textEn && <div className="text-xs text-[#b9b6d5] text-start font-sans font-normal" dir={dir}>{optionMeaning}</div>}
+                          {optionMeaning !== opt.textEn && <div className="text-xs text-[#b9b6d5] text-start font-sans font-normal" dir={dir} lang={translationLanguage(opt.textAr, optionMeaning)}>{optionMeaning}</div>}
                         </div>
 
                         {isChosen && (
                           opt.isOptimal 
-                            ? <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                            : <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />
+                            ? <CheckCircle2 data-answer-marker="correct" aria-hidden="true" className="w-5 h-5 text-emerald-400 shrink-0" />
+                            : <AlertTriangle data-answer-marker="incorrect" aria-hidden="true" className="w-5 h-5 text-amber-400 shrink-0" />
                         )}
                       </button>
 
