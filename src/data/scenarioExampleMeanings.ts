@@ -10,10 +10,7 @@ export const SCENARIO_EXAMPLE_MEANINGS: Record<string,string> = {
   "Allergic to": "عندي حساسية من المكسرات. ممكن تراجع المكونات؟",
   "Could we have the bill?": "ممكن الحساب لما يكون عندك وقت، لو سمحت؟",
   "Sparkling or still water": "تحب مياه غازية ولا مياه عادية مع الأكل؟",
-  "Symptoms": "ممكن أوصف الأعراض اللي عندي قبل ما تسألني أسئلتك؟",
-  "Severe headache": "عندي صداع شديد وعايز أتكلم مع دكتور.",
   "Prescription": "ممكن تشرح لي المكتوب في الروشتة دي؟",
-  "Dizziness / Drowsy": "أنا حاسس بدوخة مش نعاس. أشرح الفرق إزاي؟",
   "Side effects": "ممكن توضح لي أنهي آثار جانبية أسأل الصيدلي عنها؟",
   "Accomplishment": "أكبر إنجاز ليا كان إني ساعدت الفريق يخلّص مشروع صعب.",
   "Cross-functional team": "اشتغلت مع فريق بيضم تخصصات مختلفة من مصممين ومهندسين.",
@@ -37,5 +34,11 @@ export const SCENARIO_EXAMPLE_MEANINGS: Record<string,string> = {
   "Price": "ممكن تأكد لي السعر قبل ما أقرر؟",
   "Aisle": "أنهي ممر فيه الرز؟",
   "Receipt": "ممكن إيصال، لو سمحت؟",
-  "Checkout": "الكاشير ده شغال؟"
+  "Checkout": "الكاشير ده شغال؟",
+  "Throbbing headache": "صحيت من النوم وعندي صداع نابض.",
+  "Fever": "السخونية بدأت يوم التلات.",
+  "Gets worse": "الصداع بيزيد الصبح.",
+  "Eases": "الألم غالبًا بيخفّ شوية بعد الغدا.",
+  "Has changed": "مواعيد الصداع عندي اتغيّرت من الأسبوع اللي فات.",
+  "Follow-up appointment": "ممكن توضّحي يعني إيه زيارة متابعة؟"
 };

@@ -13,7 +13,7 @@ export interface SimulationTurn {
   id: string;
   speaker: string;
   speakerRole: string;
-  speakerAvatar: string;
+  speakerAvatar?: string;
   textEn: string;
   textAr: string;
   options: DialogueOption[];
@@ -351,39 +351,38 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
   {
     "id": "sim-doctor-appointment",
     "title": "Describing Symptoms to a Doctor",
-    "titleAr": "شرح الأعراض المرضية للطبيب والصيدلي",
+    "titleAr": "وصف الأعراض في زيارة للدكتورة",
     "category": "healthcare",
     "categoryAr": "الرعاية الصحية والعيادات",
     "level": "B1",
     "locationName": "St. Mary Medical Center",
     "locationIcon": "",
-    "backdropImage": "/images/reallife/sim-doctor-appointment.webp",
-    "descriptionAr": "كيف تصف للطبيب بدقة ألم الرأس، الحمى، مدة استمرار التعب، ومواضع الشعور بالدوار.",
+    "backdropImage": "/images/reallife/doctor-history-taking.webp",
+    "descriptionAr": "زيارة خيالية في 4 خطوات: احكي عن الأعراض، وضّح إمتى بتزيد، قول إيه اللي اتغيّر، واسأل عن اللي مش واضح. ده تدريب على الإنجليزي، مش نصيحة طبية.",
     "keyVocabulary": [
       {
-        "en": "Symptoms",
-        "ar": "الأعراض المرضية",
-        "phonetic": "/ˈsɪmptəmz/"
+        "en": "Throbbing headache",
+        "ar": "صداع نابض"
       },
       {
-        "en": "Severe headache",
-        "ar": "صداع حاد ومؤلم",
-        "phonetic": "/sɪˈvɪər ˈhedeɪk/"
+        "en": "Fever",
+        "ar": "سخونية"
       },
       {
-        "en": "Prescription",
-        "ar": "روشتة أو وصفة طبية",
-        "phonetic": "/prɪˈskrɪpʃn/"
+        "en": "Gets worse",
+        "ar": "بيزيد أو بيبقى أشدّ"
       },
       {
-        "en": "Dizziness / Drowsy",
-        "ar": "دوار وشعور بالنعاس",
-        "phonetic": "/ˈdɪzinəs/"
+        "en": "Eases",
+        "ar": "بيخفّ شوية"
       },
       {
-        "en": "Side effects",
-        "ar": "الآثار والآثار الجانبية للدواء",
-        "phonetic": "/saɪd ɪˈfekts/"
+        "en": "Has changed",
+        "ar": "اتغيّر"
+      },
+      {
+        "en": "Follow-up appointment",
+        "ar": "زيارة متابعة"
       }
     ],
     "rewardXp": 150,
@@ -392,9 +391,8 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
         "id": "doc-turn-1",
         "speaker": "Dr. Emily Watson",
         "speakerRole": "General Practitioner",
-        "speakerAvatar": "/images/reallife/rl-avatar.webp",
         "textEn": "Hello there, please take a seat. What seems to be the problem today?",
-        "textAr": "مرحباً بك، تفضل بالجلوس من فضلك. ما هي المشكلة أو الأعراض التي تشعر بها اليوم؟",
+        "textAr": "أهلاً بيك، اتفضل اقعد. إيه المشكلة اللي جايباك النهاردة؟",
         "grammarTipAr": "لو الصداع مستمر من الثلاثاء، ممكن تقول: \"I have had a headache since Tuesday\". ولو بتوصف أعراض متكررة خلال الفترة، ممكن تستخدم صيغة مستمرة. الزمن حسب المعنى، مش قاعدة واحدة لكل الأعراض.",
         "expectedKeywordsForFreeText": [
           "headache",
@@ -413,7 +411,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
           },
           {
             "textEn": "Doctor, I have been experiencing a severe throbbing headache and fever for the past three days.",
-            "textAr": "دكتورة، أعاني من صداع نابض حاد وارتفاع في درجة الحرارة طوال الأيام الثلاثة الماضية.",
+            "textAr": "دكتورة، عندي صداع نابض شديد وسخونية من 3 أيام.",
             "isOptimal": true,
             "score": 10,
             "feedbackAr": "وصف طبي رائع ودقيق باستخدام المضارع التام المستمر (have been experiencing)."
@@ -431,6 +429,120 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
             "isOptimal": false,
             "score": 0,
             "feedbackAr": "الطبيب بيسأل عن الأعراض، مش حجز السفر."
+          }
+        ]
+      },
+      {
+        "id": "doc-turn-2",
+        "speaker": "Dr. Emily Watson",
+        "speakerRole": "General Practitioner",
+        "textEn": "Is the headache worse at a particular time of day?",
+        "textAr": "الصداع بيزيد في وقت معيّن من اليوم؟",
+        "grammarTipAr": "استخدم \"in the morning\" علشان تقول إمتى الصداع بيزيد. وكلمة \"usually\" بتبيّن إن ده اللي بيحصل في العادة، مش كل يوم بالضرورة.",
+        "options": [
+          {
+            "textEn": "It started three days ago.",
+            "textAr": "الصداع بدأ من 3 أيام.",
+            "isOptimal": false,
+            "score": 0,
+            "feedbackAr": "دي بداية الصداع، لكن السؤال عن وقت زيادته خلال اليوم."
+          },
+          {
+            "textEn": "Yes, it gets worse sometimes.",
+            "textAr": "أيوه، ساعات الصداع بيزيد.",
+            "isOptimal": false,
+            "score": 3,
+            "feedbackAr": "الرد مفهوم، بس حدّد الوقت بدل ما تكتفي بإنه بيزيد ساعات."
+          },
+          {
+            "textEn": "I still have a fever too.",
+            "textAr": "لسه عندي سخونية كمان.",
+            "isOptimal": false,
+            "score": 0,
+            "feedbackAr": "دي معلومة عن السخونية؛ السؤال دلوقتي عن وقت زيادة الصداع."
+          },
+          {
+            "textEn": "It is usually worse in the morning and eases a little by the afternoon.",
+            "textAr": "غالبًا الصداع بيزيد الصبح وبعد الضهر بيخفّ شوية.",
+            "isOptimal": true,
+            "score": 10,
+            "feedbackAr": "كده حدّدت إمتى الصداع بيزيد، ووضّحت إنه بيخف بعد الضهر من غير ما تقول إنه بيروح خالص."
+          }
+        ]
+      },
+      {
+        "id": "doc-turn-3",
+        "speaker": "Dr. Emily Watson",
+        "speakerRole": "General Practitioner",
+        "textEn": "What has changed about your fever since it started?",
+        "textAr": "إيه اللي اتغيّر في السخونية من ساعة ما بدأت؟",
+        "grammarTipAr": "قارن البداية بدلوقتي: \"It was higher on the first day\" وبعدين \"it has been lower since then\". الأولى عن وقت خلص، والتانية عن الفترة من وقتها لحد دلوقتي.",
+        "options": [
+          {
+            "textEn": "It was higher on the first day, and it has been lower since then.",
+            "textAr": "السخونية كانت أعلى أول يوم، ومن ساعتها وهي أقل.",
+            "isOptimal": true,
+            "score": 10,
+            "feedbackAr": "مظبوط: قارنت أول يوم بباقي الفترة ووضّحت التغيير."
+          },
+          {
+            "textEn": "I first noticed it three days ago.",
+            "textAr": "لاحظت السخونية أول مرة من 3 أيام.",
+            "isOptimal": false,
+            "score": 0,
+            "feedbackAr": "ده توقيت البداية، مش وصف للتغيير بعدها."
+          },
+          {
+            "textEn": "Yes, it is different now.",
+            "textAr": "أيوه، السخونية مختلفة دلوقتي.",
+            "isOptimal": false,
+            "score": 3,
+            "feedbackAr": "قلت إن فيه تغيير، لكن قول كمان التغيير كان إيه."
+          },
+          {
+            "textEn": "The headache gets worse in the morning.",
+            "textAr": "الصداع بيزيد الصبح.",
+            "isOptimal": false,
+            "score": 0,
+            "feedbackAr": "الرد عن الصداع؛ الدكتورة بتسأل دلوقتي عن السخونية."
+          }
+        ]
+      },
+      {
+        "id": "doc-turn-4",
+        "speaker": "Dr. Emily Watson",
+        "speakerRole": "General Practitioner",
+        "textEn": "You look unsure. Would you like me to explain what I mean by a follow-up appointment?",
+        "textAr": "شكلك مش متأكد. تحب أوضّح قصدي إيه بزيارة متابعة؟",
+        "grammarTipAr": "لو فهمت الكلمة نفسها بس مش المعنى، اسأل \"Could you explain what you mean by...?\". الطلب ده مختلف عن إنك تطلب من الشخص يكرر نفس الكلمة.",
+        "options": [
+          {
+            "textEn": "Yes, I understand. Thank you.",
+            "textAr": "أيوه، فهمت. شكرًا.",
+            "isOptimal": false,
+            "score": 0,
+            "feedbackAr": "لو المعنى مش واضح ليك، متقولش إنك فهمت. اسأل عن المقصود."
+          },
+          {
+            "textEn": "Could you say \"follow-up\" again, please?",
+            "textAr": "ممكن تقولي «زيارة متابعة» تاني، من فضلك؟",
+            "isOptimal": false,
+            "score": 3,
+            "feedbackAr": "ده طلب تكرار. لو سمعت الكلمة بس مش فاهم معناها، اطلب شرحها."
+          },
+          {
+            "textEn": "I am not sure. Could you explain what you mean by a follow-up appointment?",
+            "textAr": "مش متأكد. ممكن توضّحي تقصدي إيه بزيارة متابعة؟",
+            "isOptimal": true,
+            "score": 10,
+            "feedbackAr": "رد واضح ومهذب: قلت إنك مش متأكد وسألت عن معنى التعبير بالتحديد."
+          },
+          {
+            "textEn": "My headache started three days ago.",
+            "textAr": "الصداع بدأ عندي من 3 أيام.",
+            "isOptimal": false,
+            "score": 0,
+            "feedbackAr": "دي معلومة اتقالت قبل كده، ومش بتوضّح فهمك لمعنى زيارة متابعة."
           }
         ]
       }
@@ -1075,7 +1187,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
       },
       {
         "en": "Side effects",
-        "ar": "الأعراض الجانبية",
+        "ar": "الآثار الجانبية للدواء",
         "phonetic": "/saɪd ɪˈfekts/"
       },
       {
