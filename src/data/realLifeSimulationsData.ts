@@ -231,7 +231,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
     "keyVocabulary": [
       {
         "en": "Appetizer / Starter",
-        "ar": "المقبلات والوجبة التمهيدية",
+        "ar": "المقبلات (الطبق اللي بتبدأ بيه)",
         "phonetic": "/ˈæpɪtaɪzər/"
       },
       {
@@ -241,17 +241,17 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
       },
       {
         "en": "Allergic to",
-        "ar": "لدي حساسية من",
+        "ar": "عندي حساسية من",
         "phonetic": "/əˈlɜːrdʒɪk tuː/"
       },
       {
         "en": "Could we have the bill?",
-        "ar": "هل يمكننا الحصول على الحساب من فضلك؟",
+        "ar": "ممكن الحساب، لو سمحت؟",
         "phonetic": "/bɪl/"
       },
       {
         "en": "Sparkling or still water",
-        "ar": "مياه غازية أم مياه طبيعية عادية",
+        "ar": "مياه فوارة ولا مياه عادية؟",
         "phonetic": "/ˈspɑːrklɪŋ/"
       }
     ],

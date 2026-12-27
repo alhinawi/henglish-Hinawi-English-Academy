@@ -39,7 +39,7 @@ assert.equal(new Set(restaurant.turns.map(turn => turn.speaker)).size, 1);
 assert.equal(restaurant.turns[0].speaker, 'Marco Rossi');
 
 // Arabic copy is Egyptian colloquial, not formal standard Arabic.
-const arabic = [restaurant.descriptionAr, ...restaurant.turns.flatMap(turn => [turn.textAr, turn.grammarTipAr, ...turn.options.flatMap(option => [option.textAr, option.feedbackAr])])];
+const arabic = [restaurant.descriptionAr, ...restaurant.keyVocabulary.map(term => term.ar), ...restaurant.turns.flatMap(turn => [turn.textAr, turn.grammarTipAr, ...turn.options.flatMap(option => [option.textAr, option.feedbackAr])])];
 for (const text of arabic) {
   for (const formal of ['لدي', 'أريد', 'ليس', 'هل ', 'إن لم', 'يمكنك أن', 'أرجو أن', 'قم ب']) {
     assert(!text.includes(formal), `formal Arabic "${formal}" in: ${text}`);
