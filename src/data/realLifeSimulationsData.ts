@@ -31,6 +31,8 @@ export interface SimulationScenario {
   locationName: string;
   locationIcon: string;
   backdropImage: string;
+  // Optional dialogue-matched photo shown in full instead of the dimmed backdrop.
+  topicPhoto?: string;
   descriptionAr: string;
   keyVocabulary: { en: string; ar: string; phonetic?: string }[];
   turns: SimulationTurn[];
@@ -215,17 +217,17 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
       }
     ]
   },
-  {
+      {
     "id": "sim-restaurant-ordering",
     "title": "Ordering at a Fine Dining Restaurant",
     "titleAr": "طلب الطعام وحجز الطاولة في مطعم راقٍ",
     "category": "hospitality",
     "categoryAr": "الضيافة والمطاعم",
     "level": "B1",
-    "locationName": "The Ivy Restaurant - London",
+    "locationName": "The Willow Room - London",
     "locationIcon": "",
-    "backdropImage": "/images/reallife/sim-restaurant-ordering.webp",
-    "descriptionAr": "مواقف حقيقية في المطعم: حجز الطاولة، السؤال عن مكونات الطبق، طلب الفاتورة، وتقديم ملاحظة لبقة.",
+    "backdropImage": "/images/reallife/restaurant-order-taking.webp",
+    "descriptionAr": "أربع محطات في مطعم راقٍ: تأكيد الحجز، طلب المشروب، طلب المقبل والطبق الرئيسي مع ذكر الحساسية، وبعد كده الفاتورة وملاحظة لبقة. تدريب على الإنجليزي في موقف حقيقي.",
     "keyVocabulary": [
       {
         "en": "Appetizer / Starter",
@@ -259,9 +261,9 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
         "id": "rest-turn-1",
         "speaker": "Marco Rossi",
         "speakerRole": "Head Waiter",
-        "speakerAvatar": "/images/reallife/rl-avatar.webp",
-        "textEn": "Good evening, sir. Welcome to The Ivy. Do you have a reservation for this evening?",
-        "textAr": "مساء الخير يا سيدي. أهلاً بكم في The Ivy. هل لديكم حجز مسبق لهذه الليلة؟",
+        "speakerAvatar": "/images/reallife/restaurant-waiter-avatar.webp",
+        "textEn": "Good evening, sir. Welcome to The Willow Room. Do you have a reservation for this evening?",
+        "textAr": "مساء الخير يا فندم. أهلاً بيك في The Willow Room. عندك حجز لليلة دي؟",
         "grammarTipAr": "لو عندك حجز، ممكن تقول: \"A table for two under the name of...\" وتضيف الاسم المسجّل. دي صيغة مقترحة، وممكن تعرّف الحجز بصياغة تانية واضحة.",
         "expectedKeywordsForFreeText": [
           "reservation",
@@ -272,31 +274,31 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
         "options": [
           {
             "textEn": "I want food now without table booking.",
-            "textAr": "أريد طعاماً الآن بدون حجز طاولة.",
+            "textAr": "عايز أكل دلوقتي من غير حجز ترابيزة.",
             "isOptimal": false,
             "score": 2,
-            "feedbackAr": "صياغة غير مناسبة. إن لم تكن تملك حجزاً قل: Do you have a table for two available?"
+            "feedbackAr": "الصياغة دي مش مناسبة في مطعم راقٍ. لو مفيش معاك حجز، اسأل: Do you have a table for two available?"
           },
           {
             "textEn": "Could I have the bill, please?",
             "textAr": "ممكن الحساب، من فضلك؟",
             "isOptimal": false,
             "score": 0,
-            "feedbackAr": "لسه وصلت المطعم والسؤال عن الحجز، فطلب الحساب مش مناسب هنا."
+            "feedbackAr": "لسه داخل المطعم والسؤال عن الحجز، فطلب الحساب بدري أوي هنا."
           },
           {
             "textEn": "Yes, my flight leaves at eight.",
             "textAr": "أيوه، رحلتي هتقلع الساعة 8.",
             "isOptimal": false,
             "score": 0,
-            "feedbackAr": "السؤال عن حجز المطعم مش موعد الطيران."
+            "feedbackAr": "السؤال عن حجز المطعم، مش ميعاد الطيران."
           },
           {
             "textEn": "Good evening. Yes, I have a reservation for two under the name of Karim.",
-            "textAr": "مساء الخير. نعم، لدي حجز لشخصين باسم كريم.",
+            "textAr": "مساء الخير. أيوه، عندي حجز لشخصين باسم كريم.",
             "isOptimal": true,
             "score": 10,
-            "feedbackAr": "صياغة نموذجية وأنيقة جداً لمحادثات المطاعم الراقية."
+            "feedbackAr": "رد مهذب ومختصر: حيّيت الأول، وأكدت الحجز، وقولت الاسم وعدد الأشخاص."
           }
         ]
       },
@@ -304,9 +306,9 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
         "id": "rest-turn-2",
         "speaker": "Marco Rossi",
         "speakerRole": "Head Waiter",
-        "speakerAvatar": "/images/reallife/rl-avatar.webp",
+        "speakerAvatar": "/images/reallife/restaurant-waiter-avatar.webp",
         "textEn": "Right this way, please. Here are the menus. Can I start you off with something to drink while you decide?",
-        "textAr": "تفضل من هنا من فضلك. تفضل قوائم الطعام. هل يمكنني تقديم مشروب لكم أثناء اختيار الوجبة؟",
+        "textAr": "اتفضل من هنا، لو سمحت. دي المنيوهات. تحب أبدألك بمشروب وانت بتختار؟",
         "grammarTipAr": "من صيغ الطلب المهذب هنا: \"Could I have...\" أو \"We would like...\". كمّل باسم الطلب، وممكن تضيف \"please\".",
         "expectedKeywordsForFreeText": [
           "water",
@@ -318,14 +320,14 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
         "options": [
           {
             "textEn": "Could we please have a bottle of sparkling water with lemon to start?",
-            "textAr": "هل يمكننا الحصول على زجاجة مياه فوارة مع ليمون كبداية من فضلك؟",
+            "textAr": "ممكن لو سمحت زجاجة مياه فوارة بالليمون نبدأ بيها؟",
             "isOptimal": true,
             "score": 10,
-            "feedbackAr": "طلب مهذب واحترافي باستخدام Could we please have."
+            "feedbackAr": "طلب مهذب وواضح بـ Could we please have، وكمان حددت نوع المية والكمية."
           },
           {
             "textEn": "Bring me water fast.",
-            "textAr": "أحضر لي ماء سريعاً.",
+            "textAr": "هاتلي مياه بسرعة.",
             "isOptimal": false,
             "score": 2,
             "feedbackAr": "الأمر مع الاستعجال هنا ممكن يبان حاد مع النادل. طلب زي \"Could we have some water, please?\" ألطف في الموقف ده؛ مش كل صيغة أمر غير مهذبة في كل سياق."
@@ -335,18 +337,110 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
             "textAr": "عندي حجز باسم كريم.",
             "isOptimal": false,
             "score": 0,
-            "feedbackAr": "الحجز اتأكد بالفعل. المطلوب تختار مشروب."
+            "feedbackAr": "الحجز اتأكد خلاص. دلوقتي المطلوب تختار مشروب."
           },
           {
             "textEn": "Could you weigh my suitcase, please?",
             "textAr": "ممكن توزن شنطتي، من فضلك؟",
             "isOptimal": false,
             "score": 0,
-            "feedbackAr": "وزن الحقائب موقف مطار، مش طلب مشروب."
+            "feedbackAr": "وزن الشنطة موقف مطار، مش طلب مشروب في مطعم."
           }
         ]
+      },
+      {
+        "id": "rest-turn-3",
+        "speaker": "Marco Rossi",
+        "speakerRole": "Head Waiter",
+        "textEn": "Are you ready to order, or would you like a few more minutes? And is there anything you cannot eat?",
+        "textAr": "تحب تطلب دلوقتي ولا محتاج كام دقيقة كمان؟ وفيه حاجة مش بتاكلها؟",
+        "grammarTipAr": "لما تطلب، \"I'd like...\" أهدى من \"I want...\". ولو عندك حساسية، قول \"I'm allergic to nuts\" وكمّل بـ \"Could you check the sauce?\" عشان تتأكد من المكونات.",
+        "expectedKeywordsForFreeText": [
+          "starter",
+          "main",
+          "allergic",
+          "salmon",
+          "check"
+        ],
+        "options": [
+          {
+            "textEn": "Bring me the steak and make it fast.",
+            "textAr": "هاتلي الستيك بسرعة.",
+            "isOptimal": false,
+            "score": 2,
+            "feedbackAr": "الأمر المباشر ده مش مناسب في مطعم راقي. الأهدى: Could I have the steak, please?"
+          },
+          {
+            "textEn": "I am allergic to nuts, so I want the soup.",
+            "textAr": "عندي حساسية من المكسرات، فعايز الشوربة.",
+            "isOptimal": false,
+            "score": 3,
+            "feedbackAr": "ذكرت الحساسية، لكن لسه محددتش الطبق الرئيسي. اذكر المقبل والرئيسي مع بعض."
+          },
+          {
+            "textEn": "I'd like the soup as a starter, and the grilled salmon for my main. I'm allergic to nuts, so could you check the sauce?",
+            "textAr": "عايز الشوربة مقبل، والسلمون المشوي طبق رئيسي. عندي حساسية من المكسرات، ممكن تتأكد من الصوص؟",
+            "isOptimal": true,
+            "score": 10,
+            "feedbackAr": "كده طلبت المقبل والرئيسي، وذكرت الحساسية، وطلبت من النادل يتأكد من الصوص بأدب."
+          },
+          {
+            "textEn": "The bill, please. We are in a hurry.",
+            "textAr": "الحساب، من فضلك. إحنا مستعجلين.",
+            "isOptimal": false,
+            "score": 0,
+            "feedbackAr": "لسه مطلبتش الأكل، فطلب الحساب بدري هنا."
+          }
+        ],
+        "speakerAvatar": "/images/reallife/restaurant-waiter-avatar.webp"
+      },
+      {
+        "id": "rest-turn-4",
+        "speaker": "Marco Rossi",
+        "speakerRole": "Head Waiter",
+        "textEn": "I hope you enjoyed your meal. Would you like to see the dessert menu, or shall I bring the bill?",
+        "textAr": "أتمنى تكون استمتعت بالأكل. تحب تشوف منيو الحلويات، ولا أجيبلك الحساب؟",
+        "grammarTipAr": "لو عندك ملاحظة، خفّفها بـ \"a little\": الملاحظة تبقى \"The main was a little cold\". وكلمة \"though\" بتربط الملاحظة بالمدح: \"It was lovely, though...\".",
+        "expectedKeywordsForFreeText": [
+          "lovely",
+          "though",
+          "cold",
+          "bill"
+        ],
+        "options": [
+          {
+            "textEn": "The food was bad. Give me the bill.",
+            "textAr": "الأكل كان وحش. هات الحساب.",
+            "isOptimal": false,
+            "score": 3,
+            "feedbackAr": "طلب الحساب صح، لكن bad مع أمر مباشر بيخلي الملاحظة حادة. خففها بـ a little واطلب بـ Could we have."
+          },
+          {
+            "textEn": "It was lovely overall, though my main was a little cold. Could we have the bill, please?",
+            "textAr": "الأكل كان حلو بشكل عام، بس الطبق الرئيسي كان ساقع شوية. ممكن الحساب، لو سمحت؟",
+            "isOptimal": true,
+            "score": 10,
+            "feedbackAr": "ملاحظة مهذبة: مدحت التجربة الأول، وخففت الملاحظة بـ a little، وبعدها طلبت الحساب بأدب."
+          },
+          {
+            "textEn": "Yes, I have a reservation under Karim.",
+            "textAr": "أيوه، عندي حجز باسم كريم.",
+            "isOptimal": false,
+            "score": 0,
+            "feedbackAr": "الحجز خلص من أول محطة. السؤال دلوقتي عن الحلويات أو الحساب."
+          },
+          {
+            "textEn": "I will have the same as my friend.",
+            "textAr": "هاخد نفس طلب صاحبي.",
+            "isOptimal": false,
+            "score": 0,
+            "feedbackAr": "ده رد على طلب أكل، مش على سؤال عن الحلويات والفاتورة."
+          }
+        ],
+        "speakerAvatar": "/images/reallife/restaurant-waiter-avatar.webp"
       }
-    ]
+    ],
+    "topicPhoto": "/images/reallife/restaurant-order-taking.webp"
   },
   {
     "id": "sim-doctor-appointment",
@@ -358,6 +452,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
     "locationName": "St. Mary Medical Center",
     "locationIcon": "",
     "backdropImage": "/images/reallife/doctor-history-taking.webp",
+    "topicPhoto": "/images/reallife/doctor-history-taking.webp",
     "descriptionAr": "زيارة خيالية في 4 خطوات: احكي عن الأعراض، وضّح إمتى بتزيد، قول إيه اللي اتغيّر، واسأل عن اللي مش واضح. ده تدريب على الإنجليزي، مش نصيحة طبية.",
     "keyVocabulary": [
       {

@@ -40,8 +40,6 @@ interface RealLifeEnglishPageProps {
   onNavigate: (route: PageRoute, lessonId?: string) => void;
 }
 
-const DOCTOR_VISIT_ID = 'sim-doctor-appointment';
-
 const SCENARIO_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   'sim-airport-checkin': Plane,
   'sim-restaurant-ordering': UtensilsCrossed,
@@ -240,7 +238,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
                 onClick={() => handleSelectScenario(sc.id)}
                 className="group overflow-hidden rounded-2xl border text-start transition-colors cursor-pointer flex flex-col glass-panel border-white/10 hover:border-[#ffd166]/60 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-cyan-200"
               >
-                <img src={sc.backdropImage} alt={t('rle.topicPhoto').replace('{title}', sc.title)} loading="lazy" className={`w-full object-cover ${sc.id === DOCTOR_VISIT_ID ? 'aspect-[3/2] sm:aspect-auto sm:h-40' : 'h-40'}`} />
+                <img src={sc.backdropImage} alt={t('rle.topicPhoto').replace('{title}', sc.title)} loading="lazy" className={`w-full object-cover ${sc.topicPhoto ? 'aspect-[3/2] sm:aspect-auto sm:h-40' : 'h-40'}`} />
                 <div className="flex grow flex-col justify-between gap-4 px-2 py-5 sm:px-5">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -269,7 +267,8 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
   }
 
   /* ============ FOCUSED SIMULATION SCREEN: one conversation only ============ */
-  const isDoctorVisit = scenario.id === DOCTOR_VISIT_ID;
+  const topicPhoto = scenario.topicPhoto;
+  const SpeakerIcon = SCENARIO_ICONS[scenario.id] || Compass;
   const currentTurn: SimulationTurn = scenario.turns[currentTurnIdx] || scenario.turns[0];
   const promptMeaning = txText(appText, currentTurn.textAr);
   const translationLanguage = (source: string, meaning: string) =>
@@ -315,22 +314,22 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
       {!scenarioCompleted ? (
         <section className="glass-panel rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
           {/* Backdrop Visual Environment */}
-          <div className={`relative w-full overflow-hidden ${isDoctorVisit ? '' : 'h-40 sm:h-56'}`}>
+          <div className={`relative w-full overflow-hidden ${topicPhoto ? '' : 'h-40 sm:h-56'}`}>
             <img
               src={scenario.backdropImage}
-              alt={isDoctorVisit ? t('rle.topicPhoto').replace('{title}', scenario.title) : txText(appText, scenario.locationName)}
-              className={`w-full object-cover ${isDoctorVisit ? 'aspect-[3/2] sm:aspect-video object-[50%_38%]' : 'h-full brightness-[0.35]'}`}
+              alt={topicPhoto ? t('rle.topicPhoto').replace('{title}', scenario.title) : txText(appText, scenario.locationName)}
+              className={`w-full object-cover ${topicPhoto ? 'aspect-[3/2] sm:aspect-video object-[50%_38%]' : 'h-full brightness-[0.35]'}`}
             />
-            {!isDoctorVisit && <div className="absolute inset-0 bg-linear-to-t from-[#0c0b20] via-[#0c0b20]/60 to-transparent" />}
+            {!topicPhoto && <div className="absolute inset-0 bg-linear-to-t from-[#0c0b20] via-[#0c0b20]/60 to-transparent" />}
 
-            <div className={`flex items-center gap-2 ${isDoctorVisit ? 'mt-4 px-4' : 'absolute top-4 right-4'}`}>
+            <div className={`flex items-center gap-2 ${topicPhoto ? 'mt-4 px-4' : 'absolute top-4 right-4'}`}>
               <span className="px-3.5 py-1.5 rounded-full text-xs font-black bg-[#ffd166] text-[#0c0b20] shadow-lg flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>{txText(appText, scenario.locationName)}</span>
               </span>
             </div>
 
-            <div className={isDoctorVisit ? 'px-4 pb-2 pt-3' : 'absolute bottom-4 right-6 left-6'}>
+            <div className={topicPhoto ? 'px-4 pb-2 pt-3' : 'absolute bottom-4 right-6 left-6'}>
               <span className="text-xs text-[#ffd166] font-bold">{t('rle.scene')} {currentTurnIdx + 1} {t('rle.of')} {scenario.turns.length}</span>
               <h2 className="text-xl sm:text-2xl font-black text-white">{txText(appText, scenario.titleAr)}</h2>
             </div>
@@ -344,7 +343,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
                 alt=""
                 className="w-10 h-10 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-[#ffd166] shrink-0"
               /> : <div aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-2xl border border-[#ffd166]/40 bg-[#ffd166]/10 text-[#ffd166] sm:size-16">
-                <Stethoscope className="size-5 sm:size-7" />
+                <SpeakerIcon className="size-5 sm:size-7" />
               </div>}
               <div className="space-y-2 w-full flex-1 min-w-0">
                 <div className="flex items-center justify-between flex-wrap gap-2">
