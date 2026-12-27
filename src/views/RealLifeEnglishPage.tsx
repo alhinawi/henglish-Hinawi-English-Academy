@@ -248,7 +248,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
                     </span>
                   </div>
                   <h4 className="text-sm font-black text-white">{txText(appText, sc.titleAr)}</h4>
-                  <div className="text-[11px] font-mono text-[#b9b6d5]" dir="ltr" lang="en">{sc.title}</div>
+                  {txText(appText, sc.titleAr) !== sc.title && <div className="text-[11px] font-mono text-[#b9b6d5]" dir="ltr" lang="en">{sc.title}</div>}
                   <p className="text-xs leading-6 text-slate-300">{txText(appText, sc.descriptionAr)}</p>
                 </div>
 

@@ -49,6 +49,10 @@ def exercise(browser, origin, width, lang):
         card.scroll_into_view_if_needed()
         photo.evaluate('(image) => image.decode()')
         screenshot('card')
+        if meaning(VISIT['titleAr']) == VISIT['title']:
+            expect(card.get_by_text(VISIT['title'], exact=True)).to_have_count(1)
+        else:
+            expect(card.get_by_text(meaning(VISIT['titleAr']), exact=True)).to_have_count(1)
         card.click()
         heading = page.locator('main h1').get_by_text(meaning(VISIT['titleAr']), exact=True)
         expect(heading).to_be_visible()
@@ -70,6 +74,7 @@ def exercise(browser, origin, width, lang):
                 if meaning(turn['textAr']) != turn['textEn']:
                     expect(page.get_by_text(meaning(turn['textAr']), exact=True)).to_be_visible()
                 else:
+                    # The prompt is rendered inside quotes; a bare copy would be the duplicate line.
                     expect(page.get_by_text(turn['textEn'], exact=True)).to_have_count(0)
                 avatar = page.locator(f'img[src="{turn["speakerAvatar"]}"]')
                 expect(avatar).to_have_count(1)
@@ -82,6 +87,8 @@ def exercise(browser, origin, width, lang):
                 chosen = next(answer for answer in turn['options'] if answer['isOptimal'] == correct)
                 selected.append(chosen)
                 chosen_button = options.filter(has_text=chosen['textEn'])
+                if meaning(chosen['textAr']) == chosen['textEn']:
+                    expect(chosen_button.get_by_text(chosen['textEn'], exact=True)).to_have_count(1)
                 chosen_button.click()
                 marker = chosen_button.locator('[data-answer-marker]')
                 expect(marker).to_have_attribute('data-answer-marker', 'correct' if correct else 'incorrect')

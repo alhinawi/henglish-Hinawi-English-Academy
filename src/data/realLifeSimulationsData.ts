@@ -231,7 +231,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
     "keyVocabulary": [
       {
         "en": "Appetizer / Starter",
-        "ar": "المقبلات (الطبق اللي بتبدأ بيه)",
+        "ar": "المقبل (الطبق اللي بتبدأ بيه)",
         "phonetic": "/ˈæpɪtaɪzər/"
       },
       {
@@ -298,7 +298,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
             "textAr": "مساء الخير. أيوه، عندي حجز لشخصين باسم كريم.",
             "isOptimal": true,
             "score": 10,
-            "feedbackAr": "رد مهذب ومختصر: حيّيت الأول، وأكدت الحجز، وقولت الاسم وعدد الأشخاص."
+            "feedbackAr": "رد مهذب ومختصر: حيّيت الأول، وأكدت الحجز، وقولت الاسم وكام واحد معاك."
           }
         ]
       },
@@ -368,14 +368,14 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
             "textAr": "هاتلي الستيك بسرعة.",
             "isOptimal": false,
             "score": 2,
-            "feedbackAr": "الأمر المباشر ده مش مناسب في مطعم راقي. الأهدى: Could I have the steak, please?"
+            "feedbackAr": "الأمر المباشر ده مش مناسب في مطعم راقي. الأحسن: Could I have the steak, please?"
           },
           {
             "textEn": "I am allergic to nuts, so I want the soup.",
             "textAr": "عندي حساسية من المكسرات، فعايز الشوربة.",
             "isOptimal": false,
             "score": 3,
-            "feedbackAr": "ذكرت الحساسية، لكن لسه محددتش الطبق الرئيسي. اذكر المقبل والرئيسي مع بعض."
+            "feedbackAr": "ذكرت الحساسية، لكن لسه محددتش الطبق الرئيسي. قول المقبل والرئيسي مع بعض."
           },
           {
             "textEn": "I'd like the soup as a starter, and the grilled salmon for my main. I'm allergic to nuts, so could you check the sauce?",
@@ -416,8 +416,8 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
             "feedbackAr": "طلب الحساب صح، لكن bad مع أمر مباشر بيخلي الملاحظة حادة. خففها بـ a little واطلب بـ Could we have."
           },
           {
-            "textEn": "It was lovely overall, though my main was a little cold. Could we have the bill, please?",
-            "textAr": "الأكل كان حلو بشكل عام، بس الطبق الرئيسي كان ساقع شوية. ممكن الحساب، لو سمحت؟",
+            "textEn": "It was lovely, though my main was a little cold. Could we have the bill, please?",
+            "textAr": "الأكل كان حلو، بس الطبق الرئيسي كان ساقع شوية. ممكن الحساب، لو سمحت؟",
             "isOptimal": true,
             "score": 10,
             "feedbackAr": "ملاحظة مهذبة: مدحت التجربة الأول، وخففت الملاحظة بـ a little، وبعدها طلبت الحساب بأدب."
