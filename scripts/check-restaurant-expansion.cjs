@@ -84,4 +84,16 @@ for (const file of overlays) {
 // Every real-life scene now has at least three dialogue stops.
 for (const scenario of data) assert(scenario.turns.length >= 3, `${scenario.id} still has ${scenario.turns.length} turns`);
 
+// The glossary heading is shared by all nine scenes; "automatic" was a mistranslation
+// of the Arabic source and has to stay out of every locale.
+const AUTOMATIC = /automat|αυτόματ|خودکار|אוטומטי|स्वचालित|স্বয়ংক্রিয়|otomatis|อัตโนมัติ|自动|自動|자동|автоматичн|tự động|kiotomatiki|تلقائ/i;
+const localeFiles = fs.readdirSync('src/i18n/locales').filter(file => file.endsWith('.json'));
+assert.equal(localeFiles.length, 30);
+for (const file of localeFiles) {
+  const value = JSON.parse(fs.readFileSync(`src/i18n/locales/${file}`, 'utf8'))['rle.glossaryTitle'];
+  assert(typeof value === 'string' && value.length > 3, `${file} glossary heading missing`);
+  assert(!AUTOMATIC.test(value), `${file} still calls the glossary words automatic: ${value}`);
+}
+assert.equal(JSON.parse(fs.readFileSync('src/i18n/locales/en.json', 'utf8'))['rle.glossaryTitle'], 'Top key words and phrases for');
+
 console.log('Restaurant scene: 4 turns, 16 choices with rotated keys, Egyptian Arabic feedback, dialogue-matched glossary, generated order photo and waiter avatar, 29 clean overlays, every scenario at three stops or more: PASS');
