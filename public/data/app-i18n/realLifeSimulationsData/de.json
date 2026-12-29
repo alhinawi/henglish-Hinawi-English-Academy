@@ -168,7 +168,6 @@
   "صحيح. Receipt يعني إيصال. By card تعبير طبيعي لطريقة الدفع.": "richtig. Quittung bedeutet Quittung. Per Karte ist ein natürlicher Ausdruck für die Zahlungsart.",
   "صحيح. Where can I find... سؤال مهذب عن مكان المنتج.": "richtig. Wo finde ich... Eine höfliche Frage zum Standort des Produkts.",
   "صحيح. ركز على تركيب I am looking for وبعده الحاجة اللي بتدور عليها.": "صحيح. ركز على تركيب I am looking for وبعده الحاجة اللي بتدور عليها.",
-  "صياغة غير طبيعية تحتاج تصحيح.": "Unnatürliche Formulierungen müssen korrigiert werden.",
   "صياغة غير طبيعية وغير مباشرة. قل بوضوح: I have a reservation / I would like to check in.": "Unnatürliche und indirekte Formulierung. Sagen Sie deutlich: Ich habe eine Reservierung / ich möchte einchecken.",
   "طبعاً! كلمة السر على الإيصال. اللاتيه بتاعك هيكون جاهز خلال دقيقتين. أتمنى لك يوماً سعيداً!": "natürlich! Passwort auf der Quittung. Ihr Latte ist in zwei Minuten fertig. Einen schönen Tag noch!",
   "طبعًا. تحب تجرّبه؟": "Of course. Would you like to try it on?",
@@ -381,5 +380,8 @@
   "السؤال عن المقاس واللون، تجربة القميص في غرفة القياس، وبعدها قرار الشراء والدفع بالكارت. تدريب على الإنجليزي في محل هدوم.": "Nach der Größe und Farbe fragen, das Hemd in der Umkleidekabine anprobieren, dann Kaufentscheidung und Kartenzahlung. Englischtraining in einem Bekleidungsgeschäft.",
   "مقاسه مظبوط": "مقاسه مظبوط",
   "تجرّبه": "تجرّبه",
-  "الدفع بالكارت": "الدفع بالكارت"
+  "الدفع بالكارت": "الدفع بالكارت",
+  "اللبن فين؟ (ترتيب الكلمات غلط)": "Wo Milch geben? (Wortstellung falsch)",
+  "السعر ده على المحل كله؟ (صياغة مش طبيعية)": "Dieser Preis ganzer Laden? (ungewöhnliche Formulierung)",
+  "عايز فلوس ورق؟ (المقصود ورقة فلوس)": "Ich will Geld Papier? (gemeint: Geldschein)"
 }

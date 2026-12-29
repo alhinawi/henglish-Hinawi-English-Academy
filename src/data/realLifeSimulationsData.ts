@@ -1657,7 +1657,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
     ],
     "topicPhoto": "/images/reallife/clothing-fitting-help.webp"
   },
-  {
+    {
     "id": "sim-supermarket-shopping",
     "title": "At the Supermarket",
     "titleAr": "في السوبر ماركت",
@@ -1708,7 +1708,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
           },
           {
             "textEn": "Milk where give.",
-            "textAr": "صياغة غير طبيعية تحتاج تصحيح.",
+            "textAr": "اللبن فين؟ (ترتيب الكلمات غلط)",
             "isOptimal": false,
             "score": 0,
             "feedbackAr": "Where can I find... سؤال مهذب عن مكان المنتج."
@@ -1760,7 +1760,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
           },
           {
             "textEn": "This price all shop?",
-            "textAr": "صياغة غير طبيعية تحتاج تصحيح.",
+            "textAr": "السعر ده على المحل كله؟ (صياغة مش طبيعية)",
             "isOptimal": false,
             "score": 0,
             "feedbackAr": "For one carton بتوضح إنك بتسأل عن سعر عبوة واحدة."
@@ -1812,7 +1812,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
           },
           {
             "textEn": "I want money paper.",
-            "textAr": "صياغة غير طبيعية تحتاج تصحيح.",
+            "textAr": "عايز فلوس ورق؟ (المقصود ورقة فلوس)",
             "isOptimal": false,
             "score": 0,
             "feedbackAr": "Receipt يعني إيصال. By card تعبير طبيعي لطريقة الدفع."

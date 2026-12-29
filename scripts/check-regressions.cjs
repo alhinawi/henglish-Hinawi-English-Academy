@@ -92,6 +92,7 @@ const checks = [
   'check-doctor-visit-expansion.cjs',
   'check-restaurant-expansion.cjs',
   'check-clothing-expansion.cjs',
+  'check-real-life-overlay-parity.cjs',
   'check-pronunciation-plan-mobile-width.cjs',
   'check-pronunciation-sound-meaning-spacing.cjs',
   'check-scenario-vocabulary-mobile-width.cjs', 'check-speaking-topic-mobile-width.cjs', 'check-movie-recall-mobile-width.cjs', 'check-scenario-conversation-mobile-width.cjs', 'check-speaking-role-mobile-width.cjs',
