@@ -3747,5 +3747,14 @@
   "dash.acad.realLife.badge": "Alltag meistern",
   "pb.unitIdioms": "Redewendung",
   "pb.unitSlang": "Slangausdruck",
-  "pb.unitGenZ": "Gen-Z-Ausdruck"
+  "pb.unitGenZ": "Gen-Z-Ausdruck",
+  "rle.scenario.sim-airport-checkin": "Check-in am Flughafen und Gepäckabgabe",
+  "rle.scenario.sim-restaurant-ordering": "Bestellen im gehobenen Restaurant",
+  "rle.scenario.sim-doctor-appointment": "Symptome beim Arzt beschreiben",
+  "rle.scenario.sim-job-interview": "Bewerbungsgespräch bei einem globalen Tech-Unternehmen",
+  "rle.scenario.sim-coffee-shop": "Bestellung im Café und freundlicher Small Talk",
+  "rle.scenario.sim-hotel-checkin": "Hotel-Check-in und Zimmerwünsche",
+  "rle.scenario.sim-pharmacy-visit": "Apothekenbesuch und Hinweise zum Medikament",
+  "rle.scenario.sim-clothing-shopping": "Kleidung einkaufen",
+  "rle.scenario.sim-supermarket-shopping": "Einkaufen im Supermarkt"
 }

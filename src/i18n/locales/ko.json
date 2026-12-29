@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "실생활 생존 영어",
   "pb.unitIdioms": "이디엄",
   "pb.unitSlang": "슬랭 표현",
-  "pb.unitGenZ": "Z세대 표현"
+  "pb.unitGenZ": "Z세대 표현",
+  "rle.scenario.sim-airport-checkin": "공항 체크인과 수하물 위탁",
+  "rle.scenario.sim-restaurant-ordering": "고급 레스토랑에서 주문하기",
+  "rle.scenario.sim-doctor-appointment": "의사에게 증상 설명하기",
+  "rle.scenario.sim-job-interview": "글로벌 IT 기업 면접",
+  "rle.scenario.sim-coffee-shop": "카페 주문과 친근한 대화",
+  "rle.scenario.sim-hotel-checkin": "호텔 체크인과 객실 요청",
+  "rle.scenario.sim-pharmacy-visit": "약국 방문과 약 복용 안내",
+  "rle.scenario.sim-clothing-shopping": "옷 쇼핑",
+  "rle.scenario.sim-supermarket-shopping": "슈퍼마켓 장보기"
 }

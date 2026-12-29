@@ -1,8 +1,5 @@
 {
-  "bn": [
-    "ml.tabCerts",
-    "rle.scoreUnit"
-  ],
+  "bn": [],
   "cs": [
     "ai.col.model",
     "ev.topic.sport",
@@ -66,10 +63,7 @@
     "tl.mode.formal.badge",
     "voc.irregularBadge"
   ],
-  "fa": [
-    "ml.tabCerts",
-    "rle.scoreUnit"
-  ],
+  "fa": [],
   "fr": [
     "at.messages",
     "badges.tier.bronze",
@@ -138,10 +132,7 @@
     "ml.tabCerts",
     "rle.scoreUnit"
   ],
-  "hi": [
-    "ml.tabCerts",
-    "rle.scoreUnit"
-  ],
+  "hi": [],
   "hu": [
     "admin.th.email",
     "am.emailLabel",
@@ -310,10 +301,7 @@
     "vx.domain.academic",
     "vx.domain.medical"
   ],
-  "ru": [
-    "ml.tabCerts",
-    "rle.scoreUnit"
-  ],
+  "ru": [],
   "sv": [
     "ai.col.status",
     "am.tabSignup",
@@ -369,14 +357,7 @@
     "rle.scoreUnit",
     "sl.level.b2"
   ],
-  "ur": [
-    "ex.catCollocation",
-    "ml.tabCerts",
-    "pz.cat.collocations",
-    "rle.scoreUnit",
-    "va.catCollocations",
-    "vx.domain.collocations"
-  ],
+  "ur": [],
   "vi": [
     "ml.tabCerts",
     "rle.scoreUnit"

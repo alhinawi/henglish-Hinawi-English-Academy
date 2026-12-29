@@ -636,7 +636,7 @@
   "ev.pos.number": "Sayı",
   "ev.pos.particle": "Parçacık",
   "ev.pos.phrasalVerb": "Deyimsel fiil",
-  "ev.pos.preposition": "Preposition",
+  "ev.pos.preposition": "ilgeç",
   "ev.pos.pronoun": "zamir",
   "ev.pos.verb": "fiil",
   "ev.searchPlaceholder": "İngilizce veya Mısır Arapçasında arama yapın...",
@@ -1928,7 +1928,7 @@
   "vx.pos.number": "Sayılar",
   "vx.pos.particle": "Parçacıklar",
   "vx.pos.phrasalVerb": "Deyimsel fiiller",
-  "vx.pos.preposition": "Preposition",
+  "vx.pos.preposition": "ilgeç",
   "vx.pos.pronoun": "zamir",
   "vx.pos.verb": "fiil",
   "vx.posLabel": "Kelime türü",
@@ -3748,5 +3748,14 @@
   "dash.acad.realLife.badge": "Günlük hayatta hayatta kalma",
   "pb.unitIdioms": "deyim",
   "pb.unitSlang": "argo ifade",
-  "pb.unitGenZ": "Z kuşağı ifadesi"
+  "pb.unitGenZ": "Z kuşağı ifadesi",
+  "rle.scenario.sim-airport-checkin": "Havalimanında check-in ve bagaj teslimi",
+  "rle.scenario.sim-restaurant-ordering": "Seçkin bir restoranda sipariş verme",
+  "rle.scenario.sim-doctor-appointment": "Doktora belirtileri anlatma",
+  "rle.scenario.sim-job-interview": "Küresel bir teknoloji şirketinde iş görüşmesi",
+  "rle.scenario.sim-coffee-shop": "Kafede sipariş ve samimi sohbet",
+  "rle.scenario.sim-hotel-checkin": "Otele giriş ve oda talepleri",
+  "rle.scenario.sim-pharmacy-visit": "Eczane ziyareti ve ilaç talimatları",
+  "rle.scenario.sim-clothing-shopping": "Kıyafet alışverişi",
+  "rle.scenario.sim-supermarket-shopping": "Süpermarkette alışveriş"
 }

@@ -3748,5 +3748,14 @@
   "dash.acad.realLife.badge": "Bahasa Inggris bertahan hidup",
   "pb.unitIdioms": "idiom",
   "pb.unitSlang": "ungkapan gaul",
-  "pb.unitGenZ": "ungkapan generasi Z"
+  "pb.unitGenZ": "ungkapan generasi Z",
+  "rle.scenario.sim-airport-checkin": "Check-in bandara dan penyerahan bagasi",
+  "rle.scenario.sim-restaurant-ordering": "Memesan di restoran mewah",
+  "rle.scenario.sim-doctor-appointment": "Menjelaskan gejala kepada dokter",
+  "rle.scenario.sim-job-interview": "Wawancara kerja di perusahaan teknologi global",
+  "rle.scenario.sim-coffee-shop": "Pesanan di kedai kopi dan obrolan santai",
+  "rle.scenario.sim-hotel-checkin": "Check-in hotel dan permintaan kamar",
+  "rle.scenario.sim-pharmacy-visit": "Kunjungan apotek dan petunjuk obat",
+  "rle.scenario.sim-clothing-shopping": "Belanja pakaian",
+  "rle.scenario.sim-supermarket-shopping": "Belanja di supermarket"
 }

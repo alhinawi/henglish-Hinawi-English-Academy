@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "ภาษาอังกฤษเพื่อชีวิตประจำวัน",
   "pb.unitIdioms": "สำนวน",
   "pb.unitSlang": "สำนวนสแลง",
-  "pb.unitGenZ": "สำนวนเจน Z"
+  "pb.unitGenZ": "สำนวนเจน Z",
+  "rle.scenario.sim-airport-checkin": "เช็คอินที่สนามบินและส่งกระเป๋า",
+  "rle.scenario.sim-restaurant-ordering": "สั่งอาหารในร้านอาหารหรู",
+  "rle.scenario.sim-doctor-appointment": "อธิบายอาการให้แพทย์ฟัง",
+  "rle.scenario.sim-job-interview": "สัมภาษณ์งานที่บริษัทเทคโนโลยีระดับโลก",
+  "rle.scenario.sim-coffee-shop": "สั่งเครื่องดื่มในคาเฟ่และพูดคุยอย่างเป็นกันเอง",
+  "rle.scenario.sim-hotel-checkin": "เช็คอินโรงแรมและขอห้องพัก",
+  "rle.scenario.sim-pharmacy-visit": "ไปร้านขายยาและคำแนะนำการใช้ยา",
+  "rle.scenario.sim-clothing-shopping": "ซื้อเสื้อผ้า",
+  "rle.scenario.sim-supermarket-shopping": "ซื้อของในซูเปอร์มาร์เก็ต"
 }

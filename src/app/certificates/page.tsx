@@ -3,7 +3,7 @@ import ClientOnly from '../ClientOnly';
 
 export const metadata: Metadata = {
   title: 'الشهادات | Henglish Academy',
-  description: 'شهادات الإنجاز الأكاديمي والتحقق الرسمي من منصة هناوي.',
+  description: 'شهادات الإنجاز الأكاديمي والتحقق الرسمي من Henglish Academy.',
 };
 
 export default function Page() {

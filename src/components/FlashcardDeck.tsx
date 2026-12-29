@@ -163,7 +163,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
             </div>
 
             <div className="text-center text-xs text-[#b9b6d5]/70">
-              بطاقة تعليمية تفاعلية من منصة هناوي
+              بطاقة تعليمية تفاعلية من Henglish Academy
             </div>
           </div>
 
