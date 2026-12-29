@@ -1083,7 +1083,7 @@
   "ms.coreQuote": "ציטוט ליבה:",
   "ms.cuesAria": "קווי סצנה מסונכרנים",
   "ms.ended": "הסצנה הקצרה הסתיימה. לחץ על התחל מחדש כדי לסקור אותו.",
-  "ms.headerBadge": "HENGLISH CINEMA & VIDEO STUDIO • ה-Smart Cinema & Video Studio",
+  "ms.headerBadge": "אולפן הקולנוע והווידאו HENGLISH • אולפן קולנוע ווידאו חכם",
   "ms.heroSubA": "עיינו בקטעי וידאו באנגלית. זמינות הניגון ובדיקת התמליל משתנות מקטע לקטע.",
   "ms.heroSubB": "",
   "ms.heroSubStrong": "",
@@ -1801,7 +1801,7 @@
   "tts.totalRequests": "סך כל הבקשות:",
   "va.academicNote": "הערה אקדמית:",
   "va.adminBtn": "ניהול ובניית אוצר מילים",
-  "va.badge": "HINAWI אוצר מילים ACADEMY • בנק מילים וביטויים אינטראקטיביים",
+  "va.badge": "אקדמיית אוצר המילים HINAWI • בנק מילים וביטויים אינטראקטיבי",
   "va.catAcademic": "מילים אקדמיות",
   "va.catAll": "כל המילים",
   "va.catBusiness": "עסקים וחברות",
@@ -1955,7 +1955,7 @@
   "w3.fastTravel": "נסיעה מהירה:",
   "w3.fsInline": "In-page fullscreen mode. אתה יכול לסובב את הטלפון שלך אופקית.",
   "w3.fsNoHide": "הדפדפן אינו מאפשר הסתרת שורת הכתובת. העולם פתוח בגודל מסך בתוך הדף.",
-  "w3.headerBadge": "HENGLISH 3D OPEN WORLD • עולם הסימולציה הפתוח",
+  "w3.headerBadge": "עולם פתוח תלת-ממדי HENGLISH • עולם הסימולציה הפתוח",
   "w3.hearGreeting": "שמע את הברכה במצרים",
   "w3.home": "בית",
   "w3.joystickAria": "ג'ויסטיק תנועה",
@@ -2004,7 +2004,7 @@
   "wa.feedback.tooShort": "קצר מדי! כתוב משפט מלא או פסקה עם נושא, פועל ואובייקט.",
   "wa.feedback.unavailable": "לא התקבל משוב שניתן להציג. אין הערכה מאושרת לניסיון זה.",
   "wa.goldenRules": "כללי זהב לתבנית זו:",
-  "wa.hero.badge": "HINAWI WITING ACADEMY • סטודיו מקצועי לכתיבה והתכתבות",
+  "wa.hero.badge": "אקדמיית הכתיבה HINAWI • סטודיו מקצועי לכתיבה והתכתבות",
   "wa.hero.sub": "למד לכתוב הודעות דוא\"ל ברורות, משכנעות ומכבדות, לשלוט במכתבים נלווים, ולהימנע מהטעויות הנפוצות שנכנסות לרוב הטיוטות.",
   "wa.hero.title": "האקדמיה לכתיבה והתכתבות פורמלית",
   "wa.importTemplate": "ייבא את טקסט התבנית כדי לערוך אותו",
@@ -2140,5 +2140,6 @@
   "fc.badge": "כרטיסי שינון אינטראקטיביים בתלת־ממד",
   "gv.arenaBadge": "HENGLISH GAMEVERSE • הזירה העצמאית הגדולה ביותר למשחקים חינוכיים ({count} משחקים מתועדים)",
   "spk.analysisBadge": "אולפן הקלטת קול חי",
-  "spk.drillBadge": "שאלות תרגול בדיבור בקול"
+  "spk.drillBadge": "שאלות תרגול בדיבור בקול",
+  "co.badge": "אקדמיית הדקדוק • קורס Future Perfect שלם ומשולב"
 }
