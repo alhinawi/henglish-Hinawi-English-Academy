@@ -1444,7 +1444,7 @@
   "cert.trackLabel": "المسار",
   "cert.trackAria": "مسار الشهادة",
   "cert.issuedTitle": "شهادة صادرة من السيرفر",
-  "cert.previewTitle": "معاينة فقط - نموذج غير مستحق",
+  "cert.previewTitle": "معاينة فقط - نموذج لم يُكتسب بعد",
   "cert.downloadPdf": "تحميل الشهادة PDF",
   "cert.downloadLocked": "التحميل مقفول:",
   "cert.signInShort": "سجّل دخولك.",

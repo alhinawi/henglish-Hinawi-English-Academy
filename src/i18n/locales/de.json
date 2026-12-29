@@ -1444,7 +1444,7 @@
   "cert.trackLabel": "Pfad",
   "cert.trackAria": "Zertifikatspfad",
   "cert.issuedTitle": "Vom Server ausgestelltes Zertifikat",
-  "cert.previewTitle": "Nur Vorschau - nicht verdientes Muster",
+  "cert.previewTitle": "Nur Vorschau - noch nicht verdientes Muster",
   "cert.downloadPdf": "Zertifikat als PDF herunterladen",
   "cert.downloadLocked": "Download gesperrt:",
   "cert.signInShort": "Melde dich an.",
