@@ -51,6 +51,9 @@ jobs:
       - name: English CAPS badge label left in a translated value
         run: node scripts/check-badge-caps.cjs
 
+      - name: Locale digits are Latin
+        run: node scripts/check-latin-digits.cjs
+
       - name: Offline safety and skills regression checks
         run: pnpm test:regressions
 
