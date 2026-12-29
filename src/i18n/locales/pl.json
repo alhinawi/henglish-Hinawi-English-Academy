@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "Angielski do codziennego życia",
   "pb.unitIdioms": "idiom",
   "pb.unitSlang": "wyrażenie slangowe",
-  "pb.unitGenZ": "wyrażenie pokolenia Z"
+  "pb.unitGenZ": "wyrażenie pokolenia Z",
+  "rle.scenario.sim-airport-checkin": "Odprawa na lotnisku i nadanie bagażu",
+  "rle.scenario.sim-restaurant-ordering": "Zamawianie w ekskluzywnej restauracji",
+  "rle.scenario.sim-doctor-appointment": "Opisywanie objawów u lekarza",
+  "rle.scenario.sim-job-interview": "Rozmowa kwalifikacyjna w międzynarodowej firmie technologicznej",
+  "rle.scenario.sim-coffee-shop": "Zamówienie w kawiarni i przyjacielska rozmowa",
+  "rle.scenario.sim-hotel-checkin": "Zameldowanie w hotelu i prośby o pokój",
+  "rle.scenario.sim-pharmacy-visit": "Wizyta w aptece i instrukcje dotyczące leku",
+  "rle.scenario.sim-clothing-shopping": "Zakupy odzieży",
+  "rle.scenario.sim-supermarket-shopping": "Zakupy w supermarkecie"
 }

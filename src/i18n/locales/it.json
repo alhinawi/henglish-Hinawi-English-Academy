@@ -3748,5 +3748,14 @@
   "dash.acad.realLife.badge": "Sopravvivenza quotidiana",
   "pb.unitIdioms": "espressione",
   "pb.unitSlang": "espressione gergale",
-  "pb.unitGenZ": "espressione della Generazione Z"
+  "pb.unitGenZ": "espressione della Generazione Z",
+  "rle.scenario.sim-airport-checkin": "Check-in in aeroporto e consegna dei bagagli",
+  "rle.scenario.sim-restaurant-ordering": "Ordinare in un ristorante raffinato",
+  "rle.scenario.sim-doctor-appointment": "Descrivere i sintomi al medico",
+  "rle.scenario.sim-job-interview": "Colloquio in un’azienda tech internazionale",
+  "rle.scenario.sim-coffee-shop": "Ordine al bar e chiacchierata amichevole",
+  "rle.scenario.sim-hotel-checkin": "Check-in in hotel e richieste per la camera",
+  "rle.scenario.sim-pharmacy-visit": "Visita in farmacia e istruzioni sul farmaco",
+  "rle.scenario.sim-clothing-shopping": "Comprare vestiti",
+  "rle.scenario.sim-supermarket-shopping": "Fare la spesa al supermercato"
 }

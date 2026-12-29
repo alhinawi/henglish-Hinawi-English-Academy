@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "انگلیسی بقا در زندگی روزمره",
   "pb.unitIdioms": "اصطلاح",
   "pb.unitSlang": "عبارت عامیانه",
-  "pb.unitGenZ": "عبارت نسل Z"
+  "pb.unitGenZ": "عبارت نسل Z",
+  "rle.scenario.sim-airport-checkin": "پذیرش فرودگاه و تحویل بار",
+  "rle.scenario.sim-restaurant-ordering": "سفارش غذا در رستوران مجلل",
+  "rle.scenario.sim-doctor-appointment": "توصیف علائم برای پزشک",
+  "rle.scenario.sim-job-interview": "مصاحبه کاری در یک شرکت فناوری جهانی",
+  "rle.scenario.sim-coffee-shop": "سفارش در کافه و گفت‌وگوی دوستانه",
+  "rle.scenario.sim-hotel-checkin": "پذیرش هتل و درخواست اتاق",
+  "rle.scenario.sim-pharmacy-visit": "رفتن به داروخانه و دستور مصرف دارو",
+  "rle.scenario.sim-clothing-shopping": "خرید لباس",
+  "rle.scenario.sim-supermarket-shopping": "خرید در سوپرمارکت"
 }

@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "Engleză pentru viața de zi cu zi",
   "pb.unitIdioms": "expresie",
   "pb.unitSlang": "expresie argotică",
-  "pb.unitGenZ": "expresie a generației Z"
+  "pb.unitGenZ": "expresie a generației Z",
+  "rle.scenario.sim-airport-checkin": "Check-in la aeroport și predarea bagajelor",
+  "rle.scenario.sim-restaurant-ordering": "Comandarea într-un restaurant elegant",
+  "rle.scenario.sim-doctor-appointment": "Descrierea simptomelor la medic",
+  "rle.scenario.sim-job-interview": "Interviu la o companie tech internațională",
+  "rle.scenario.sim-coffee-shop": "Comandă la cafenea și conversație prietenoasă",
+  "rle.scenario.sim-hotel-checkin": "Check-in la hotel și cereri legate de cameră",
+  "rle.scenario.sim-pharmacy-visit": "Vizită la farmacie și instrucțiuni despre medicament",
+  "rle.scenario.sim-clothing-shopping": "Cumpărarea de haine",
+  "rle.scenario.sim-supermarket-shopping": "Cumpărături la supermarket"
 }

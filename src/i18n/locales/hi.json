@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "रोज़मर्रा की ज़रूरत की अंग्रेज़ी",
   "pb.unitIdioms": "मुहावरा",
   "pb.unitSlang": "स्लैंग अभिव्यक्ति",
-  "pb.unitGenZ": "जेन Z अभिव्यक्ति"
+  "pb.unitGenZ": "जेन Z अभिव्यक्ति",
+  "rle.scenario.sim-airport-checkin": "हवाई अड्डे पर चेक-इन और सामान जमा करना",
+  "rle.scenario.sim-restaurant-ordering": "बेहतरीन रेस्टोरेंट में खाना ऑर्डर करना",
+  "rle.scenario.sim-doctor-appointment": "डॉक्टर को लक्षण बताना",
+  "rle.scenario.sim-job-interview": "वैश्विक टेक कंपनी में इंटरव्यू",
+  "rle.scenario.sim-coffee-shop": "कैफ़े में ऑर्डर और दोस्ताना बातचीत",
+  "rle.scenario.sim-hotel-checkin": "होटल में चेक-इन और कमरे का अनुरोध",
+  "rle.scenario.sim-pharmacy-visit": "दवा की दुकान पर जाना और दवा के निर्देश",
+  "rle.scenario.sim-clothing-shopping": "कपड़े खरीदना",
+  "rle.scenario.sim-supermarket-shopping": "सुपरमार्केट में खरीदारी"
 }

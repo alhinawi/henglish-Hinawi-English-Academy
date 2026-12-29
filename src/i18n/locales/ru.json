@@ -3748,5 +3748,14 @@
   "tpr.wordReview.check.0": "Я использовал(а) учебное слово в предложении, которое написал(а) сам(а).",
   "tpr.wordReview.check.1": "Форма слова подходит к задуманному предложению.",
   "tpr.wordReview.check.2": "В предложении достаточно контекста, чтобы смысл был ясен.",
-  "tpr.wordReview.clear": "Очистить только проверки предложения со словом"
+  "tpr.wordReview.clear": "Очистить только проверки предложения со словом",
+  "rle.scenario.sim-airport-checkin": "Регистрация в аэропорту и сдача багажа",
+  "rle.scenario.sim-restaurant-ordering": "Заказ в ресторане высокой кухни",
+  "rle.scenario.sim-doctor-appointment": "Как описать симптомы врачу",
+  "rle.scenario.sim-job-interview": "Собеседование в международной IT-компании",
+  "rle.scenario.sim-coffee-shop": "Заказ в кофейне и дружеская беседа",
+  "rle.scenario.sim-hotel-checkin": "Заселение в отель и просьбы о номере",
+  "rle.scenario.sim-pharmacy-visit": "Визит в аптеку и инструкции к лекарству",
+  "rle.scenario.sim-clothing-shopping": "Покупка одежды",
+  "rle.scenario.sim-supermarket-shopping": "Покупки в супермаркете"
 }

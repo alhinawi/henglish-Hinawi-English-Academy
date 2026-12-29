@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "Angol a mindennapokra",
   "pb.unitIdioms": "szólás",
   "pb.unitSlang": "szleng kifejezés",
-  "pb.unitGenZ": "Z generációs kifejezés"
+  "pb.unitGenZ": "Z generációs kifejezés",
+  "rle.scenario.sim-airport-checkin": "Bejelentkezés a repülőtéren és csomagfeladás",
+  "rle.scenario.sim-restaurant-ordering": "Rendelés egy elegáns étteremben",
+  "rle.scenario.sim-doctor-appointment": "A tünetek leírása az orvosnál",
+  "rle.scenario.sim-job-interview": "Állásinterjú egy nemzetközi technológiai cégnél",
+  "rle.scenario.sim-coffee-shop": "Rendelés a kávézóban és barátságos beszélgetés",
+  "rle.scenario.sim-hotel-checkin": "Bejelentkezés a szállodába és kérés a szobára",
+  "rle.scenario.sim-pharmacy-visit": "Gyógyszertári látogatás és a gyógyszer használati útmutatója",
+  "rle.scenario.sim-clothing-shopping": "Ruhavásárlás",
+  "rle.scenario.sim-supermarket-shopping": "Bevásárlás a szupermarketben"
 }

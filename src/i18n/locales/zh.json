@@ -3748,5 +3748,14 @@
   "dash.acad.realLife.badge": "日常生存英语",
   "pb.unitIdioms": "习语",
   "pb.unitSlang": "俚语表达",
-  "pb.unitGenZ": "Z 世代表达"
+  "pb.unitGenZ": "Z 世代表达",
+  "rle.scenario.sim-airport-checkin": "机场值机与行李托运",
+  "rle.scenario.sim-restaurant-ordering": "在高级餐厅点餐",
+  "rle.scenario.sim-doctor-appointment": "向医生描述症状",
+  "rle.scenario.sim-job-interview": "全球科技公司面试",
+  "rle.scenario.sim-coffee-shop": "咖啡馆点单与友好闲聊",
+  "rle.scenario.sim-hotel-checkin": "酒店入住与房间要求",
+  "rle.scenario.sim-pharmacy-visit": "药店咨询与用药说明",
+  "rle.scenario.sim-clothing-shopping": "买衣服",
+  "rle.scenario.sim-supermarket-shopping": "超市购物"
 }

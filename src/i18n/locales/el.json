@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "Αγγλικά για την καθημερινότητα",
   "pb.unitIdioms": "ιδίωμα",
   "pb.unitSlang": "έκφραση αργκό",
-  "pb.unitGenZ": "έκφραση της Γενιάς Z"
+  "pb.unitGenZ": "έκφραση της Γενιάς Z",
+  "rle.scenario.sim-airport-checkin": "Check-in στο αεροδρόμιο και παράδοση αποσκευών",
+  "rle.scenario.sim-restaurant-ordering": "Παραγγελία σε εκλεκτό εστιατόριο",
+  "rle.scenario.sim-doctor-appointment": "Περιγραφή συμπτωμάτων στον γιατρό",
+  "rle.scenario.sim-job-interview": "Συνέντευξη σε διεθνή εταιρεία τεχνολογίας",
+  "rle.scenario.sim-coffee-shop": "Παραγγελία στο καφέ και φιλική κουβέντα",
+  "rle.scenario.sim-hotel-checkin": "Check-in στο ξενοδοχείο και αιτήματα για το δωμάτιο",
+  "rle.scenario.sim-pharmacy-visit": "Επίσκεψη στο φαρμακείο και οδηγίες για το φάρμακο",
+  "rle.scenario.sim-clothing-shopping": "Αγορά ρούχων",
+  "rle.scenario.sim-supermarket-shopping": "Ψώνια στο σούπερ μάρκετ"
 }

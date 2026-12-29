@@ -238,7 +238,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
                 onClick={() => handleSelectScenario(sc.id)}
                 className="group overflow-hidden rounded-2xl border text-start transition-colors cursor-pointer flex flex-col glass-panel border-white/10 hover:border-[#ffd166]/60 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-cyan-200"
               >
-                <img src={sc.backdropImage} alt={t('rle.topicPhoto').replace('{title}', sc.title)} loading="lazy" className={`w-full object-cover ${sc.topicPhoto ? 'aspect-[3/2] sm:aspect-auto sm:h-40' : 'h-40'}`} />
+                <img src={sc.backdropImage} alt={t('rle.topicPhoto').replace('{title}', t(`rle.scenario.${sc.id}`))} loading="lazy" className={`w-full object-cover ${sc.topicPhoto ? 'aspect-[3/2] sm:aspect-auto sm:h-40' : 'h-40'}`} />
                 <div className="flex grow flex-col justify-between gap-4 px-2 py-5 sm:px-5">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -247,8 +247,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
                       {sc.level}
                     </span>
                   </div>
-                  <h4 className="text-sm font-black text-white">{txText(appText, sc.titleAr)}</h4>
-                  {txText(appText, sc.titleAr) !== sc.title && <div className="text-[11px] font-mono text-[#b9b6d5]" dir="ltr" lang="en">{sc.title}</div>}
+                  <h4 className="text-sm font-black text-white">{t(`rle.scenario.${sc.id}`)}</h4>
                   <p className="text-xs leading-6 text-slate-300">{txText(appText, sc.descriptionAr)}</p>
                 </div>
 
@@ -292,7 +291,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
           </button>
 
           <div className="order-3 w-full min-w-0 sm:order-none sm:w-auto sm:flex-1">
-            <h1 className="text-sm font-black leading-snug text-white [overflow-wrap:anywhere]">{txText(appText, scenario.titleAr)}</h1>
+            <h1 className="text-sm font-black leading-snug text-white [overflow-wrap:anywhere]">{t(`rle.scenario.${scenario.id}`)}</h1>
             <div className="text-[10px] font-mono text-[#b9b6d5]" dir="ltr">
               {scenarioCompleted ? scenario.turns.length : currentTurnIdx + 1} / {scenario.turns.length}
             </div>
@@ -317,7 +316,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
           <div className={`relative w-full overflow-hidden ${topicPhoto ? '' : 'h-40 sm:h-56'}`}>
             <img
               src={scenario.backdropImage}
-              alt={topicPhoto ? t('rle.topicPhoto').replace('{title}', scenario.title) : txText(appText, scenario.locationName)}
+              alt={topicPhoto ? t('rle.topicPhoto').replace('{title}', t(`rle.scenario.${scenario.id}`)) : txText(appText, scenario.locationName)}
               className={`w-full object-cover ${topicPhoto ? 'aspect-[3/2] sm:aspect-video object-[50%_38%]' : 'h-full brightness-[0.35]'}`}
             />
             {!topicPhoto && <div className="absolute inset-0 bg-linear-to-t from-[#0c0b20] via-[#0c0b20]/60 to-transparent" />}
@@ -331,7 +330,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
 
             <div className={topicPhoto ? 'px-4 pb-2 pt-3' : 'absolute bottom-4 right-6 left-6'}>
               <span className="text-xs text-[#ffd166] font-bold">{t('rle.scene')} {currentTurnIdx + 1} {t('rle.of')} {scenario.turns.length}</span>
-              <h2 className="text-xl sm:text-2xl font-black text-white">{txText(appText, scenario.titleAr)}</h2>
+              <h2 className="text-xl sm:text-2xl font-black text-white">{t(`rle.scenario.${scenario.id}`)}</h2>
             </div>
           </div>
 
@@ -451,7 +450,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
           </div>
 
           <div className="space-y-2">
-            <h2 className="text-3xl sm:text-4xl font-black text-white [overflow-wrap:anywhere]">{t('rle.donePre')} {txText(appText, scenario.titleAr)} {t('rle.donePost')}</h2>
+            <h2 className="text-3xl sm:text-4xl font-black text-white [overflow-wrap:anywhere]">{t('rle.donePre')} {t(`rle.scenario.${scenario.id}`)} {t('rle.donePost')}</h2>
             <p className="text-xs sm:text-sm text-[#dedbf4]">
               {t('rle.doneBody')}
             </p>
@@ -492,7 +491,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
         <div className="flex items-center justify-between pb-3 border-b border-white/10">
           <div>
             <span className="text-xs font-bold text-[#ffd166]">{t('rle.glossaryBadge')}</span>
-            <h3 className="text-xl font-black text-white">{t('rle.glossaryTitle')} {txText(appText, scenario.titleAr)}</h3>
+            <h3 className="text-xl font-black text-white">{t('rle.glossaryTitle')} {t(`rle.scenario.${scenario.id}`)}</h3>
           </div>
         </div>
 

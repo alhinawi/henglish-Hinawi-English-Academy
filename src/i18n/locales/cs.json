@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "Angličtina pro každodenní život",
   "pb.unitIdioms": "idiom",
   "pb.unitSlang": "slangový výraz",
-  "pb.unitGenZ": "výraz generace Z"
+  "pb.unitGenZ": "výraz generace Z",
+  "rle.scenario.sim-airport-checkin": "Odbavení na letišti a odevzdání zavazadel",
+  "rle.scenario.sim-restaurant-ordering": "Objednávání v luxusní restauraci",
+  "rle.scenario.sim-doctor-appointment": "Popis příznaků u lékaře",
+  "rle.scenario.sim-job-interview": "Pracovní pohovor v mezinárodní technologické firmě",
+  "rle.scenario.sim-coffee-shop": "Objednávka v kavárně a přátelský rozhovor",
+  "rle.scenario.sim-hotel-checkin": "Check-in v hotelu a požadavky na pokoj",
+  "rle.scenario.sim-pharmacy-visit": "Návštěva lékárny a pokyny k léku",
+  "rle.scenario.sim-clothing-shopping": "Nákup oblečení",
+  "rle.scenario.sim-supermarket-shopping": "Nákup v supermarketu"
 }
