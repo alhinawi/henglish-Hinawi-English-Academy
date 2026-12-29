@@ -23,7 +23,7 @@ export const SpeakingPage: React.FC = () => {
     },
     {
       q: 'How many English lessons will you have completed by the end of this month?',
-      hintAr: 'تكلم عن استمراريتك في منصة هناوي.',
+      hintAr: 'تكلم عن استمراريتك في التعلم مع Henglish Academy.',
       starter: 'By the end of this month, I will have completed...',
     },
   ];

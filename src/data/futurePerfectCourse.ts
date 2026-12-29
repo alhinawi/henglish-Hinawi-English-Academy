@@ -450,7 +450,7 @@ export const FUTURE_PERFECT_LESSONS: LessonContent[] = [
         en: 'By the end of this month, you will have completed 100 speaking exercises.',
         ar: 'بحلول نهاية هذا الشهر، هتكون أنجزت ١٠٠ تمرين محادثة.',
         highlight: 'By the end of this month',
-        context: 'منصة هناوي إنجلش',
+        context: 'Henglish Academy',
       },
     ],
     commonMistakes: [
