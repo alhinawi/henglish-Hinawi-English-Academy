@@ -3,7 +3,7 @@ import ClientOnly from '../ClientOnly';
 
 export const metadata: Metadata = {
   title: 'عن المنصة | Henglish Academy',
-  description: 'عن منصة هناوي إنجلش الأكاديمية ورؤيتها لتعليم الإنجليزية.',
+  description: 'عن Henglish Academy ورؤيتها لتعليم الإنجليزية.',
 };
 
 export default function Page() {
