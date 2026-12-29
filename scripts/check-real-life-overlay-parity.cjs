@@ -69,10 +69,173 @@ for (const file of overlays) {
   }
 }
 
+// A scene title names the situation, the way the English titles do: a noun phrase.
+// The guard reads the shape of the title (verb plus object) instead of matching a
+// list of prefixes, because the regression it exists for shipped infinitives and
+// imperatives at the start or the end of the title ("Kleidung einkaufen",
+// "Describir síntomas al médico", "Acheter des vêtements"), and because a prefix
+// list flags real nouns ("Peça de roupa para experimentar" in pt,
+// "Compra en el supermercado" in es).
+// Languages whose titles are verb phrases by their own convention (vi, th, id, ms,
+// sw, hi, bn, fa, he, ur) are outside the verb lists on purpose; their titles are
+// checked for the sentence and lowercase shapes only.
+const TITLE_VERBS = new Set([
+  // de
+  'einkaufen', 'kaufen', 'beschreiben', 'bestellen', 'reservieren', 'buchen', 'besuchen', 'bezahlen',
+  'anprobieren', 'zahlen', 'wählen', 'geben', 'sagen', 'fragen', 'nennen', 'achten', 'verwenden',
+  'vergleichen', 'denken', 'üben', 'prüfen', 'tragen', 'bleiben', 'lesen', 'hören', 'sehen', 'nehmen',
+  'erklären', 'wiederholen', 'antworten', 'öffnen', 'warten', 'vermeiden', 'benutzen', 'nutzen',
+  // fr
+  'acheter', 'décrire', 'commander', 'réserver', 'visiter', 'payer', 'essayer', 'choisir', 'demander',
+  'expliquer', 'répéter', 'comparer', 'dire', 'prendre', 'appeler',
+  // es
+  'comprar', 'describir', 'pedir', 'reservar', 'visitar', 'pagar', 'probar', 'elegir', 'preguntar',
+  'explicar', 'repetir', 'comparar', 'decir', 'tomar', 'pide', 'describe', 'reserva', 'compra',
+  'visita', 'elige', 'ordena', 'paga', 'pregunta', 'explica',
+  // it
+  'comprare', 'descrivere', 'ordinare', 'prenotare', 'visitare', 'pagare', 'provare', 'scegliere',
+  'chiedere', 'spiegare', 'ripetere', 'confrontare', 'dire', 'prendere', 'ordina', 'prenota',
+  'compra', 'visita', 'paga', 'descrivi', 'acquista',
+  // pt
+  'comprar', 'descrever', 'pedir', 'reservar', 'visitar', 'pagar', 'experimentar', 'escolher',
+  'perguntar', 'explicar', 'repetir', 'comparar', 'dizer', 'pegar', 'peça', 'compre', 'reserve',
+  'visite', 'descreva',
+  // ru
+  'купить', 'описать', 'заказать', 'забронировать', 'посетить', 'оплатить', 'примерить', 'выбрать',
+  'спросить', 'объяснить', 'повторить', 'сравнить', 'сказать', 'взять',
+  // tr
+  'almak', 'satın almak', 'vermek', 'yapmak', 'etmek', 'anlatmak', 'açıklamak', 'sormak', 'ödemek',
+  'denemek', 'seçmek', 'karşılaştırmak', 'söylemek', 'rezervasyon yapmak',
+  // nl, pl, sv, cs, hu, ro, uk, el
+  'kopen', 'beschrijven', 'bestellen', 'reserveren', 'bezoeken', 'betalen', 'passen', 'kiezen',
+  'vragen', 'uitleggen', 'herhalen', 'vergelijken', 'zeggen', 'nemen',
+  'kupić', 'kupować', 'opisać', 'zamówić', 'zarezerwować', 'odwiedzić', 'zapłacić', 'przymierzyć',
+  'wybrać', 'zapytać', 'wyjaśnić', 'powtórzyć', 'porównać', 'powiedzieć',
+  'köpa', 'beskriva', 'beställa', 'boka', 'besöka', 'betala', 'prova', 'välja', 'fråga', 'förklara',
+  'upprepa', 'jämföra', 'säga',
+  'koupit', 'popsat', 'objednat', 'rezervovat', 'navštívit', 'zaplatit', 'vyzkoušet', 'vybrat',
+  'zeptat', 'vysvětlit', 'zopakovat', 'porovnat', 'říct',
+  'vásárolni', 'venni', 'leírni', 'rendelni', 'foglalni', 'meglátogatni', 'fizetni', 'felpróbálni',
+  'választani', 'kérdezni', 'elmagyarázni', 'megismételni', 'összehasonlítani', 'mondani',
+  'cumpăra', 'descrie', 'comanda', 'rezerva', 'vizita', 'plăti', 'proba', 'alege', 'întreba',
+  'explica', 'repeta', 'compara', 'spune',
+  'купити', 'описати', 'замовити', 'забронювати', 'відвідати', 'оплатити', 'приміряти', 'вибрати',
+  'запитати', 'пояснити', 'повторити', 'порівняти', 'сказати',
+  'αγοράζω', 'αγοράσω', 'περιγράψω', 'παραγγείλω', 'κρατήσω', 'επισκεφτώ', 'πληρώσω', 'δοκιμάσω',
+  'διαλέξω', 'ρωτήσω', 'εξηγήσω', 'επαναλάβω', 'συγκρίνω', 'πω',
+]);
+// A word before the final verb that turns it into a purpose clause keeps the title
+// nominal: "Peça de roupa para experimentar", "Ropa para probar".
+const TITLE_INFINITIVE_MARKERS = new Set([
+  'para', 'pour', 'à', 'zu', 'um', 'для', 'на', 'to', 'per', 'om', 'att', 'for', 'dla', 'pro', 'за',
+  'щоб', 'için', 'për', 'a', 'al', 'de', 'di', 'da', 'do', 'na', 'v', 've', 'y',
+  // determiners: "Lista de la compra" is a noun phrase even though compra is also a verb form
+  'la', 'el', 'los', 'las', 'un', 'una', 'unos', 'unas', 'lo', 'il', 'i', 'gli', 'le', 'les', 'l',
+  'der', 'die', 'das', 'den', 'dem', 'des', 'een', 'het', 'et',
+]);
+// A word after an opening verb that keeps the title nominal: the verb there is a
+// noun that takes a prepositional phrase, as in "Compra en el supermercado" or
+// "Einkaufen im Supermarkt".
+const TITLE_PREPOSITIONS = new Set([
+  'im', 'in', 'am', 'an', 'auf', 'bei', 'beim', 'zum', 'zur', 'von', 'vom', 'mit', 'für', 'aus', 'nach',
+  'au', 'aux', 'à', 'en', 'dans', 'sur', 'pour', 'avec', 'chez', 'par', 'depuis', 'pendant',
+  'a', 'al', 'de', 'del', 'con', 'para', 'por', 'desde', 'durante', 'sobre', 'e',
+  'di', 'da', 'dal', 'alla', 'allo', 'con', 'per', 'su', 'nel', 'nella', 'tra', 'fra', 'ai', 'al',
+  'do', 'no', 'na', 'em', 'com', 'ao', 'à', 'dos', 'das', 'nos', 'nas',
+  'в', 'во', 'на', 'с', 'со', 'о', 'об', 'у', 'к', 'ко', 'по', 'из', 'от', 'до', 'для', 'при',
+  've', 'ile', 'için', 'de', 'da', 'ta', 'te',
+  'op', 'bij', 'met', 'voor', 'van', 'uit', 'naar', 'over',
+  'w', 'we', 'z', 'ze', 'u', 'o', 'przy', 'po', 'pod', 'nad',
+  'på', 'hos', 'till', 'från', 'med', 'för', 'vid', 'under',
+  'pro', 'při', 'za', 'k', 'ke', 'od', 's', 'se',
+  'ban', 'ben', 'bir',
+]);
+function titleReadsAsInstruction(title) {
+  const clean = title.trim();
+  const words = clean.split(/\s+/).map(word => word.replace(/[.,;:!?"«»()]/g, ''));
+  const lower = words.map(word => word.toLowerCase());
+  if (lower.length > 1) {
+    const last = lower[lower.length - 1];
+    const lastTwo = lower.slice(-2).join(' ');
+    const beforeLast = lower[lower.length - 2];
+    if (TITLE_VERBS.has(last) && !TITLE_INFINITIVE_MARKERS.has(beforeLast)) return `ends with the verb "${last}"`;
+    if (TITLE_VERBS.has(lastTwo)) return `ends with the verb "${lastTwo}"`;
+  }
+  if (TITLE_VERBS.has(lower[0]) && lower.length > 1 && !TITLE_PREPOSITIONS.has(lower[1])) return `opens with the verb "${lower[0]}"`;
+  // Scripts written without spaces need their own shape.
+  // Japanese mixes kanji with kana, so the kana test has to run first: a title made
+  // of kanji plus a kana ending would otherwise leave through the Han branch.
+  if (/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(clean)) return /[うくぐすつぬぶむる]$/.test(clean) ? 'ends with a dictionary-form verb' : '';
+  if (/\p{Script=Han}/u.test(clean)) return /^[买订点访描]/.test(clean) ? 'opens with a verb' : '';
+  if (/\p{Script=Hangul}/u.test(clean)) return /다$/.test(clean) ? 'ends with a dictionary-form verb' : '';
+  return '';
+}
+function assertTitleStyle(scenarios, label = '') {
+  for (const scene of scenarios) {
+    for (const title of [scene.title, ...Object.values(scene.titles ?? {})]) {
+      if (typeof title !== 'string' || !title.trim()) continue;
+      const where = `${label}${scene.id} title "${title}"`;
+      assert(!/[.。।!?]$/.test(title.trim()), `${where} ends like a sentence`);
+      const instruction = titleReadsAsInstruction(title);
+      assert(!instruction, `${where} reads as an instruction: ${instruction}`);
+      const first = [...title.trim()][0];
+      if (/\p{L}/u.test(first) && first !== first.toUpperCase()) assert.fail(`${where} starts with a lowercase letter`);
+    }
+  }
+}
+const titlesByLocale = {};
+for (const file of overlays) {
+  const map = JSON.parse(fs.readFileSync(`public/data/app-i18n/realLifeSimulationsData/${file}`, 'utf8'));
+  titlesByLocale[file] = data.map(scene => map[scene.titleAr]);
+}
+const titleScenarios = data.map((scene, index) => ({
+  id: scene.id,
+  title: scene.title,
+  titles: Object.fromEntries(Object.entries(titlesByLocale).map(([file, titles]) => [file, titles[index]])),
+}));
+assertTitleStyle(titleScenarios);
+// Self-checks: the guard must reject the shapes QA caught, and it must keep
+// accepting the titles that really are noun phrases.
+const rejects = [
+  ['es.json', 'Compra en el supermercado.', /ends like a sentence/],
+  ['de.json', 'Bestellen Sie Essen im Restaurant', /reads as an instruction/],
+  ['de.json', 'Kleidung einkaufen', /reads as an instruction/],
+  ['de.json', 'Beschwerden beim Arztbesuch beschreiben', /reads as an instruction/],
+  ['es.json', 'Describir síntomas al médico', /reads as an instruction/],
+  ['fr.json', 'Acheter des vêtements', /reads as an instruction/],
+  ['it.json', 'Descrivere i sintomi al medico', /reads as an instruction/],
+  ['pt.json', 'Comprar roupas', /reads as an instruction/],
+  ['ru.json', 'Купить одежду', /reads as an instruction/],
+  ['tr.json', 'Kıyafet satın almak', /reads as an instruction/],
+  ['es.json', 'comprar ropa', /reads as an instruction/],
+  ['ja.json', '医師に症状を伝える', /ends with a dictionary-form verb/],
+  ['es.json', 'compras en el supermercado', /starts with a lowercase letter/],
+];
+for (const [file, title, expected] of rejects) {
+  const doctored = JSON.parse(JSON.stringify(titleScenarios));
+  doctored[0].titles[file] = title;
+  assert.throws(() => assertTitleStyle(doctored, 'self-check: '), expected, `guard must reject ${file} "${title}"`);
+}
+const accepts = [
+  ['de.json', 'Einkaufen im Supermarkt'],
+  ['de.json', 'Einkauf im Supermarkt'],
+  ['pt.json', 'Peça de roupa para experimentar'],
+  ['es.json', 'Compra en el supermercado'],
+  ['es.json', 'Visita a la farmacia e instrucciones del medicamento'],
+  ['es.json', 'Ropa para probar'],
+  ['es.json', 'Lista de la compra'],
+  ['ja.json', 'スーパーマーケットでの買い物'],
+];
+for (const [file, title] of accepts) {
+  const candidate = JSON.parse(JSON.stringify(titleScenarios));
+  candidate[0].titles[file] = title;
+  assert.doesNotThrow(() => assertTitleStyle(candidate, 'self-check: '), `guard must accept ${file} "${title}"`);
+}
+
 // German still covers the three rewritten supermarket replies.
 const de = JSON.parse(fs.readFileSync('public/data/app-i18n/realLifeSimulationsData/de.json', 'utf8'));
 for (const text of ['اللبن فين؟', 'السعر ده على المحل كله؟', 'عايز فلوس ورق؟']) {
   assert(typeof de[text] === 'string' && de[text].length > 5, 'de missing ' + text);
 }
 
-console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note in text or feedback, no copied feedback, every scene title in all 29 overlays: PASS');
+console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note in text or feedback, no copied feedback, every scene title in all 29 overlays, no title that ends like a sentence or reads as an instruction: PASS');
