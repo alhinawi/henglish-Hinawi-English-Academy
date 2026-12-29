@@ -84,7 +84,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       icon: BookA,
       route: "vocabulary" as PageRoute,
       color: "from-[#c4ff55]/20 to-[#41e7ff]/10",
-      badge: "Spaced Repetition",
+      badge: t("dash.acad.vocabulary.badge"),
       lessonsCount: t("dash.acad.vocabulary.lessons"),
       accentColor: "#c4ff55",
     },
@@ -96,7 +96,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       icon: Mic,
       route: "speaking" as PageRoute,
       color: "from-[#ff4f9a]/20 to-[#9b7bff]/20",
-      badge: "Interactive Dialogues",
+      badge: t("dash.acad.speaking.badge"),
       lessonsCount: t("dash.acad.speaking.lessons"),
       accentColor: "#ff4f9a",
     },
@@ -108,7 +108,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       icon: Headphones,
       route: "listening" as PageRoute,
       color: "from-[#9b7bff]/20 to-[#41e7ff]/10",
-      badge: "Audio Lab",
+      badge: t("dash.acad.listening.badge"),
       lessonsCount: t("dash.acad.listening.lessons"),
       accentColor: "#9b7bff",
     },
@@ -120,7 +120,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       icon: BookOpen,
       route: "reading" as PageRoute,
       color: "from-[#41e7ff]/20 to-[#c4ff55]/10",
-      badge: "Reading Hub",
+      badge: t("dash.acad.reading.badge"),
       lessonsCount: t("dash.acad.reading.lessons"),
       accentColor: "#41e7ff",
     },
@@ -132,7 +132,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       icon: PenTool,
       route: "writing" as PageRoute,
       color: "from-[#ffd166]/20 to-[#41e7ff]/10",
-      badge: "Formal & Casual",
+      badge: t("dash.acad.writing.badge"),
       lessonsCount: t("dash.acad.writing.lessons"),
       accentColor: "#ffd166",
     },
@@ -144,7 +144,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       icon: Volume2,
       route: "pronunciation" as PageRoute,
       color: "from-[#c4ff55]/20 to-[#ff4f9a]/15",
-      badge: "IPA & Accents",
+      badge: t("dash.acad.pronunciation.badge"),
       lessonsCount: t("dash.acad.pronunciation.lessons"),
       accentColor: "#c4ff55",
     },
@@ -156,7 +156,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       icon: Compass,
       route: "real-life" as PageRoute,
       color: "from-[#ff4f9a]/20 to-[#ffd166]/20",
-      badge: "Practical Survival",
+      badge: t("dash.acad.realLife.badge"),
       lessonsCount: t("dash.acad.realLife.lessons"),
       accentColor: "#ff4f9a",
     },
@@ -348,6 +348,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     {lang !== 'en' && <div className="text-[10px] text-[#b9b6d5]/70 font-mono en">
                       {goal.title}
                     </div>}
+
                   </div>
                 </div>
 
