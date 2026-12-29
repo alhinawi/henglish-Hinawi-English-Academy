@@ -7,6 +7,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { DEFAULT_LANG, FALLBACK_LANG, languageInfo } from './languages';
 import { initialUiLanguage, validUiLanguage } from './initialLanguage';
+import { BOOT_LANG_GLOBAL } from './bootLocale';
 import arMessages from './locales/ar.json';
 import enMessages from './locales/en.json';
 
@@ -81,17 +82,25 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [lang, setLangState] = useState<string>(() => {
     let fromUrl: string | null = null;
     let savedChoice: string | null = null;
+    let booted: string | undefined;
     try { fromUrl = new URLSearchParams(window.location.search).get('lang'); } catch { /* server render */ }
     try { savedChoice = localStorage.getItem(STORAGE_KEY); } catch { /* private mode */ }
+    try { booted = (window as unknown as Record<string, unknown>)[BOOT_LANG_GLOBAL] as string | undefined; } catch { /* server render */ }
     const browserLanguage = typeof navigator === 'undefined' ? undefined : navigator.languages?.[0] || navigator.language;
-    const initial = initialUiLanguage(fromUrl, savedChoice, browserLanguage);
+    // The head script already settled the language before paint; reuse its answer.
+    const initial = validUiLanguage(booted) ? booted : initialUiLanguage(fromUrl, savedChoice, browserLanguage);
     // A language URL is an explicit choice; automatic detection is not saved.
     if (validUiLanguage(fromUrl)) {
       try { localStorage.setItem(STORAGE_KEY, fromUrl); } catch { /* private mode */ }
     }
     return initial;
   });
-  const [messages, setMessages] = useState<Messages>(STATIC[lang] ?? STATIC[FALLBACK_LANG]);
+  // messages stays null until the table for the chosen language is in memory, so
+  // the page never paints another language's copy first. STATIC tables are ready
+  // synchronously; other locales arrive as their own chunk.
+  const [messages, setMessages] = useState<Messages | null>(() => STATIC[lang] ?? null);
+  const [loadedLang, setLoadedLang] = useState<string | null>(() => (STATIC[lang] ? lang : null));
+  const [bootTimedOut, setBootTimedOut] = useState(false);
   const setLang = (code: string) => {
     if (!validUiLanguage(code)) return;
     setLangState(code);
@@ -103,6 +112,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     loadMessages(lang).then((m) => {
       if (cancelled) return;
       setMessages(m ?? (STATIC[FALLBACK_LANG] as Messages));
+      setLoadedLang(lang);
     });
     const info = languageInfo(lang);
     document.documentElement.lang = info.code;
@@ -112,6 +122,15 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     };
   }, [lang]);
 
+  // A chunk that never arrives must not leave the splash up forever: after a
+  // short wait the page renders with the fallback language.
+  useEffect(() => {
+    if (loadedLang === lang) return;
+    const timer = setTimeout(() => setBootTimedOut(true), 4000);
+    return () => clearTimeout(timer);
+  }, [lang, loadedLang]);
+
+  const table = messages ?? (STATIC[FALLBACK_LANG] as Messages);
   const value = useMemo<LanguageContextValue>(() => {
     const info = languageInfo(lang);
     const en = STATIC[FALLBACK_LANG] as Messages;
@@ -120,9 +139,13 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       lang,
       dir: info.dir,
       setLang,
-      t: (key: string) => messages[key] ?? en[key] ?? ar[key] ?? key,
+      t: (key: string) => table[key] ?? en[key] ?? ar[key] ?? key,
     };
-  }, [lang, messages]);
+  }, [lang, table]);
+
+  // Waiting for the language table: render nothing so the static boot splash in
+  // the document shell stays on screen instead of English copy.
+  if (!messages && !bootTimedOut) return null;
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 };

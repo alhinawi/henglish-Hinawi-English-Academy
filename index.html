@@ -2,6 +2,20 @@
 <html lang="ar" dir="rtl" class="dark">
   <head>
     <meta charset="UTF-8" />
+    <!-- Settle the interface language before the first paint. Mirrors src/i18n/bootLocale.ts. -->
+    <script>
+      (function(){try{
+        var codes=["ar","en","de","fr","es","pt","it","ru","tr","zh","ja","ko","hi","ur","fa","id","ms","bn","nl","pl","uk","sv","el","he","th","vi","ro","cs","hu","sw"],rtl=["ar","ur","fa","he"],lang=null;
+        try{var q=new URLSearchParams(window.location.search).get('lang');if(q&&codes.indexOf(q)>-1)lang=q;}catch(e){}
+        if(!lang){try{var s=localStorage.getItem('henglish_ui_lang_v1');if(s&&codes.indexOf(s)>-1)lang=s;}catch(e){}}
+        if(!lang){var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];var tag=(list[0]||'').replace(/_/g,'-').split('-');var primary=(tag[0]||'').toLowerCase();var region=null;for(var i=1;i<tag.length;i++){if(/^[A-Za-z]{2}$|^[0-9]{3}$/.test(tag[i])){region=tag[i].toUpperCase();break;}}if(/^[a-z]{2,3}$/.test(primary)){lang=(primary==='ar'||region==='EG')?'ar':'en';}}
+        if(!lang)lang='ar';
+        window.__henglishBootLang=lang;
+        document.documentElement.setAttribute('lang',lang);
+        document.documentElement.setAttribute('dir',rtl.indexOf(lang)>-1?'rtl':'ltr');
+        document.documentElement.setAttribute('data-lang',lang);
+      }catch(e){}})();
+    </script>
     <link rel="icon" type="image/png" href="/logo-clean.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0c0b20" />

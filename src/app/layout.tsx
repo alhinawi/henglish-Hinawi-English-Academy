@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { BOOT_LOCALE_SCRIPT } from '../i18n/bootLocale';
 import './globals.built.css';
 
 export const metadata: Metadata = {
@@ -36,6 +37,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl" className="dark">
       <head>
+        {/* Settle the interface language before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: BOOT_LOCALE_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
