@@ -33,6 +33,43 @@ for path, keys in sets.items():
     else:
         print(f'WARN parity {path}: {detail} (falls back to en until next delta)')
 
+# --- gate 3: no value may be the English source string (ratcheted baseline) ---
+# Key parity only proves a key exists. A locale can carry the English sentence as its
+# value and still pass, which is how untranslated copy reached the French and Turkish
+# UI. Every value must differ from en.json unless the key is language-neutral (exam
+# names, unit codes, voice names) or the pair is listed as outstanding debt in
+# scripts/i18n-identical-baseline.json. That baseline may only shrink: a listed pair
+# that is now translated, or whose key changed, fails until the file is updated.
+NEUTRAL_KEYS = {'at.defaultVoice'}
+NEUTRAL_RE = re.compile(r'^[A-Z0-9][A-Z0-9 .+/-]{0,5}$')
+en_all = json.load(open('src/i18n/locales/en.json', encoding='utf-8'))
+baseline_path = 'scripts/i18n-identical-baseline.json'
+baseline = json.load(open(baseline_path, encoding='utf-8')) if os.path.exists(baseline_path) else {}
+debt_total = 0
+for path, keys in sets.items():
+    lang = os.path.basename(path).removesuffix('.json')
+    if lang == 'en':
+        continue
+    data = json.load(open(path, encoding='utf-8'))
+    grandfathered = set(baseline.get(lang, []))
+    identical = []
+    for k, v in data.items():
+        src = en_all.get(k)
+        if not isinstance(v, str) or not isinstance(src, str) or not v.strip() or v.strip() != src.strip():
+            continue
+        if k in NEUTRAL_KEYS or NEUTRAL_RE.fullmatch(v.strip()):
+            continue
+        identical.append(k)
+    new_leaks = sorted(set(identical) - grandfathered)
+    if new_leaks:
+        fail = True
+        print(f'FAIL identical {path}: {len(new_leaks)} value(s) still the English source: {new_leaks[:5]}')
+    stale = sorted(grandfathered - set(identical))
+    if stale:
+        fail = True
+        print(f'FAIL baseline {path}: {len(stale)} listed key(s) no longer identical: {stale[:5]} (remove them from {baseline_path})')
+    debt_total += len(grandfathered & set(identical))
+
 # --- gate 2: arabic ratchet ---
 baseline = json.load(open('scripts/i18n-arabic-baseline.json', encoding='utf-8'))
 files = [f for f in glob.glob('src/**/*.ts', recursive=True) + glob.glob('src/**/*.tsx', recursive=True)
@@ -50,7 +87,7 @@ for f in files:
         fail = True
         print(f'FAIL arabic {f}: {n} strings (baseline {allowed}). Move UI strings to src/i18n/locales.')
 
-print(f'i18n check: {len(locales)} locales, {len(base)} keys each; arabic UI strings {new_total} (baseline {sum(baseline.values())})')
+print(f'i18n check: {len(locales)} locales, {len(base)} keys each; arabic UI strings {new_total} (baseline {sum(baseline.values())}); English-identical values outstanding {debt_total}')
 # Existing glossary-protected labels must not regress after machine emission.
 import subprocess
 if subprocess.run(['node', 'scripts/grammar-glossary.mjs', '--check']).returncode:
