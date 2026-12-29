@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, CheckCircle2, Calendar, Sparkles } from 'lucide-react';
 import { playSound } from '../utils/audio';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export const TimelineVisualizer: React.FC = () => {
+  const { t } = useLanguage();
   const [activeStep, setActiveStep] = useState<number>(1); // 0 = Now, 1 = Completed, 2 = Deadline
 
   const steps = [
@@ -57,7 +59,7 @@ export const TimelineVisualizer: React.FC = () => {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-[#41e7ff]/15 text-[#41e7ff] border border-[#41e7ff]/30 mb-2">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>INTERACTIVE TIMELINE EXPLORER</span>
+            <span>{t('tlv.badge')}</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-black text-white">
             تخيّل الخط الزمني للمستقبل التام

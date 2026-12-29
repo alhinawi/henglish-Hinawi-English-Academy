@@ -530,7 +530,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 {t('dash.movieTitle')}
               </h3>
               <p className="text-xs font-mono text-[#ff4f9a]/80 en mt-0.5">
-                Learn English Through Movies Studio
+                {t('dash.moviesBadge')}
               </p>
             </div>
 

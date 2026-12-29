@@ -231,7 +231,7 @@ export const TranslationStudioPage: React.FC<TranslationStudioPageProps> = ({ us
             <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight min-w-0 flex flex-wrap items-center gap-2">
               <span className="min-w-0 break-words [overflow-wrap:anywhere]">{t('ts.badge')}</span>
               <span className="shrink-0 whitespace-nowrap text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-[#41e7ff] text-black">
-                PRO STUDIO
+                {t('ts.proBadge')}
               </span>
             </h1>
           </div>

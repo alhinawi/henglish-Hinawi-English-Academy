@@ -140,7 +140,7 @@ export const AdminServerGate: React.FC<{ children: React.ReactNode }> = ({ child
 
   return (
     <div dir="rtl" className="space-y-8">
-      <header className="flex flex-wrap items-center justify-between gap-4"><div className="space-y-2"><p className="text-[#ffd166] text-xs font-bold">HENGLISH ADMIN</p><h1 className="text-2xl sm:text-3xl font-black">{t('sg.adminTitle')}</h1><p className="text-xs text-[#b9b6d5]">{t('sg.adminSub')}</p></div><button onClick={load} className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-xs"><RefreshCw className="w-4 h-4"/>{t('lb.refresh')}</button></header>
+      <header className="flex flex-wrap items-center justify-between gap-4"><div className="space-y-2"><p className="text-[#ffd166] text-xs font-bold">{t('adg.badge')}</p><h1 className="text-2xl sm:text-3xl font-black">{t('sg.adminTitle')}</h1><p className="text-xs text-[#b9b6d5]">{t('sg.adminSub')}</p></div><button onClick={load} className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-xs"><RefreshCw className="w-4 h-4"/>{t('lb.refresh')}</button></header>
       {/* Overview - same shape as the egypti admin dashboard */}
       {data && (
         <section className="space-y-6">

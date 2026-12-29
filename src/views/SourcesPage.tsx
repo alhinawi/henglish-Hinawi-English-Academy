@@ -175,7 +175,7 @@ export const SourcesPage: React.FC<{ learnerId?: string }> = ({ learnerId }) => 
       <div className="space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-[#ffd166]/15 text-[#ffd166] border border-[#ffd166]/30">
           <Sparkles className="w-3.5 h-3.5" />
-          <span dir="ltr">TOP RESOURCES</span>
+          <span dir="ltr">{t('src.topResources')}</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-white">{t('so.title')}</h1>
         <p className="text-base text-[#b9b6d5] max-w-3xl leading-relaxed">
@@ -351,7 +351,7 @@ export const SourcesPage: React.FC<{ learnerId?: string }> = ({ learnerId }) => 
           <div className="inline-flex items-center gap-2 text-[#ffd166]">
             <Lightbulb className="w-5 h-5" />
             <span className="text-xs font-black tracking-wide" dir="ltr">
-              PRO TIPS
+              {t('src.proTips')}
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-black text-white">{t('so.tipsTitle')}</h2>

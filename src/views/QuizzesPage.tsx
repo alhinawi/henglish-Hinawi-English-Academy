@@ -125,7 +125,7 @@ export const QuizzesPage: React.FC<QuizzesPageProps> = ({ onRecordScore, learner
       <div className="space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black bg-[#ffd166]/15 text-[#ffd166] border border-[#ffd166]/30 shadow-sm">
           <Sparkles className="w-4 h-4" />
-          <span>HENGLISH DYNAMIC ASSESSMENT REPOSITORY</span>
+          <span>{t('qz.badge')}</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-white font-['Cairo',sans-serif]">
           {t('qz.heroTitle')}

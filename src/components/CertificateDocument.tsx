@@ -137,7 +137,7 @@ export const CertificateDocument: React.FC<CertificateDocumentProps> = ({
             color: "#ffd166",
           }}
         >
-          HENGLISH ACADEMY
+          {t('brand.badge')}
         </div>
         <div
           style={{
@@ -358,7 +358,7 @@ export const CertificateDocument: React.FC<CertificateDocumentProps> = ({
                 textTransform: "uppercase",
               }}
             >
-              Chief Academic Director
+              {t('cd.directorTitle')}
             </div>
           </div>
         </div>

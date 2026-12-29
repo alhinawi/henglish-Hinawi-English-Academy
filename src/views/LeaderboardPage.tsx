@@ -17,7 +17,7 @@ export function LeaderboardPage({onNavigate, authenticated}: {onNavigate: (route
   const mine = rows.find(r => r.own);
   return <div dir="rtl" className="max-w-4xl mx-auto space-y-7">
     <header className="rounded-3xl overflow-hidden border border-[#ffd166]/25 bg-linear-to-br from-[#292044] via-[#171632] to-[#0c0b20] p-6 sm:p-10 space-y-4 relative">
-      <div className="flex items-center justify-between gap-3"><span className="text-[#ffd166] text-xs font-black tracking-widest" dir="ltr">HENGLISH LEADERBOARD</span><Trophy className="w-10 h-10 text-[#ffd166]"/></div>
+      <div className="flex items-center justify-between gap-3"><span className="text-[#ffd166] text-xs font-black tracking-widest" dir="ltr">{t('lb.badge')}</span><Trophy className="w-10 h-10 text-[#ffd166]"/></div>
       <h1 className="text-3xl sm:text-4xl font-black">{t('lb.title')}</h1>
       <p className="text-sm text-[#dedbf4] leading-7 max-w-xl">{t('lb.heroBody')}</p>
       <div className="flex flex-wrap gap-3 text-xs text-[#b9b6d5]"><span className="rounded-full px-3 py-2 bg-white/5">{t('lb.lessonChip')}</span><span className="rounded-full px-3 py-2 bg-white/5">{t('lb.quizChip')}</span></div>
