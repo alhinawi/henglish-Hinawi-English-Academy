@@ -258,4 +258,33 @@ for (const text of ['اللبن فين؟', 'السعر ده على المحل ك
   assert(typeof de[text] === 'string' && de[text].length > 5, 'de missing ' + text);
 }
 
-console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note in text or feedback, no copied feedback, every scene title in all 29 overlays, no title that ends like a sentence or reads as an instruction, no Arabic source inside a translation: PASS');
+// Every English line must exist in every overlay, and no overlay may carry a key
+// the English source does not have. A half-translated overlay reads as English
+// falling back mid-dialogue, which is what this test now blocks.
+function assertOverlayCoverage(maps, english) {
+  const englishKeys = Object.keys(english);
+  for (const [locale, map] of Object.entries(maps)) {
+    const missing = englishKeys.filter(key => !(key in map));
+    assert.deepEqual(missing.slice(0, 3), [], `${locale}.json is missing ${missing.length} English line(s)`);
+    const extra = Object.keys(map).filter(key => !(key in english));
+    assert.deepEqual(extra.slice(0, 3), [], `${locale}.json has ${extra.length} key(s) the English source does not`);
+    for (const key of englishKeys) {
+      assert(typeof map[key] === 'string' && map[key].trim().length > 0, `${locale}.json has an empty value for "${key.slice(0, 40)}"`);
+    }
+  }
+}
+const overlayMaps = {};
+for (const file of overlays) {
+  const locale = file.replace('.json', '');
+  if (locale === 'en') continue;
+  overlayMaps[locale] = JSON.parse(fs.readFileSync(`public/data/app-i18n/realLifeSimulationsData/${file}`, 'utf8'));
+}
+assertOverlayCoverage(overlayMaps, en);
+// Self-check: the guard must reject an overlay that drops one English line.
+{
+  const broken = JSON.parse(JSON.stringify(overlayMaps));
+  delete broken.th[Object.keys(en)[10]];
+  assert.throws(() => assertOverlayCoverage(broken, en), /th\.json is missing 1 English line/, 'guard must reject a dropped English line');
+}
+
+console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note in text or feedback, no copied feedback, every scene title in all 29 overlays, no title that ends like a sentence or reads as an instruction, no Arabic source inside a translation, every English line present in all 28 translated overlays: PASS');
