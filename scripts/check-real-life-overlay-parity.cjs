@@ -288,14 +288,18 @@ assertOverlayCoverage(overlayMaps, en);
 }
 
 // A quoted English practice phrase is the line the learner is meant to say, so a
-// translation may not translate it, re-punctuate it, or wrap it in foreign
-// quotes. The English source's own closing period stays outside the quote, three
-// dots stay three dots, and no backslash or CJK punctuation may touch it.
-const QUOTE_SPAN = /"([^"]{2,90})"/g;
+// translation may not translate it or re-punctuate it. The English source quotes
+// with straight or curly marks and every one of them is read. The phrase closes
+// without its own final period, and the sentence keeps the target language's own
+// stop outside the quote: 。 for Chinese and Japanese, a Latin period elsewhere,
+// । / ۔ where the language uses those.
+const QUOTE_SPAN = /"([^"]{2,90})"|“([^”]{2,90})”|„([^“”]{2,90})[“”]|«([^»]{2,90})»|『([^』]{2,90})』/g;
 const LATIN_ONLY = /^[A-Za-z][ -~]*$/;
 const FOREIGN_QUOTES = /[“«「『]([^”»」』]*)[”»」』]/g;
+const CJK_STOP_LOCALES = new Set(['zh', 'ja']);
+const DANDA_LOCALES = new Set(['hi', 'bn', 'ur']);
 const isEnglishQuote = value => LATIN_ONLY.test(value.trim()) && /[A-Za-z]{2,}/.test(value);
-const sourceQuotes = text => [...text.replace(/\\/g, '').matchAll(QUOTE_SPAN)].map(match => match[1]);
+const sourceQuotes = text => [...text.replace(/\\/g, '').matchAll(QUOTE_SPAN)].map(match => match.slice(1).find(group => group !== undefined));
 // The source's sentence period closes the translation sentence, not the quote.
 const corePhrase = phrase => (phrase.endsWith('...') ? phrase : phrase.replace(/\.$/, ''));
 
@@ -307,7 +311,9 @@ function assertQuotedEnglishIntact(maps, english, label = '') {
       assert(!/\\/.test(text), `${where} carries a backslash`);
       assert(!/(?<!\.)\.\.(?!\.)/.test(text), `${where} carries a doubled period`);
       assert(!/"\.(?=[^\s"»])/.test(text), `${where} puts a period inside the quote mid-sentence`);
-      assert(!/[。、]"[^"]*"|"[^"]*"[。、]/.test(text), `${where} puts CJK punctuation against a quoted English phrase`);
+      if (CJK_STOP_LOCALES.has(locale)) assert(!/"\./.test(text), `${where} ends a Chinese or Japanese sentence with a Latin period`);
+      else assert(!/"[。、]/.test(text), `${where} ends a sentence with Chinese or Japanese punctuation`);
+      if (DANDA_LOCALES.has(locale)) assert(!/"\.\s/.test(text), `${where} ends a Hindi, Bengali or Urdu sentence with a Latin period`);
       for (const match of text.matchAll(FOREIGN_QUOTES)) {
         assert(!isEnglishQuote(match[1]), `${where} wraps an English phrase in foreign quotes`);
       }
@@ -327,27 +333,44 @@ function assertQuotedEnglishIntact(maps, english, label = '') {
 const QUOTED_ENGLISH_LOCALES = ['zh', 'ja', 'id', 'ms', 'vi', 'uk', 'hi', 'sw', 'he', 'ko', 'ur', 'bn', 'fa', 'th'];
 const quotedEnglishMaps = Object.fromEntries(QUOTED_ENGLISH_LOCALES.map(locale => [locale, overlayMaps[locale]]));
 assertQuotedEnglishIntact(quotedEnglishMaps, en);
-// Self-check: the guard must reject each shape QA found in the stage-2b overlays.
+// Self-check: the guard must reject each shape QA found in the stage-2b overlays,
+// including an injection in a line whose English source quotes with curly marks.
 {
   const clone = () => JSON.parse(JSON.stringify(quotedEnglishMaps));
-  const medicineKey = Object.keys(en).find(key => en[key].includes('"strongest medicine."'));
+  const straightKey = Object.keys(en).find(key => en[key].includes('"strongest medicine."'));
+  const curlyKey = Object.keys(en).find(key => en[key].includes('“the strongest medicine.”'));
+  assert(straightKey && curlyKey, 'guard self-check needs both the straight-quoted and the curly-quoted source line');
   const rejects = [
-    ['a doubled period', '... bukan meminta "strongest medicine"..', /doubled period/],
-    ['a period inside the quote mid-sentence', '"strongest medicine".을 요구', /period inside the quote/],
-    ['a backslash', '... "strongest medicine\\"', /backslash/],
-    ['a translated phrase', '... "أقوى دواء".', /does not carry the English phrase/],
-    ['CJK punctuation against the quote', '... "strongest medicine"。', /CJK punctuation/],
-    ['the source period kept inside the quote', '... "strongest medicine."', /keeps the source period inside the quote/],
-    ['foreign quotes around the phrase', '... «strongest medicine».', /wraps an English phrase in foreign quotes/],
+    ['th', straightKey, 'a doubled period', '... bukan meminta "strongest medicine"..', /doubled period/],
+    ['ko', straightKey, 'a period inside the quote mid-sentence', '"strongest medicine".을 요구', /period inside the quote/],
+    ['th', straightKey, 'a backslash', '... "strongest medicine\\"', /backslash/],
+    ['th', straightKey, 'a translated phrase', '... "أقوى دواء".', /does not carry the English phrase/],
+    ['th', straightKey, 'the source period kept inside the quote', '... "strongest medicine."', /keeps the source period inside the quote/],
+    ['th', straightKey, 'foreign quotes around the phrase', '... «strongest medicine».', /wraps an English phrase in foreign quotes/],
+    ['th', curlyKey, 'a translated phrase in a curly-quoted source line', '... "أقوى دواء".', /does not carry the English phrase/],
+    ['ko', curlyKey, 'a period inside a curly-quoted source line', '"the strongest medicine".을', /period inside the quote/],
+    ['hi', curlyKey, 'a Latin period closing a Hindi sentence', '"the strongest medicine". मांगने', /Latin period/],
   ];
-  for (const [name, value, expected] of rejects) {
+  for (const [locale, key, name, value, expected] of rejects) {
     const broken = clone();
-    broken.th[medicineKey] = value;
+    broken[locale][key] = value;
     assert.throws(() => assertQuotedEnglishIntact(broken, en), expected, `guard must reject ${name}`);
   }
+  const cjk = clone();
+  cjk.zh[curlyKey] = '该措辞情绪化，而不是要求"the strongest medicine".';
+  assert.throws(() => assertQuotedEnglishIntact(cjk, en), /Latin period/, 'guard must reject a Latin period closing a Chinese sentence');
+  const latin = clone();
+  latin.th[straightKey] = 'ข้อความนี้ไม่เหมาะ "strongest medicine"。';
+  assert.throws(() => assertQuotedEnglishIntact(latin, en), /Chinese or Japanese punctuation/, 'guard must reject CJK punctuation closing a Thai sentence');
   const good = clone();
-  good.th[medicineKey] = 'ถ้อยคำนี้ไม่เหมาะกับสถานการณ์ทางการแพทย์ ลองอธิบายอาการแทนการขอ "strongest medicine".';
+  good.th[straightKey] = 'ถ้อยคำนี้ไม่เหมาะกับสถานการณ์ทางการแพทย์ ลองอธิบายอาการแทนการขอ "strongest medicine".';
   assert.doesNotThrow(() => assertQuotedEnglishIntact(good, en), 'guard must accept a correctly quoted English phrase');
+  const goodZh = clone();
+  goodZh.zh[straightKey] = '这种说法带情绪，不适合就医场合。请平静而准确描述症状，而不是要求"strongest medicine"。';
+  assert.doesNotThrow(() => assertQuotedEnglishIntact(goodZh, en), 'guard must accept a Chinese sentence that closes with its own stop');
+  const goodHi = clone();
+  goodHi.hi[straightKey] = 'यह शब्द भावनात्मक है। "the strongest medicine" माँगने के बजाय लक्षणों का वर्णन करें।';
+  assert.doesNotThrow(() => assertQuotedEnglishIntact(goodHi, en), 'guard must accept a Hindi sentence with a danda');
 }
 
-console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note in text or feedback, no copied feedback, every scene title in all 29 overlays, no title that ends like a sentence or reads as an instruction, no Arabic source inside a translation, every English line present in all 28 translated overlays, every quoted English phrase intact with the source period outside the quote: PASS');
+console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note in text or feedback, no copied feedback, every scene title in all 29 overlays, no title that ends like a sentence or reads as an instruction, no Arabic source inside a translation, every English line present in all 28 translated overlays, every quoted English phrase intact with the source period outside the quote and the sentence stop in the target language own punctuation: PASS');
