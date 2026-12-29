@@ -4,20 +4,27 @@
  *
  * House rule: every locale writes numbers with Latin digits (0-9), even when
  * the script has its own numeral forms (Arabic-Indic, Persian, Devanagari,
- * Bengali, Thai, fullwidth, ...). Arabic (ar.json) is the source language and
- * is exempt. English (en.json) is the reference and is exempt too.
+ * Bengali, Thai, Adlam, fullwidth, ...). Matching every \p{Nd} digit and then
+ * excluding ASCII 0-9 keeps this future-proof without a block list.
+ * Arabic (ar.json) is the source language and is exempt. English (en.json) is
+ * the reference and is exempt too.
  */
 const fs = require('fs');
 const path = require('path');
 
 const DIR = path.join(process.cwd(), 'src/i18n/locales');
 const EXEMPT = new Set(['ar.json', 'en.json']);
-const NON_LATIN_DIGIT =
-  /[\u0660-\u0669\u06f0-\u06f9\u0966-\u096f\u09e6-\u09ef\u0a66-\u0a6f\u0ae6-\u0aef\u0b66-\u0b6f\u0be6-\u0bef\u0c66-\u0c6f\u0ce6-\u0cef\u0d66-\u0d6f\u0de6-\u0def\u0e50-\u0e59\u0ed0-\u0ed9\u0f20-\u0f29\u1040-\u1049\u17e0-\u17e9\u1810-\u1819\uff10-\uff19]/;
+// Every Unicode decimal-digit character (\p{Nd}), then ignore plain ASCII 0-9.
+const ANY_DECIMAL_DIGIT = /\p{Nd}/u;
+const ASCII_DIGITS = /[0-9]/g;
+
+function hasNonLatinDigit(value) {
+  return ANY_DECIMAL_DIGIT.test(value.replace(ASCII_DIGITS, ''));
+}
 
 function walk(value, prefix, out) {
   if (typeof value === 'string') {
-    if (NON_LATIN_DIGIT.test(value)) out.push([prefix, value]);
+    if (hasNonLatinDigit(value)) out.push([prefix, value]);
     return;
   }
   if (value && typeof value === 'object') {
