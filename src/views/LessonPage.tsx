@@ -160,7 +160,7 @@ export const LessonPage: React.FC<LessonPageProps> = ({
         <section className="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-4">
           <div className="flex items-center gap-2 text-xs font-black text-[#41e7ff] uppercase tracking-wider">
             <Sparkles className="w-4 h-4" />
-            <span>{t('lp.goldenFormulaPrefix')} • {t('lp.goldenFormula')}</span>
+            <span>{t('lp.goldenFormula')}</span>
           </div>
           
           <div className="en flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 p-4 sm:p-6 rounded-2xl bg-black/40 border border-white/10 text-center">

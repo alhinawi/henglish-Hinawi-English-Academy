@@ -2108,9 +2108,8 @@
   "ts.vocabReviewPartial": "Zapisano w słownictwie na tym urządzeniu, ale nie w planie powtórek. Zezwól na przechowywanie danych i zapisz ponownie.",
   "sc.reviewPartial": "Ocena została zapisana, ale nie udało się zaktualizować trudnych zdań, ostatnich powtórek lub statystyk nauki. Nie powtarzaj oceny, aby ponowić te aktualizacje.",
   "vi.removeLine": "Usuń wiersz",
-  "rle.badgePrefix": "Immersyjny symulator życia",
-  "lp.goldenFormulaPrefix": "Złota formuła",
-  "lp.miniQuizPrefix": "Mini-test wiedzy",
+  "rle.badgePrefix": "Pełne zanurzenie",
+  "lp.miniQuizPrefix": "Sprawdź się",
   "at.badgePrefix": "Asystent nauki Henglish",
-  "slp.badgePrefix": "Akademia mówienia Henglish"
+  "slp.badgePrefix": "Mów z pewnością siebie"
 }

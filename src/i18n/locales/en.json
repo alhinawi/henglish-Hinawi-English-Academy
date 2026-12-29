@@ -3704,9 +3704,8 @@
   "tpr.wordReview.check.1": "The word form fits the sentence I intended.",
   "tpr.wordReview.check.2": "My sentence gives enough context to make the meaning clear.",
   "tpr.wordReview.clear": "Clear word-sentence checks only",
-  "rle.badgePrefix": "IMMERSIVE LIVING SIMULATOR",
-  "lp.goldenFormulaPrefix": "THE GOLDEN FORMULA",
-  "lp.miniQuizPrefix": "MINI KNOWLEDGE CHECK",
+  "rle.badgePrefix": "FULLY IMMERSIVE",
+  "lp.miniQuizPrefix": "TEST YOURSELF",
   "at.badgePrefix": "HENGLISH LEARNING ASSISTANT",
-  "slp.badgePrefix": "HENGLISH SPEAKING ACADEMY"
+  "slp.badgePrefix": "SPEAK WITH CONFIDENCE"
 }
