@@ -8,7 +8,7 @@
         var codes=["ar","en","de","fr","es","pt","it","ru","tr","zh","ja","ko","hi","ur","fa","id","ms","bn","nl","pl","uk","sv","el","he","th","vi","ro","cs","hu","sw"],rtl=["ar","ur","fa","he"],lang=null;
         try{var q=new URLSearchParams(window.location.search).get('lang');if(q&&codes.indexOf(q)>-1)lang=q;}catch(e){}
         if(!lang){try{var s=localStorage.getItem('henglish_ui_lang_v1');if(s&&codes.indexOf(s)>-1)lang=s;}catch(e){}}
-        if(!lang){var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];var tag=(list[0]||'').replace(/_/g,'-').split('-');var primary=(tag[0]||'').toLowerCase();var region=null;for(var i=1;i<tag.length;i++){if(/^[A-Za-z]{2}$|^[0-9]{3}$/.test(tag[i])){region=tag[i].toUpperCase();break;}}if(/^[a-z]{2,3}$/.test(primary)){lang=(primary==='ar'||region==='EG')?'ar':'en';}}
+        if(!lang){var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];var tag=(list[0]||'').replace(/_/g,'-').split('-');var primary=(tag[0]||'').toLowerCase();var cut=-1;for(var i=0;i<tag.length;i++){if(tag[i].length===1){cut=i;break;}}var base=cut<0?tag:tag.slice(0,cut);var region=null;for(var j=1;j<base.length;j++){if(/^[A-Za-z]{2}$|^[0-9]{3}$/.test(base[j])){region=base[j].toUpperCase();break;}}if(/^[a-z]{2,3}$/.test(primary)){lang=(primary==='ar'||region==='EG')?'ar':'en';}}
         if(!lang)lang='ar';
         window.__henglishBootLang=lang;
         document.documentElement.setAttribute('lang',lang);
@@ -63,6 +63,11 @@
   <body
     class="bg-[#0c0b20] text-[#f7f5ff] font-['Cairo',sans-serif] antialiased selection:bg-[#ff4f9a]/30 selection:text-[#ffd166] min-h-screen overflow-x-clip"
   >
+        <!-- Pre-JS splash: visible before the bundle runs, replaced by the app's own
+         language gate. Kept in sync with src/app/layout.tsx. -->
+    <div id="boot-splash" style="position:fixed;inset:0;z-index:9999;background:#0c0b20;display:flex;align-items:center;justify-content:center">
+      <img src="/logo-splash.png" alt="Henglish" width="128" height="128" style="object-fit:contain;filter:drop-shadow(0 0 18px rgba(255,209,102,0.45))" />
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

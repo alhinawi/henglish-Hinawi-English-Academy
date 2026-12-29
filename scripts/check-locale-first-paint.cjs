@@ -1,29 +1,120 @@
-// The interface language must be settled before the first paint, and no other
-// language's copy may paint while the requested table is still loading.
+// The interface language must be settled before the first paint, no other
+// language's copy may paint while the requested table loads, and the pre-paint
+// script must agree with initialUiLanguage on every input.
 const fs = require('fs');
+const vm = require('vm');
+const ts = require('typescript');
 const assert = require('assert/strict');
+
+function load(path, deps = {}) {
+  const c = { exports: {}, require: (name) => deps[name] };
+  vm.runInNewContext(
+    ts.transpileModule(fs.readFileSync(path, 'utf8'), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    }).outputText,
+    c,
+  );
+  return c.exports;
+}
+
+const languages = load('src/i18n/languages.ts');
+const initial = load('src/i18n/initialLanguage.ts', { './languages': languages });
+const boot = load('src/i18n/bootLocale.ts', { './languages': languages });
+const SCRIPT = boot.BOOT_LOCALE_SCRIPT;
+assert(typeof SCRIPT === 'string' && SCRIPT.length > 200, 'boot script must be a real script string');
+
+// Run the shipped script exactly as the browser would, then compare it with the
+// rule the app uses after hydration.
+function runScript(script, search, saved, browserLanguages) {
+  const attrs = {};
+  const sandbox = {
+    window: { location: { search } },
+    document: {
+      documentElement: {
+        setAttribute(name, value) { attrs[name] = value; },
+        getAttribute(name) { return attrs[name] ?? null; },
+      },
+    },
+    localStorage: { getItem: () => saved ?? null },
+    navigator: { languages: browserLanguages, language: browserLanguages[0] },
+    URLSearchParams,
+    console,
+  };
+  vm.runInNewContext(script, sandbox);
+  return {
+    lang: sandbox.window[boot.BOOT_LANG_GLOBAL],
+    attrs,
+  };
+}
+
+const CASES = [
+  ['?lang=es', null, ['ar-EG']],
+  ['?lang=tr', null, ['en-US']],
+  ['?lang=ur', 'fr', ['en-GB']],
+  ['?lang=xx', 'nl', ['en-US']],
+  ['', 'pt', ['ar-EG']],
+  ['', 'bad-code', ['ar-EG']],
+  ['', null, ['ar']],
+  ['', null, ['ar-EG']],
+  ['', null, ['AR_ma']],
+  ['', null, ['ar-SA']],
+  ['', null, ['en-EG']],
+  ['', null, ['en_EG']],
+  ['', null, ['en-Latn-EG']],
+  ['', null, ['fr-EG']],
+  ['', null, ['en-US']],
+  ['', null, ['de-DE']],
+  ['', null, ['es-MX']],
+  ['', null, ['ur-PK']],
+  ['', null, ['en-x-EG']],
+  ['', null, ['en-US-x-EG']],
+  ['', null, ['en-US-u-rg-egzzzz']],
+  ['', null, ['']],
+  ['', null, ['???']],
+  ['', null, []],
+];
+
+// index.html carries its own copy for the Vite build: run that one too, so the two
+// shipped scripts cannot drift apart.
+const htmlSource = fs.readFileSync('index.html', 'utf8');
+const inlineStart = htmlSource.indexOf('(function(){try{');
+const inlineEnd = htmlSource.indexOf('</script>', inlineStart);
+assert(inlineStart > 0 && inlineEnd > inlineStart, 'index.html must carry the inline boot script');
+const INLINE = htmlSource.slice(inlineStart, inlineEnd);
+
+for (const [search, saved, nav] of CASES) {
+  const fromUrl = new URLSearchParams(search).get('lang');
+  const expected = initial.initialUiLanguage(fromUrl, saved, nav[0]);
+  const info = languages.languageInfo(expected);
+  const got = runScript(SCRIPT, search, saved, nav);
+  const inline = runScript(INLINE, search, saved, nav);
+  const label = `search=${JSON.stringify(search)} saved=${JSON.stringify(saved)} nav=${JSON.stringify(nav)}`;
+  assert.equal(got.lang, expected, `boot language disagrees with initialUiLanguage for ${label}`);
+  assert.equal(got.attrs.lang, expected, `html lang not set to ${expected} for ${label}`);
+  assert.equal(got.attrs.dir, info.dir, `html dir not ${info.dir} for ${label}`);
+  assert.equal(got.attrs['data-lang'], expected, `data-lang not ${expected} for ${label}`);
+  assert.equal(inline.lang, expected, `index.html boot language disagrees for ${label}`);
+  assert.equal(inline.attrs.lang, expected, `index.html html lang not ${expected} for ${label}`);
+  assert.equal(inline.attrs.dir, info.dir, `index.html html dir not ${info.dir} for ${label}`);
+}
+
+// Behaviour, not just presence: the splash must outlive the wait, the fallback
+// must correct lang/dir, and a runtime switch must use the same gate.
 const layout = fs.readFileSync('src/app/layout.tsx', 'utf8');
-const boot = fs.readFileSync('src/i18n/bootLocale.ts', 'utf8');
 const ctx = fs.readFileSync('src/i18n/LanguageContext.tsx', 'utf8');
+const loader = fs.readFileSync('src/app/AppLoader.tsx', 'utf8');
 const html = fs.readFileSync('index.html', 'utf8');
 
-assert(boot.includes('__henglishBootLang'), 'boot script must publish the chosen language');
-assert(boot.includes("setAttribute('lang'"), 'boot script must set the document language');
-assert(boot.includes("setAttribute('dir'"), 'boot script must set the writing direction');
-assert(boot.includes('henglish_ui_lang_v1'), 'boot script must read the saved choice');
+assert(layout.indexOf('<script dangerouslySetInnerHTML={{ __html: BOOT_LOCALE_SCRIPT }} />') > layout.indexOf('<head>'), 'boot script must be inlined in <head>');
+assert(html.includes('id="boot-splash"'), 'index.html needs a pre-JS splash');
+assert(!loader.includes('boot-splash'), 'AppLoader must not remove the splash on mount');
+assert(ctx.includes("document.getElementById(SPLASH_ID)?.remove()"), 'the provider must remove the splash once ready');
+const removeAt = ctx.indexOf("document.getElementById(SPLASH_ID)?.remove()");
+assert(ctx.lastIndexOf('if (!messages) return;', removeAt) > ctx.lastIndexOf('useEffect', removeAt), 'the splash may only be removed when the table is in memory');
+assert(ctx.includes('if (!messages) return <LocaleSplash />;'), 'the wait must show a splash, not a blank page');
+assert(/setMessages\(STATIC\[FALLBACK_LANG\] as Messages\);\s*\n\s*setBootTimedOut\(true\);/.test(ctx), 'the fallback must render the fallback table');
+assert(ctx.includes('document.documentElement.lang = info.code;'), 'the fallback must correct the document language');
+assert(ctx.includes('const info = languageInfo(FALLBACK_LANG);'), 'the fallback must use the fallback language direction');
+assert(/if \(!STATIC\[lang\]\) \{\s*\n\s*setMessages\(null\);/.test(ctx), 'a runtime switch to a lazy locale must clear the table first');
 
-const headStart = layout.indexOf('<head>');
-const scriptAt = layout.indexOf('<script dangerouslySetInnerHTML={{ __html: BOOT_LOCALE_SCRIPT }} />');
-const firstLink = layout.indexOf('<link rel="preconnect"');
-assert(headStart > -1 && scriptAt > headStart, 'layout must inline the boot script in <head>');
-assert(firstLink > scriptAt, 'the boot script must run before other head resources');
-
-assert(html.includes('__henglishBootLang'), 'index.html must carry the same pre-paint script');
-assert(html.indexOf('__henglishBootLang') < html.indexOf('<title>'), 'index.html script must precede the title');
-
-assert(ctx.includes('BOOT_LANG_GLOBAL'), 'the app must reuse the pre-paint language');
-assert(/const \[messages, setMessages\] = useState<Messages \| null>/.test(ctx), 'messages must start empty for a lazy locale');
-assert(ctx.includes('if (!messages && !bootTimedOut) return null;'), 'the app must not paint before the language table is ready');
-assert(ctx.includes('setBootTimedOut(true), 4000'), 'a missing chunk must fall back instead of holding the splash forever');
-
-console.log('Locale settled before first paint, no other-language copy painted while the table loads, 4s fallback: PASS');
+console.log(`Locale settled before first paint, boot script agrees with initialUiLanguage on ${CASES.length} cases, splash until ready, fallback corrects lang/dir, switches gated: PASS`);

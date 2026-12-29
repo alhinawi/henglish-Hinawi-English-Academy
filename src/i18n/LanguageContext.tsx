@@ -62,6 +62,29 @@ async function loadMessages(code: string): Promise<Messages | null> {
   }
 }
 
+const SPLASH_ID = 'boot-splash';
+
+// Shown while the requested language table is loading, on the first visit and on
+// every runtime switch. It replaces the prerendered splash so the page never sits
+// blank and never paints another language's copy.
+const LocaleSplash: React.FC = () => (
+  <div
+    id="locale-splash"
+    style={{
+      position: 'fixed', inset: 0, zIndex: 9999, background: '#0c0b20',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+    }}
+  >
+    <img
+      src="/logo-splash.png"
+      alt="Henglish"
+      width={128}
+      height={128}
+      style={{ objectFit: 'contain', filter: 'drop-shadow(0 0 18px rgba(255,209,102,0.45))' }}
+    />
+  </div>
+);
+
 interface LanguageContextValue {
   lang: string;
   dir: 'rtl' | 'ltr';
@@ -109,6 +132,13 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     let cancelled = false;
+    // A switch to a lazy locale clears the table first, so the same gate covers
+    // runtime switches instead of showing the previous language until it lands.
+    if (!STATIC[lang]) {
+      setMessages(null);
+      setLoadedLang(null);
+      setBootTimedOut(false);
+    }
     loadMessages(lang).then((m) => {
       if (cancelled) return;
       setMessages(m ?? (STATIC[FALLBACK_LANG] as Messages));
@@ -126,9 +156,25 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // short wait the page renders with the fallback language.
   useEffect(() => {
     if (loadedLang === lang) return;
-    const timer = setTimeout(() => setBootTimedOut(true), 4000);
+    const timer = setTimeout(() => {
+      // The table never arrived: render English, and say so on the document too,
+      // otherwise English copy can sit inside lang="es" or inside an RTL shell.
+      setMessages(STATIC[FALLBACK_LANG] as Messages);
+      setBootTimedOut(true);
+      const info = languageInfo(FALLBACK_LANG);
+      document.documentElement.lang = info.code;
+      document.documentElement.dir = info.dir;
+      document.documentElement.setAttribute('data-lang', info.code);
+    }, 4000);
     return () => clearTimeout(timer);
   }, [lang, loadedLang]);
+
+  // The prerendered splash belongs to the app once React is running: drop it only
+  // when the language is actually ready, never on mount.
+  useEffect(() => {
+    if (!messages) return;
+    document.getElementById(SPLASH_ID)?.remove();
+  }, [messages]);
 
   const table = messages ?? (STATIC[FALLBACK_LANG] as Messages);
   const value = useMemo<LanguageContextValue>(() => {
@@ -143,9 +189,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     };
   }, [lang, table]);
 
-  // Waiting for the language table: render nothing so the static boot splash in
-  // the document shell stays on screen instead of English copy.
-  if (!messages && !bootTimedOut) return null;
+  // Waiting for the language table: keep a splash on screen instead of a blank
+  // page, and never paint another language's copy.
+  if (!messages) return <LocaleSplash />;
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 };
