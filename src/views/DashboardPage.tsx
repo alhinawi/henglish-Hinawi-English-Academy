@@ -477,7 +477,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 {t('dash.libTitle')}
               </h3>
               <p className="text-xs font-mono text-[#ffd166]/80 en mt-0.5">
-                5,000 Essential English Sentences Library
+                {t('dash.sentencesBadge')}
               </p>
             </div>
 

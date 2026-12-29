@@ -3,6 +3,7 @@ import { FlashcardItem } from '../types';
 import { playSound, speakEnglish } from '../utils/audio';
 import { RotateCw, Volume2, Check, RefreshCw, Shuffle, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface FlashcardDeckProps {
   cards: FlashcardItem[];
@@ -13,6 +14,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
   cards,
   onMarkCard,
 }) => {
+  const { t } = useLanguage();
   const [deck, setDeck] = useState<FlashcardItem[]>(cards);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -78,7 +80,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-[#ff4f9a]/15 text-[#ff4f9a] border border-[#ff4f9a]/30 mb-2">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>3D INTERACTIVE FLASHCARDS</span>
+            <span>{t('fc.badge')}</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-black text-white">
             بطاقات المراجعة الذكية

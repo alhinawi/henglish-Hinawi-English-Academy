@@ -50,7 +50,7 @@ export const SpeakingPage: React.FC = () => {
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-black text-white flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-[#ffd166]" />
-            <span>استوديو التحليل الصوتي المباشر (Live Voice Recording Studio)</span>
+            <span>{t('spk.analysisBadge')}</span>
           </h2>
           <span className="text-xs text-[#c4ff55] font-bold">● نظام التقييم الصوتي نشط</span>
         </div>
@@ -68,7 +68,7 @@ export const SpeakingPage: React.FC = () => {
         <div>
           <h3 className="text-xl font-black text-white flex items-center gap-2">
             <MessageSquare className="w-5 h-5 text-[#ffd166]" />
-            <span>أسئلة تدريب شفهي (Speak Out Loud)</span>
+            <span>{t('spk.drillBadge')}</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#b9b6d5] mt-1">
             اقرأ السؤال، ثم حاول نطق إجابة كاملة بصوت عالي باستخدام المستقبل التام دون قراءة.

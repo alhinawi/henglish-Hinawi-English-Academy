@@ -246,7 +246,7 @@ export const CertificateDocument: React.FC<CertificateDocumentProps> = ({
             fontFamily: "'Courier New', monospace",
           }}
         >
-          CEFR Level: {cert.cefrLevel}
+          {t('ad.cefr')} {cert.cefrLevel}
           {cert.finalScorePercentage != null &&
             ` • Final Score: ${cert.finalScorePercentage}%`}
         </div>

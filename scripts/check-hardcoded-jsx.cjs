@@ -31,6 +31,8 @@ const ALLOW = new Set([
   'src/views/GrammarLessonPage.tsx|FUTURE',
   'src/components/vocabulary/AdminVocabularyModal.tsx|CEFR',
   'src/views/PronunciationAcademyPage.tsx|British Council Sounds Right',
+  // Film titles shown as examples on the dashboard, not copy.
+  'src/views/DashboardPage.tsx|The Dark Knight',
 ]);
 
 function walk(dir) {
@@ -58,8 +60,13 @@ function strip(code) {
     .replace(/`(?:[^`\\]|\\.)*`/g, '``');
 }
 
-const CAPS = />\s*([A-Z][A-Z0-9&/+.'’\- ]{3,})\s*</g;
-const SENTENCE = />\s*((?:[A-Z][a-z]+\s+){2,}[A-Z][a-z]+[.!?]?)\s*</g;
+// A text node ends at the next tag or at the start of an expression, so `>TEXT{` is
+// copy too: "HENGLISH ACADEMY • {appText ? … }" renders the English lead in every locale.
+// The whole node is captured, then searched for a copy-shaped run inside it, so a node
+// that mixes Arabic and an English lead is caught as well.
+const NODE = />([^<>{}]{3,})(?:<|\{)/g;
+const CAPS_RUN = /(?<![A-Za-z0-9])(?:[A-Z][A-Z0-9&/+.'’\-]*\s+){1,}[A-Z][A-Z0-9&/+.'’\-]*/g;
+const SENTENCE_RUN = /(?<![A-Za-z])(?:[A-Z][a-z]+\s+){2,}[A-Z][a-z]+/g;
 
 function isCapsCopy(text) {
   const letters = text.replace(/[^A-Za-z]/g, '');
@@ -74,19 +81,25 @@ function scan() {
     const rel = path.relative(ROOT, file).split(path.sep).join('/');
     const raw = fs.readFileSync(file, 'utf8');
     const code = strip(raw);
-    const collect = (re, kind, keep) => {
-      re.lastIndex = 0;
-      let m;
-      while ((m = re.exec(code))) {
-        const text = m[1].trim();
-        if (!keep(text)) continue;
-        if (ALLOW.has(`${rel}|${text}`)) continue;
-        const line = code.slice(0, m.index).split('\n').length;
-        hits.push({ file: rel, line, kind, text });
+    NODE.lastIndex = 0;
+    let m;
+    while ((m = NODE.exec(code))) {
+      const node = m[1];
+      const line = code.slice(0, m.index).split('\n').length;
+      const seen = new Set();
+      for (const re of [CAPS_RUN, SENTENCE_RUN]) {
+        re.lastIndex = 0;
+        let r;
+        while ((r = re.exec(node))) {
+          const text = r[0].trim().replace(/[•·]+$/, '').trim();
+          if (!text || seen.has(text)) continue;
+          seen.add(text);
+          if (!isCapsCopy(text) && text.split(/\s+/).length < 3) continue;
+          if (ALLOW.has(`${rel}|${text}`)) continue;
+          hits.push({ file: rel, line, kind: re === CAPS_RUN ? 'caps' : 'sentence', text });
+        }
       }
-    };
-    collect(CAPS, 'caps', isCapsCopy);
-    collect(SENTENCE, 'sentence', (t) => t.split(/\s+/).length >= 3);
+    }
   }
   return hits;
 }
