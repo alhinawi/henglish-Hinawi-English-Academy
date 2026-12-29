@@ -28,15 +28,37 @@ for (const scene of data) {
   }
 }
 
-// No reply falls back to a generic note instead of its own meaning.
+// No reply falls back to a generic note instead of its own meaning. The note may
+// hide in the reply text itself or in the feedback that explains the mistake, so
+// both are checked. A wrong reply also may not reuse another reply's feedback.
 const GENERIC = /صياغة غير طبيعية|تحتاج تصحيح/;
-for (const scene of data) {
-  for (const turn of scene.turns) {
-    for (const option of turn.options) {
-      assert(!GENERIC.test(option.textAr), `${scene.id}/${turn.id} generic note for "${option.textEn}"`);
+function assertReplySpecificity(scenarios, label = '') {
+  for (const scene of scenarios) {
+    for (const turn of scene.turns) {
+      const feedbacks = new Map();
+      for (const option of turn.options) {
+        const where = `${label}${scene.id}/${turn.id} "${option.textEn}"`;
+        assert(!GENERIC.test(option.textAr), `${where} generic note in the reply text`);
+        const feedback = option.feedbackAr ?? '';
+        assert(!GENERIC.test(feedback), `${where} generic note in the feedback`);
+        assert(feedback.trim().length > 0, `${where} has no feedback`);
+        const shared = feedbacks.get(feedback.trim());
+        assert(!shared, `${where} reuses the feedback of "${shared}"`);
+        feedbacks.set(feedback.trim(), option.textEn);
+      }
     }
   }
 }
+assertReplySpecificity(data);
+
+// Self-check: the guard must reject a generic note injected into the feedback,
+// which is the shape that once slipped through a reply-text-only check.
+const injectedFeedback = JSON.parse(JSON.stringify(data));
+injectedFeedback[0].turns[0].options[1].feedbackAr = 'صياغة غير طبيعية.';
+assert.throws(() => assertReplySpecificity(injectedFeedback, 'self-check: '), /generic note in the feedback/, 'guard must reject a generic note in feedbackAr');
+const copiedFeedback = JSON.parse(JSON.stringify(data));
+copiedFeedback[0].turns[0].options[1].feedbackAr = copiedFeedback[0].turns[0].options[0].feedbackAr;
+assert.throws(() => assertReplySpecificity(copiedFeedback, 'self-check: '), /reuses the feedback/, 'guard must reject copied feedback');
 for (const file of overlays) {
   const map = JSON.parse(fs.readFileSync(`public/data/app-i18n/realLifeSimulationsData/${file}`, 'utf8'));
   assert(Object.values(map).every(value => typeof value === 'string' && value.trim().length > 0), `${file} empty translation`);
@@ -53,4 +75,4 @@ for (const text of ['اللبن فين؟', 'السعر ده على المحل ك
   assert(typeof de[text] === 'string' && de[text].length > 5, 'de missing ' + text);
 }
 
-console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note, every scene title in all 29 overlays: PASS');
+console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note in text or feedback, no copied feedback, every scene title in all 29 overlays: PASS');
