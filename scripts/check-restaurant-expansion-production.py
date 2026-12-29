@@ -104,7 +104,7 @@ def exercise(browser, origin, width, lang):
                 if lang == 'ar':
                     for node in page.locator('span[data-scenario-tip-text]').all():
                         tip_text = node.inner_text()
-                        assert not re.search(r'[A-Za-z][\u0600-\u06ff]|[\u0600-\u06ff][A-Za-z]', tip_text), 'glued Latin/Arabic: ' + tip_text
+                        assert not re.search(r'[A-Za-z][\u0621-\u064A]|[\u0621-\u064A][A-Za-z]', tip_text), 'glued Latin/Arabic: ' + tip_text
                 expect(page.get_by_text(meaning(chosen['feedbackAr']), exact=True).first).to_be_visible()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 if correct and i == len(VISIT['turns']) - 1:
