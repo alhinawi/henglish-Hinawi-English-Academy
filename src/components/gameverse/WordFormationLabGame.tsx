@@ -8,6 +8,7 @@ import { GameHud } from './GameHud';
 import { GameResultsModal, AnswerAuditItem } from './GameResultsModal';
 import { generateWordFormationRound, GameQuestion } from '../../services/gameGenerationService';
 import { submitGameSession } from '../../services/gameverseService';
+import { useLanguage } from '../../i18n/LanguageContext';
 import { playSound, fireCelebration, speakEnglish } from '../../utils/audio';
 import {
   FlaskConical,
@@ -24,6 +25,7 @@ interface WordFormationLabGameProps {
 }
 
 export const WordFormationLabGame: React.FC<WordFormationLabGameProps> = ({ onExit }) => {
+  const { t } = useLanguage();
   const [questions, setQuestions] = useState<GameQuestion[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -169,7 +171,7 @@ export const WordFormationLabGame: React.FC<WordFormationLabGameProps> = ({ onEx
         <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 space-y-6 shadow-2xl text-center">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <span className="text-xs font-black text-[#41e7ff] flex items-center gap-1.5">
-              <FlaskConical className="w-4 h-4" /> Word Formation Lab
+              <FlaskConical className="w-4 h-4" /> {t('gv.formationBadge')}
             </span>
             <span className="text-xs text-[#ffd166] font-bold">
               المستوى: {currentQ.cefr}

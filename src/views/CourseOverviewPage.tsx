@@ -59,7 +59,7 @@ export const CourseOverviewPage: React.FC<CourseOverviewPageProps> = ({
           </div>
 
           <h1 className="text-3xl sm:text-5xl 2xl:text-6xl font-black text-white leading-tight">
-            Master the Future Perfect Tense
+            {t('co.heroLead')}
           </h1>
 
           <p className="text-base sm:text-lg text-[#dedbf4] leading-relaxed">
@@ -157,7 +157,7 @@ export const CourseOverviewPage: React.FC<CourseOverviewPageProps> = ({
       <div className="space-y-6">
         <div>
           <span className="text-xs font-black uppercase text-[#ffd166] tracking-widest block mb-1">
-            COURSE SYLLABUS
+            {t('co.syllabusBadge')}
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-white">
             {t('co.syllabusTitle')}

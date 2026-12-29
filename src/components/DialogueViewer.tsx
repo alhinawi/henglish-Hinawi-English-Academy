@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { REAL_LIFE_DIALOGUES } from '../data/dialoguesData';
 import { txText, useAppTextMap } from '../services/contentI18nService';
 import { playSound, speakEnglishVoice, fireCelebration, getAudioQueuePlayer, stopSpeech } from '../utils/audio';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   Volume2,
   Play,
@@ -15,6 +16,7 @@ import {
 import { motion } from 'framer-motion';
 
 export const DialogueViewer: React.FC = () => {
+  const { t } = useLanguage();
   const [selectedDialogueIndex, setSelectedDialogueIndex] = useState(0);
   const appText = useAppTextMap('dialoguesData');
   const currentScenario = REAL_LIFE_DIALOGUES[selectedDialogueIndex];
@@ -70,7 +72,7 @@ export const DialogueViewer: React.FC = () => {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-[#41e7ff]/15 text-[#41e7ff] border border-[#41e7ff]/30 mb-2">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>REAL-LIFE CONVERSATION LAB</span>
+            <span>{t('dlg.badge')}</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-black text-white">
             محادثات واقعية ونطق صوتي حي

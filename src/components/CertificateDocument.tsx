@@ -137,7 +137,7 @@ export const CertificateDocument: React.FC<CertificateDocumentProps> = ({
             color: "#ffd166",
           }}
         >
-          HENGLISH ACADEMY
+          {t('brand.badge')}
         </div>
         <div
           style={{
@@ -246,7 +246,7 @@ export const CertificateDocument: React.FC<CertificateDocumentProps> = ({
             fontFamily: "'Courier New', monospace",
           }}
         >
-          CEFR Level: {cert.cefrLevel}
+          {t('ad.cefr')} {cert.cefrLevel}
           {cert.finalScorePercentage != null &&
             ` • Final Score: ${cert.finalScorePercentage}%`}
         </div>
@@ -358,7 +358,7 @@ export const CertificateDocument: React.FC<CertificateDocumentProps> = ({
                 textTransform: "uppercase",
               }}
             >
-              Chief Academic Director
+              {t('cd.directorTitle')}
             </div>
           </div>
         </div>

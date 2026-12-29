@@ -297,7 +297,7 @@ export const SentenceCard: React.FC<SentenceCardProps> = ({
           {sentence.conversation && (
             <div dir="ltr" lang="en" className="p-3 rounded-xl bg-white/5 border border-white/5 space-y-2 text-left">
               <div className="flex items-center justify-between text-[11px] text-white/40 border-b border-white/5 pb-1">
-                <span className="font-bold">CONVERSATION IN CONTEXT</span>
+                <span className="font-bold">{t('sc.cardBadge')}</span>
                 <span>{sentence.conversation.context}</span>
               </div>
               <div className="space-y-1 font-mono text-xs">

@@ -16,7 +16,7 @@ function VerificationPage() {
   }, []);
   return <main dir={dir} className="min-h-screen p-6 flex items-center justify-center">
     <section className="text-start max-w-lg w-full rounded-3xl border border-white/15 bg-[#171632] p-6 space-y-4">
-      <p className="text-xs text-[#ffd166]">HENGLISH ACADEMY</p>
+      <p className="text-xs text-[#ffd166]">{t('brand.badge')}</p>
       <h1 className="text-2xl font-black text-white">{t('cv.title')}</h1>
       {!data ? <p className="text-[#b9b6d5]">{t('cv.loading')}</p> : data.valid && data.certificate ? <>
         <p className="text-emerald-300">{t('cv.registered')}</p>

@@ -48,6 +48,7 @@ import {
 import { playSound } from '../../utils/audio';
 import { COMPLETE_GAMES_CATALOG, GameDefinition, GameCategory } from '../../data/gamesCatalogData';
 import { txText, useAppTextMap } from '../../services/contentI18nService';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 interface GameVerseDashboardProps {
   onSelectGame: (gameId: string) => void;
@@ -93,6 +94,7 @@ export const GameVerseDashboard: React.FC<GameVerseDashboardProps> = ({
   onSelectGame,
   onOpenMultiplayer,
 }) => {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const appText = useAppTextMap('gamesCatalogData');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -136,7 +138,7 @@ export const GameVerseDashboard: React.FC<GameVerseDashboardProps> = ({
           <div className="space-y-3 max-w-xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-[#ffd166]/15 text-[#ffd166] border border-[#ffd166]/30">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>HENGLISH GAMEVERSE • كبرى ساحات الألعاب التعليمية المستقلة ({COMPLETE_GAMES_CATALOG.length} لعبة موثقة)</span>
+              <span>{t('gv.arenaBadge').replace('{count}', String(COMPLETE_GAMES_CATALOG.length))}</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-black text-white font-['Cairo',sans-serif] leading-tight">
               ألعاب تفاعلية حقيقية مبنية على أقوى قواعد البيانات اللغوية

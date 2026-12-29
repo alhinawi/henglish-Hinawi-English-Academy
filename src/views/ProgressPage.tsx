@@ -5,6 +5,7 @@ import { UserProgressState, AchievementBadge, PageRoute } from '../types';
 import { playSound } from '../utils/audio';
 import { FUTURE_PERFECT_LESSONS } from '../data/futurePerfectCourse';
 import { txText, useAppTextMap } from '../services/contentI18nService';
+import { useLanguage } from '../i18n/LanguageContext';
 import { 
   CheckCircle2, 
   Flame, 
@@ -28,6 +29,7 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
   onResetProgress,
   onNavigate,
 }) => {
+  const { t } = useLanguage();
   const appText = useAppTextMap('futurePerfectCourse');
   const handleReset = () => {
     if (window.confirm('هل أنت متأكد من رغبتك في إعادة تعيين كافة تقدمك في الكورس؟')) {
@@ -44,7 +46,7 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-[#ffd166]/15 text-[#ffd166] border border-[#ffd166]/30">
             <Award className="w-3.5 h-3.5" />
-            <span>LEARNER DASHBOARD & ANALYTICS</span>
+            <span>{t('prg.badge')}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-white">
             لوحة المتابعة وتتبع الإنجاز

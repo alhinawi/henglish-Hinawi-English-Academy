@@ -3,8 +3,10 @@ import { DialogueViewer } from '../components/DialogueViewer';
 import { PronunciationAssessmentViewer } from '../components/PronunciationAssessmentViewer';
 import { Mic, Volume2, MessageSquare, Sparkles } from 'lucide-react';
 import { speakEnglish, playSound } from '../utils/audio';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export const SpeakingPage: React.FC = () => {
+  const { t } = useLanguage();
   const [activeTarget, setActiveTarget] = useState('By next year, I will have achieved all my language learning goals.');
   const [activeTargetAr, setActiveTargetAr] = useState('بحلول العام القادم، سأكون قد حققت جميع أهدافي في تعلم اللغة.');
 
@@ -33,7 +35,7 @@ export const SpeakingPage: React.FC = () => {
       <div className="space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-[#ff4f9a]/15 text-[#ff4f9a] border border-[#ff4f9a]/30">
           <Mic className="w-3.5 h-3.5" />
-          <span>CONVERSATION & SPEAKING LAB</span>
+          <span>{t('spk.labBadge')}</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-white">
           مختبر المحادثة والطلاقة الشفوية
@@ -48,7 +50,7 @@ export const SpeakingPage: React.FC = () => {
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-black text-white flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-[#ffd166]" />
-            <span>استوديو التحليل الصوتي المباشر (Live Voice Recording Studio)</span>
+            <span>{t('spk.analysisBadge')}</span>
           </h2>
           <span className="text-xs text-[#c4ff55] font-bold">● نظام التقييم الصوتي نشط</span>
         </div>
@@ -66,7 +68,7 @@ export const SpeakingPage: React.FC = () => {
         <div>
           <h3 className="text-xl font-black text-white flex items-center gap-2">
             <MessageSquare className="w-5 h-5 text-[#ffd166]" />
-            <span>أسئلة تدريب شفهي (Speak Out Loud)</span>
+            <span>{t('spk.drillBadge')}</span>
           </h3>
           <p className="text-xs sm:text-sm text-[#b9b6d5] mt-1">
             اقرأ السؤال، ثم حاول نطق إجابة كاملة بصوت عالي باستخدام المستقبل التام دون قراءة.

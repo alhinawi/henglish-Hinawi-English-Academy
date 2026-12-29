@@ -8,6 +8,7 @@ import { GameHud } from './GameHud';
 import { GameResultsModal, AnswerAuditItem } from './GameResultsModal';
 import { VERB_TOOLKIT } from '../../data/verbsData';
 import { txText, useAppTextMap } from '../../services/contentI18nService';
+import { useLanguage } from '../../i18n/LanguageContext';
 import { submitGameSession } from '../../services/gameverseService';
 import { playSound, fireCelebration, speakEnglish } from '../../utils/audio';
 import { Zap, Volume2, Timer } from 'lucide-react';
@@ -17,6 +18,7 @@ interface V3BlitzGameProps {
 }
 
 export const V3BlitzGame: React.FC<V3BlitzGameProps> = ({ onExit }) => {
+  const { t } = useLanguage();
   const appText = useAppTextMap('verbsData');
   const [currentVerbIndex, setCurrentVerbIndex] = useState(0);
   const [options, setOptions] = useState<string[]>([]);
@@ -168,7 +170,7 @@ export const V3BlitzGame: React.FC<V3BlitzGameProps> = ({ onExit }) => {
         <div className="glass-panel p-6 sm:p-10 rounded-3xl border border-white/10 space-y-6 shadow-2xl text-center">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <span className="text-xs font-black text-[#ffd166] uppercase flex items-center gap-1">
-              <Zap className="w-4 h-4 fill-[#ffd166]" /> V3 SPEED CHALLENGE
+              <Zap className="w-4 h-4 fill-[#ffd166]" /> {t('v3b.badge')}
             </span>
             <button
               onClick={() => speakEnglish(currentVerb.v1)}

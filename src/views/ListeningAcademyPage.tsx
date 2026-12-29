@@ -92,7 +92,7 @@ const LearnerListeningAcademy: React.FC<Omit<Props, 'learnerId'> & { storageKey:
     <header className="relative isolate overflow-hidden rounded-[28px] border border-white/15 bg-[#10172c] px-6 py-9 sm:p-12">
       <img src="/images/listening/classroom.webp" alt={t('listen.heroAlt')} className="absolute inset-0 -z-20 h-full w-full object-cover opacity-25" />
       <div className="absolute inset-0 -z-10 bg-linear-to-l from-[#10172c] via-[#10172c]/85 to-[#10172c]/50" />
-      <p dir="ltr" className="mb-4 text-right text-xs font-bold tracking-[0.2em] text-cyan-200">HENGLISH / LISTENING STUDIO</p>
+      <p dir="ltr" className="mb-4 text-right text-xs font-bold tracking-[0.2em] text-cyan-200">{t('la.badge')}</p>
       <h1 className="text-3xl font-black leading-tight sm:text-5xl">{t('listen.heroTitleA')}<br /><span className="text-cyan-200">{t('listen.heroTitleB')}</span></h1>
       <p className="mt-4 max-w-xl text-sm leading-7 text-slate-200">{t('listen.heroSub')}</p>
       <div className="mt-7 grid grid-cols-3 gap-2 text-center">

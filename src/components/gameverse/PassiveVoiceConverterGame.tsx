@@ -8,6 +8,7 @@ import { GameHud } from './GameHud';
 import { GameResultsModal, AnswerAuditItem } from './GameResultsModal';
 import { generatePassiveVoiceRound, GameQuestion } from '../../services/gameGenerationService';
 import { submitGameSession } from '../../services/gameverseService';
+import { useLanguage } from '../../i18n/LanguageContext';
 import { playSound, fireCelebration, speakEnglish } from '../../utils/audio';
 import {
   ArrowRight,
@@ -25,6 +26,7 @@ interface PassiveVoiceConverterGameProps {
 export const PassiveVoiceConverterGame: React.FC<PassiveVoiceConverterGameProps> = ({
   onExit,
 }) => {
+  const { t } = useLanguage();
   const [questions, setQuestions] = useState<GameQuestion[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userTiles, setUserTiles] = useState<string[]>([]);
@@ -197,7 +199,7 @@ export const PassiveVoiceConverterGame: React.FC<PassiveVoiceConverterGameProps>
         <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-white/10 space-y-6 shadow-2xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
             <span className="text-xs font-black text-[#41e7ff] uppercase">
-              Passive Voice Architecture
+              {t('gv.passiveBadge')}
             </span>
             <span className="text-xs text-[#ffd166] font-bold">
               المستوى: {currentQ.cefr}
