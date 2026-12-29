@@ -1086,7 +1086,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
       }
     ]
   },
-  {
+    {
     "id": "sim-hotel-checkin",
     "title": "Hotel Check-in & Room Requests",
     "titleAr": "الحجز والاستقبال في الفندق",
@@ -1153,7 +1153,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
             "textAr": "هل هذا فندق؟ أريد مكاناً للنوم في الليل.",
             "isOptimal": false,
             "score": 4,
-            "feedbackAr": "صياغة غير طبيعية وغير مباشرة. قل بوضوح: I have a reservation / I would like to check in."
+            "feedbackAr": "«هل هذا فندق؟» سؤال مش طبيعي وإنت واقف في الاستقبال، و\"sleeping place\" مش اللي بنقوله. الأوضح تقول إن عندك حجز: I have a reservation. I would like to check in."
           },
           {
             "textEn": "I would like a boarding pass, please.",
@@ -1440,7 +1440,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
       }
     ]
   },
-      {
+        {
     "id": "sim-clothing-shopping",
     "title": "Clothes Shopping",
     "titleAr": "شراء الملابس",
@@ -1509,7 +1509,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
             "textAr": "أنا ببحث أزرق.",
             "isOptimal": false,
             "score": 0,
-            "feedbackAr": "ركز على تركيب I am looking for وبعده الحاجة اللي بتدور عليها."
+            "feedbackAr": "ناقص فعل am: I am looking for... واللون لوحده مش كفاية، قول الحاجة اللي بتدور عليها."
           },
           {
             "textEn": "Could I have the restaurant menu?",
@@ -1561,7 +1561,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
             "textAr": "اديني كبير ليّا.",
             "isOptimal": false,
             "score": 0,
-            "feedbackAr": "Do you have this in... طريقة طبيعية للسؤال عن المقاس."
+            "feedbackAr": "Give big me مش إنجليزي طبيعي. حدّد الحاجة والمقاس: Do you have this in a medium?"
           }
         ]
       },
@@ -1585,7 +1585,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
             "textAr": "فين صندوق الهدوم؟",
             "isOptimal": false,
             "score": 0,
-            "feedbackAr": "Fitting rooms هي غرف قياس الملابس. Try it on معناها تجرّب تلبسه."
+            "feedbackAr": "clothes box مش اسم غرفة القياس. الغرفة اسمها fitting room، والسؤال: Where are the fitting rooms?"
           },
           {
             "textEn": "Could you weigh these apples?",
@@ -1657,10 +1657,10 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
     ],
     "topicPhoto": "/images/reallife/clothing-fitting-help.webp"
   },
-  {
+      {
     "id": "sim-supermarket-shopping",
-    "title": "At the Supermarket",
-    "titleAr": "في السوبر ماركت",
+    "title": "Supermarket Shopping",
+    "titleAr": "تسوق السوبر ماركت",
     "category": "daily",
     "categoryAr": "الحياة اليومية",
     "level": "A1",
@@ -1708,10 +1708,10 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
           },
           {
             "textEn": "Milk where give.",
-            "textAr": "صياغة غير طبيعية تحتاج تصحيح.",
+            "textAr": "اللبن فين؟",
             "isOptimal": false,
             "score": 0,
-            "feedbackAr": "Where can I find... سؤال مهذب عن مكان المنتج."
+            "feedbackAr": "ترتيب الكلمات غلط: السؤال يبدأ بـ Where can I find...؟ و\"Milk where give\" مش إنجليزي طبيعي."
           },
           {
             "textEn": "Could I have a room with a view?",
@@ -1760,10 +1760,10 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
           },
           {
             "textEn": "This price all shop?",
-            "textAr": "صياغة غير طبيعية تحتاج تصحيح.",
+            "textAr": "السعر ده على المحل كله؟",
             "isOptimal": false,
             "score": 0,
-            "feedbackAr": "For one carton بتوضح إنك بتسأل عن سعر عبوة واحدة."
+            "feedbackAr": "all shop معناها المحل كله. إنت عايز تسأل عن سعر عبوة واحدة: Is this price for one carton?"
           },
           {
             "textEn": "Is breakfast included in the room rate?",
@@ -1812,10 +1812,10 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
           },
           {
             "textEn": "I want money paper.",
-            "textAr": "صياغة غير طبيعية تحتاج تصحيح.",
+            "textAr": "عايز فلوس ورق؟",
             "isOptimal": false,
             "score": 0,
-            "feedbackAr": "Receipt يعني إيصال. By card تعبير طبيعي لطريقة الدفع."
+            "feedbackAr": "money paper مش تعبير إنجليزي. لو عايز الإيصال قول: Could I have a receipt?"
           }
         ]
       }
