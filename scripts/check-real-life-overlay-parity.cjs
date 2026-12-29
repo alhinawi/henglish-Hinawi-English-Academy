@@ -44,7 +44,7 @@ for (const file of overlays) {
 
 // German still covers the three rewritten supermarket replies.
 const de = JSON.parse(fs.readFileSync('public/data/app-i18n/realLifeSimulationsData/de.json', 'utf8'));
-for (const text of ['اللبن فين؟ (ترتيب الكلمات غلط)', 'السعر ده على المحل كله؟ (صياغة مش طبيعية)', 'عايز فلوس ورق؟ (المقصود ورقة فلوس)']) {
+for (const text of ['اللبن فين؟', 'السعر ده على المحل كله؟', 'عايز فلوس ورق؟']) {
   assert(typeof de[text] === 'string' && de[text].length > 5, 'de missing ' + text);
 }
 
