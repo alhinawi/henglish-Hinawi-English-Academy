@@ -1440,7 +1440,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
       }
     ]
   },
-  {
+      {
     "id": "sim-clothing-shopping",
     "title": "Clothes Shopping",
     "titleAr": "شراء الملابس",
@@ -1449,8 +1449,8 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
     "level": "A1",
     "locationName": "Clothing Studio",
     "locationIcon": "",
-    "backdropImage": "/images/reallife/sim-clothing-shopping.webp",
-    "descriptionAr": "السؤال عن المقاس واللون وتجربة الملابس.",
+    "backdropImage": "/images/reallife/clothing-fitting-help.webp",
+    "descriptionAr": "السؤال عن المقاس واللون، تجربة القميص في غرفة القياس، وبعدها قرار الشراء والدفع بالكارت. تدريب على الإنجليزي في محل هدوم.",
     "keyVocabulary": [
       {
         "en": "Size",
@@ -1461,8 +1461,16 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
         "ar": "غرفة قياس"
       },
       {
-        "en": "Price",
-        "ar": "سعر"
+        "en": "Try it on",
+        "ar": "تجرّبه"
+      },
+      {
+        "en": "Fits well",
+        "ar": "مقاسه مظبوط"
+      },
+      {
+        "en": "Pay by card",
+        "ar": "الدفع بالكارت"
       }
     ],
     "rewardXp": 60,
@@ -1471,7 +1479,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
         "id": "turn-1",
         "speaker": "Mona",
         "speakerRole": "Shop Assistant",
-        "speakerAvatar": "/models/city/person-preview.webp",
+        "speakerAvatar": "/images/reallife/clothing-assistant-avatar.webp",
         "textEn": "Hello! Can I help you find anything?",
         "textAr": "أهلاً! أقدر أساعدك تلاقي حاجة؟",
         "grammarTipAr": "ركز على تركيب I am looking for وبعده الحاجة اللي بتدور عليها.",
@@ -1498,7 +1506,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
           },
           {
             "textEn": "I looking blue.",
-            "textAr": "صياغة غير طبيعية تحتاج تصحيح.",
+            "textAr": "أنا ببحث أزرق.",
             "isOptimal": false,
             "score": 0,
             "feedbackAr": "ركز على تركيب I am looking for وبعده الحاجة اللي بتدور عليها."
@@ -1516,7 +1524,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
         "id": "turn-2",
         "speaker": "Mona",
         "speakerRole": "Shop Assistant",
-        "speakerAvatar": "/models/city/person-preview.webp",
+        "speakerAvatar": "/images/reallife/clothing-assistant-avatar.webp",
         "textEn": "What size do you need?",
         "textAr": "محتاج مقاس إيه؟",
         "grammarTipAr": "Do you have this in... طريقة طبيعية للسؤال عن المقاس.",
@@ -1550,7 +1558,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
           },
           {
             "textEn": "Give big me.",
-            "textAr": "صياغة غير طبيعية تحتاج تصحيح.",
+            "textAr": "اديني كبير ليّا.",
             "isOptimal": false,
             "score": 0,
             "feedbackAr": "Do you have this in... طريقة طبيعية للسؤال عن المقاس."
@@ -1561,7 +1569,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
         "id": "turn-3",
         "speaker": "Mona",
         "speakerRole": "Shop Assistant",
-        "speakerAvatar": "/models/city/person-preview.webp",
+        "speakerAvatar": "/images/reallife/clothing-assistant-avatar.webp",
         "textEn": "Of course. Would you like to try it on?",
         "textAr": "طبعًا. تحب تجرّبه؟",
         "grammarTipAr": "Fitting rooms هي غرف قياس الملابس. Try it on معناها تجرّب تلبسه.",
@@ -1574,7 +1582,7 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
         "options": [
           {
             "textEn": "Where clothes box?",
-            "textAr": "صياغة غير طبيعية تحتاج تصحيح.",
+            "textAr": "فين صندوق الهدوم؟",
             "isOptimal": false,
             "score": 0,
             "feedbackAr": "Fitting rooms هي غرف قياس الملابس. Try it on معناها تجرّب تلبسه."
@@ -1601,8 +1609,53 @@ export const REAL_LIFE_SCENARIOS: SimulationScenario[] = [
             "feedbackAr": "صحيح. Fitting rooms هي غرف قياس الملابس. Try it on معناها تجرّب تلبسه."
           }
         ]
+      },
+      {
+        "id": "turn-4",
+        "speaker": "Mona",
+        "speakerRole": "Shop Assistant",
+        "speakerAvatar": "/images/reallife/clothing-assistant-avatar.webp",
+        "textEn": "It looks good on you. Would you like to take it?",
+        "textAr": "شكله حلو عليك. تحب تاخده؟",
+        "grammarTipAr": "لو الحاجة عجبتك، قول \"I'll take it\". ولو هتدفع بالكارت، اسأل \"Can I pay by card?\" و\"I'll\" اختصار \"I will\".",
+        "expectedKeywordsForFreeText": [
+          "take",
+          "card",
+          "fits"
+        ],
+        "options": [
+          {
+            "textEn": "It fits well, thank you. I will take it. Can I pay by card?",
+            "textAr": "مقاسه مظبوط، شكرًا. هاخده. ممكن أدفع بالكارت؟",
+            "isOptimal": true,
+            "score": 10,
+            "feedbackAr": "رد كامل: قلت إن المقاس مظبوط، وقرار الشراء واضح، وسألت عن الدفع بالكارت."
+          },
+          {
+            "textEn": "It is too big. Do you have a small?",
+            "textAr": "المقاس كبير عليّا. عندك مقاس صغير؟",
+            "isOptimal": false,
+            "score": 3,
+            "feedbackAr": "ده رد على المقاس بس. لو عايز تشتريه، قول كمان: I will take it."
+          },
+          {
+            "textEn": "I am looking for a blue shirt.",
+            "textAr": "بدور على قميص أزرق.",
+            "isOptimal": false,
+            "score": 0,
+            "feedbackAr": "قلت الجملة دي في أول المحادثة. دلوقتي البائعة بتسأل لو هتاخده."
+          },
+          {
+            "textEn": "The fitting room is beside the stairs.",
+            "textAr": "غرفة القياس جنب السلالم.",
+            "isOptimal": false,
+            "score": 0,
+            "feedbackAr": "ده وصف مكان، مش رد على سؤالها لو هتاخد القميص."
+          }
+        ]
       }
-    ]
+    ],
+    "topicPhoto": "/images/reallife/clothing-fitting-help.webp"
   },
   {
     "id": "sim-supermarket-shopping",

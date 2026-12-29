@@ -13,7 +13,9 @@ SOURCE = ROOT / 'src/data/realLifeSimulationsData.ts'
 LOCALES = ROOT / 'src/i18n/locales'
 OVERLAYS = ROOT / 'public/data/app-i18n/realLifeSimulationsData'
 SCENARIOS = json.loads(SOURCE.read_text().split('export const REAL_LIFE_SCENARIOS: SimulationScenario[] = ', 1)[1].strip().rstrip(';'))
-VISIT = next(item for item in SCENARIOS if item['id'] == 'sim-restaurant-ordering')
+SCENARIO_ID = os.environ.get('SCENARIO_ID', 'sim-restaurant-ordering')
+VISIT = next(item for item in SCENARIOS if item['id'] == SCENARIO_ID)
+STAGE = SCENARIO_ID.replace('sim-', '').replace('-', ' ').split(' ')[0]
 ARTIFACTS = pathlib.Path(os.environ.get('TEST_ARTIFACTS', '/downloads'))
 
 
@@ -38,14 +40,14 @@ def exercise(browser, origin, width, lang):
         return overlay.get(text, text)
 
     def screenshot(stage):
-        page.screenshot(path=ARTIFACTS / f'henglish-{tag}restaurant-expansion-{stage}-{width}-{lang}.png')
+        page.screenshot(path=ARTIFACTS / f'henglish-{tag}{STAGE}-expansion-{stage}-{width}-{lang}.png')
 
     try:
         page.goto(f'{origin}/real-life/?lang={lang}')
         photo = page.get_by_role('img', name=terms['rle.topicPhoto'].replace('{title}', VISIT['title']), exact=True)
         card = page.get_by_role('button').filter(has=photo)
         expect(card.get_by_text(meaning(VISIT['descriptionAr']), exact=True)).to_be_visible()
-        expect(card).to_contain_text('4 ' + terms['rle.stops'])
+        expect(card).to_contain_text(str(len(VISIT['turns'])) + ' ' + terms['rle.stops'])
         card.scroll_into_view_if_needed()
         photo.evaluate('(image) => image.decode()')
         screenshot('card')
@@ -72,7 +74,7 @@ def exercise(browser, origin, width, lang):
             for i, turn in enumerate(VISIT['turns']):
                 expect(page.get_by_text('"' + turn['textEn'] + '"', exact=True)).to_be_visible()
                 if meaning(turn['textAr']) != turn['textEn']:
-                    expect(page.get_by_text(meaning(turn['textAr']), exact=True)).to_be_visible()
+                    expect(page.get_by_text(meaning(turn['textAr']), exact=True).first).to_be_visible()
                 else:
                     # The prompt is rendered inside quotes; a bare copy would be the duplicate line.
                     expect(page.get_by_text(turn['textEn'], exact=True)).to_have_count(0)
@@ -81,7 +83,7 @@ def exercise(browser, origin, width, lang):
                 expect(panel).to_have_count(0)
                 options = page.locator('button[lang="en"]')
                 expect(options).to_have_count(4)
-                next_label = 'rle.continueDialogue' if i < 3 else 'rle.finishScenario'
+                next_label = 'rle.continueDialogue' if i < len(VISIT['turns']) - 1 else 'rle.finishScenario'
                 advance = page.get_by_role('button', name=terms[next_label], exact=True)
                 expect(advance).to_be_disabled()
                 chosen = next(answer for answer in turn['options'] if answer['isOptimal'] == correct)
@@ -98,19 +100,19 @@ def exercise(browser, origin, width, lang):
                     return left === (getComputedStyle(button).direction === 'rtl');
                 }""")
                 expect(advance).to_be_enabled()
-                expect(page.get_by_text(meaning(chosen['feedbackAr']), exact=True)).to_be_visible()
+                expect(page.get_by_text(meaning(chosen['feedbackAr']), exact=True).first).to_be_visible()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-                if correct and i == 3:
+                if correct and i == len(VISIT['turns']) - 1:
                     page.get_by_text('"' + turn['textEn'] + '"', exact=True).evaluate(
                         '(e) => window.scrollTo({top: scrollY + e.getBoundingClientRect().top - 240, behavior: "instant"})'
                     )
                     screenshot('final')
-                if not correct and i == 3:
+                if not correct and i == len(VISIT['turns']) - 1:
                     screenshot('wrong')
                 advance.click()
             expect(panel).to_be_visible()
             review_buttons = panel.locator('button[aria-expanded]')
-            expect(review_buttons).to_have_count(4)
+            expect(review_buttons).to_have_count(len(VISIT['turns']))
             for i, turn in enumerate(VISIT['turns']):
                 review_buttons.nth(i).click()
                 expect(panel.get_by_text(turn['textEn'], exact=True)).to_be_visible()
