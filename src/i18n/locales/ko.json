@@ -578,7 +578,7 @@
   "dash.weekSub": "녹음된 수업과 퀴즈를 통해 얻은 실제 성과",
   "dash.weekTitle": "이번 주 학습 통계",
   "dash.welcomeBack": "돌아온 것을 환영합니다.",
-  "dash.welcomeGuest": "잉글리시 아카데미에 오신 것을 환영합니다!",
+  "dash.welcomeGuest": "Henglish 아카데미에 오신 것을 환영합니다!",
   "eh.category": "문법",
   "eh.clean": "완전히 정확함",
   "eh.correction": "제안된 수정 사항:",
@@ -792,7 +792,7 @@
   "grammar.enterLesson": "클릭하시면 강의에 입장하실 수 있습니다",
   "grammar.flagshipCourse": "플래그십 코스(8회)",
   "grammar.heroAudioBadge": "모든 규칙에 대한 오디오 예제",
-  "grammar.heroBadge": "HENGLISH GRAMMAR ACADEMY • 완전한 학술 커리큘럼",
+  "grammar.heroBadge": "HENGLISH 문법 아카데미 • 완전한 학술 커리큘럼",
   "grammar.heroQuizBadge": "즉석 이해 퀴즈",
   "grammar.heroRulesBadge": "{count}+ 전문가 규칙 및 완전한 마스터클래스",
   "grammar.heroSub": "간단한 이집트 설명, 실제 예 및 라이브 오디오와 함께 현재, 과거 및 미래 시제부터 조건문, 수동태 및 고급 구조에 이르기까지 모든 문법 규칙을 순서대로 다루는 완전한 대화형 커리큘럼입니다.",
@@ -1801,7 +1801,7 @@
   "tts.totalRequests": "총 요청 수:",
   "va.academicNote": "학술 노트:",
   "va.adminBtn": "어휘 관리 및 구축",
-  "va.badge": "HINAWI VOCABULARY ACADEMY • 대화형 단어 및 구문 은행",
+  "va.badge": "HINAWI 어휘 아카데미 • 대화형 단어 및 구문 은행",
   "va.catAcademic": "학문적 단어",
   "va.catAll": "모든 단어",
   "va.catBusiness": "비즈니스 및 회사",
@@ -2004,7 +2004,7 @@
   "wa.feedback.tooShort": "너무 짧습니다! 주제, 동사, 목적어가 포함된 완전한 문장이나 단락을 작성하세요.",
   "wa.feedback.unavailable": "표시 가능한 피드백이 수신되지 않았습니다. 이 시도에 대해 확인된 평가는 없습니다.",
   "wa.goldenRules": "이 템플릿의 황금률:",
-  "wa.hero.badge": "히나위 글쓰기 아카데미(HINAWI WRITING ACADEMY) • 전문 글쓰기 및 통신 스튜디오",
+  "wa.hero.badge": "HINAWI 글쓰기 아카데미 • 전문 글쓰기 및 통신 스튜디오",
   "wa.hero.sub": "명확하고 설득력 있고 정중한 이메일 작성 방법을 배우고 자기소개서를 마스터하고 대부분의 초안에 빠지는 일반적인 실수를 피하세요.",
   "wa.hero.title": "작문 및 공식 서신 아카데미",
   "wa.importTemplate": "템플릿 텍스트를 가져와서 편집하세요.",
@@ -2140,5 +2140,6 @@
   "fc.badge": "3D 인터랙티브 플래시카드",
   "gv.arenaBadge": "HENGLISH GAMEVERSE • 교육용 게임 최대의 독립 아레나 ({count}개 게임 문서화)",
   "spk.analysisBadge": "실시간 음성 녹음 스튜디오",
-  "spk.drillBadge": "소리 내어 말하기 연습 질문"
+  "spk.drillBadge": "소리 내어 말하기 연습 질문",
+  "co.badge": "문법 아카데미 • 완전히 통합된 Future Perfect 과정"
 }

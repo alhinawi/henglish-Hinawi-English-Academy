@@ -130,7 +130,7 @@
   "ai.col.time": "Timp",
   "ai.disable": "Dezactivați temporar",
   "ai.enable": "Activați furnizorul",
-  "ai.headerBadge": "ROUTER CENTRAL MULTI-PROVIDER • Arhitectură de rutare unificată",
+  "ai.headerBadge": "ROUTER CENTRAL CU MAI MULȚI FURNIZORI • Arhitectură de rutare unificată",
   "ai.healthTitle": "Sănătatea și capabilitățile furnizorului",
   "ai.logEmpty": "Nu s-au înregistrat încă invocări în această sesiune.",
   "ai.logTitle": "Jurnal de audit al invocărilor recente",
@@ -1083,7 +1083,7 @@
   "ms.coreQuote": "Citat de bază:",
   "ms.cuesAria": "Liniile de scenă sincronizate",
   "ms.ended": "Scena scurtă s-a încheiat. Apăsați pe repornire pentru a o revizui.",
-  "ms.headerBadge": "STUDIO CINEMA ȘI VIDEO ENGLISH • Studioul Smart Cinema și Video",
+  "ms.headerBadge": "STUDIO DE CINEMA ȘI VIDEO HENGLISH • Studioul inteligent de cinema și video",
   "ms.heroSubA": "Explorează videoclipuri în engleză. Disponibilitatea redării și verificarea transcrierilor diferă de la un videoclip la altul.",
   "ms.heroSubB": "",
   "ms.heroSubStrong": "",
@@ -1955,7 +1955,7 @@
   "w3.fastTravel": "Călătorie rapidă:",
   "w3.fsInline": "Modul ecran complet în pagină. Puteți roti telefonul pe orizontală.",
   "w3.fsNoHide": "Browserul nu permite ascunderea barei de adrese. Lumea este deschisă la dimensiunea ecranului în interiorul paginii.",
-  "w3.headerBadge": "ENGLISH 3D OPEN WORLD • The Open Simulation World",
+  "w3.headerBadge": "LUME DESCHISĂ 3D HENGLISH • Lumea deschisă de simulare",
   "w3.hearGreeting": "Ascultă salutul în egipteană",
   "w3.home": "Acasă",
   "w3.joystickAria": "Joystick de mișcare",
@@ -2140,5 +2140,6 @@
   "fc.badge": "CARTONAȘE INTERACTIVE 3D",
   "gv.arenaBadge": "HENGLISH GAMEVERSE • CEA MAI MARE ARENĂ INDEPENDENTĂ DE JOCURI EDUCATIVE ({count} JOCURI DOCUMENTATE)",
   "spk.analysisBadge": "STUDIO DE ÎNREGISTRARE VOCALĂ ÎN DIRECT",
-  "spk.drillBadge": "ÎNTREBĂRI DE EXERSARE CU VOCE TARE"
+  "spk.drillBadge": "ÎNTREBĂRI DE EXERSARE CU VOCE TARE",
+  "co.badge": "ACADEMIA DE GRAMATICĂ • Curs complet și integrat de Future Perfect"
 }

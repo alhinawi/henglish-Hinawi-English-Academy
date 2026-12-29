@@ -717,7 +717,7 @@
   "fs.results": "eredményeket",
   "fs.title": "Szűrők",
   "ft.backTop": "Vissza az elejére",
-  "ft.link.about": "A Henglishről",
+  "ft.link.about": "Henglish bemutatása",
   "ft.link.certificates": "Tanúsítványok",
   "ft.link.courses": "Tanfolyamok felfedezése",
   "ft.link.exams": "Vizsgák és helyezés",
@@ -1083,7 +1083,7 @@
   "ms.coreQuote": "Alap idézet:",
   "ms.cuesAria": "Szinkronizált jelenetsorok",
   "ms.ended": "A rövid jelenet véget ért. Az újraindításhoz nyomja meg az újraindítást.",
-  "ms.headerBadge": "MAGYAR MOZI ÉS VIDEÓ STÚDIÓ • A Smart Cinema & Video Studio",
+  "ms.headerBadge": "HENGLISH MOZI- ÉS VIDEÓSTÚDIÓ • Intelligens mozi- és videóstúdió",
   "ms.heroSubA": "Böngéssz angol videókat. A lejátszhatóság és az átiratok ellenőrzése videónként eltér.",
   "ms.heroSubB": "",
   "ms.heroSubStrong": "",
@@ -1955,7 +1955,7 @@
   "w3.fastTravel": "Gyors utazás:",
   "w3.fsInline": "Oldalon belüli teljes képernyős mód. A telefont vízszintesen elforgathatja.",
   "w3.fsNoHide": "A böngésző nem teszi lehetővé a címsor elrejtését. A világ képernyőméretben nyílik meg az oldalon belül.",
-  "w3.headerBadge": "MAGYAR 3D OPEN WORLD • A nyílt szimulációs világ",
+  "w3.headerBadge": "HENGLISH 3D NYÍLT VILÁG • A nyílt szimulációs világ",
   "w3.hearGreeting": "Hallgassa meg az üdvözletet egyiptomi nyelven",
   "w3.home": "Kezdőlap",
   "w3.joystickAria": "Mozgás joystick",
@@ -2140,5 +2140,6 @@
   "fc.badge": "3D INTERAKTÍV KÁRTYÁK",
   "gv.arenaBadge": "HENGLISH GAMEVERSE • A LEGNAGYOBB FÜGGETLEN OKTATÓJÁTÉK-ARÉNA ({count} DOKUMENTÁLT JÁTÉK)",
   "spk.analysisBadge": "ÉLŐ HANGFELVÉTELI STÚDIÓ",
-  "spk.drillBadge": "HANGOS GYAKORLÓ KÉRDÉSEK"
+  "spk.drillBadge": "HANGOS GYAKORLÓ KÉRDÉSEK",
+  "co.badge": "NYELVTANI AKADÉMIA • Teljes, integrált Future Perfect-tanfolyam"
 }

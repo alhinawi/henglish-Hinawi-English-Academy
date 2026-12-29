@@ -837,7 +837,7 @@
   "header.accountMenu": "Menu konta",
   "header.adminPanel": "Pulpit administratora",
   "header.assistant": "Asystent nauki",
-  "header.brandHome": "Akademia Hengliska - Strona główna",
+  "header.brandHome": "Akademia Henglish - Strona główna",
   "header.cefrLevel": "Poziom CEFR: {level}",
   "header.certificates": "Certyfikaty",
   "header.certifiedTeacher": "Certyfikowany nauczyciel",
@@ -1083,7 +1083,7 @@
   "ms.coreQuote": "Podstawowy cytat:",
   "ms.cuesAria": "Zsynchronizowane linie scen",
   "ms.ended": "Krótka scena dobiegła końca. Naciśnij przycisk Uruchom ponownie, aby go sprawdzić.",
-  "ms.headerBadge": "ENGLISH KINO I STUDIO WIDEO • Inteligentne studio kinowe i wideo",
+  "ms.headerBadge": "ANGIELSKIE KINO I STUDIO WIDEO • Inteligentne studio kinowe i wideo",
   "ms.heroSubA": "Przeglądaj filmy po angielsku. Dostępność odtwarzania i weryfikacja transkrypcji różnią się zależnie od filmu.",
   "ms.heroSubB": "",
   "ms.heroSubStrong": "",
@@ -1484,7 +1484,7 @@
   "sg.statSessions": "Aktywne sesje",
   "sidebar.active": "Aktywny",
   "sidebar.adminSection": "Zarządzanie Akademią",
-  "sidebar.brandHome": "Henglijski dom",
+  "sidebar.brandHome": "Henglish - strona główna",
   "sidebar.close": "Zamknij menu",
   "sidebar.collapse": "Zwiń menu",
   "sidebar.collapseSections": "Zwiń podsekcje",
@@ -2140,5 +2140,6 @@
   "fc.badge": "INTERAKTYWNE FISZKI 3D",
   "gv.arenaBadge": "HENGLISH GAMEVERSE • NAJWIĘKSZA NIEZALEŻNA ARENA GIER EDUKACYJNYCH ({count} UDOKUMENTOWANYCH GIER)",
   "spk.analysisBadge": "STUDIO NAGRAŃ GŁOSU NA ŻYWO",
-  "spk.drillBadge": "PYTANIA DO ĆWICZENIA GŁOŚNEGO MÓWIENIA"
+  "spk.drillBadge": "PYTANIA DO ĆWICZENIA GŁOŚNEGO MÓWIENIA",
+  "co.badge": "AKADEMIA GRAMATYKI • Kompletny, zintegrowany kurs Future Perfect"
 }
