@@ -40,6 +40,11 @@ for (const scene of data) {
 for (const file of overlays) {
   const map = JSON.parse(fs.readFileSync(`public/data/app-i18n/realLifeSimulationsData/${file}`, 'utf8'));
   assert(Object.values(map).every(value => typeof value === 'string' && value.trim().length > 0), `${file} empty translation`);
+  // Every scene title must be translated in every locale; a renamed scene may not
+  // leave 27 overlays on the old name (they would fall back to the Arabic title).
+  for (const scene of data) {
+    assert(typeof map[scene.titleAr] === 'string' && map[scene.titleAr].trim().length > 0, `${file} missing scene title ${scene.titleAr}`);
+  }
 }
 
 // German still covers the three rewritten supermarket replies.
@@ -48,4 +53,4 @@ for (const text of ['اللبن فين؟', 'السعر ده على المحل ك
   assert(typeof de[text] === 'string' && de[text].length > 5, 'de missing ' + text);
 }
 
-console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note, 29 clean overlays: PASS');
+console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note, every scene title in all 29 overlays: PASS');
