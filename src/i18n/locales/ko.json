@@ -2095,7 +2095,7 @@
   "rle.scoreUnit": "points",
   "ml.tabCerts": "Certificates",
   "ml.certificateCenter": "인증서 센터",
-  "ml.certificateNote": "Certificates are issued only after the required server-graded assessments. Open the certificate center to check your account, requirements and any issued certificates. This page does not issue certificates or verification codes.",
+  "ml.certificateNote": "인증서는 서버에서 채점되는 필수 평가를 마친 뒤에만 발급됩니다. 인증서 센터를 열어 계정, 요건, 발급된 인증서를 확인하세요. 이 페이지에서는 인증서나 확인 코드를 발급하지 않습니다.",
   "ml.openCertificates": "인증서 센터 열기",
   "ml.practiceNote": "학습 점수이며 학술 순위가 아닙니다.",
   "ml.streakNote": "학습 활동에 기록된 연속 일수입니다.",

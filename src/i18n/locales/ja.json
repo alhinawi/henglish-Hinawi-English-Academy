@@ -2095,7 +2095,7 @@
   "rle.scoreUnit": "points",
   "ml.tabCerts": "Certificates",
   "ml.certificateCenter": "証明書センター",
-  "ml.certificateNote": "Certificates are issued only after the required server-graded assessments. Open the certificate center to check your account, requirements and any issued certificates. This page does not issue certificates or verification codes.",
+  "ml.certificateNote": "証明書は、サーバーで採点される必須の評価を終えた後にのみ発行されます。証明書センターを開いて、アカウント、要件、発行済みの証明書を確認してください。このページでは証明書や確認コードは発行されません。",
   "ml.openCertificates": "証明書センターを開く",
   "ml.practiceNote": "学習ポイントであり、学術的な順位ではありません。",
   "ml.streakNote": "学習アクティビティに記録された連続日数です。",

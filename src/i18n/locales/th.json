@@ -2095,7 +2095,7 @@
   "rle.scoreUnit": "points",
   "ml.tabCerts": "Certificates",
   "ml.certificateCenter": "ศูนย์ใบรับรอง",
-  "ml.certificateNote": "Certificates are issued only after the required server-graded assessments. Open the certificate center to check your account, requirements and any issued certificates. This page does not issue certificates or verification codes.",
+  "ml.certificateNote": "ใบรับรองจะออกให้หลังการประเมินที่จำเป็นซึ่งตรวจบนเซิร์ฟเวอร์เท่านั้น เปิดศูนย์ใบรับรองเพื่อดูบัญชี เงื่อนไข และใบรับรองที่ออกแล้ว หน้านี้ไม่ออกใบรับรองหรือรหัสยืนยัน",
   "ml.openCertificates": "เปิดศูนย์ใบรับรอง",
   "ml.practiceNote": "คะแนนการเรียนรู้ ไม่ใช่อันดับทางวิชาการ",
   "ml.streakNote": "จำนวนวันติดต่อกันที่บันทึกไว้ในกิจกรรมการเรียนรู้ของคุณ",
