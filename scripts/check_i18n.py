@@ -40,7 +40,7 @@ for path, keys in sets.items():
 # names, unit codes, voice names) or the pair is listed as outstanding debt in
 # scripts/i18n-identical-baseline.json. That baseline may only shrink: a listed pair
 # that is now translated, or whose key changed, fails until the file is updated.
-NEUTRAL_KEYS = {'at.defaultVoice', 'dash.heroXp'}
+NEUTRAL_KEYS = {'at.defaultVoice', 'dash.heroXp', 'as.seconds'}
 # Labels the sourced glossary keeps as canonical English (some tense names have no
 # sourced translation) are correct English by policy, not untranslated debt.
 GLOSSARY = json.load(open('scripts/i18n/grammar-glossary.json', encoding='utf-8'))
