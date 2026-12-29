@@ -11,6 +11,6 @@ export function ScenarioTipText({text}:{text:string}) {
    if(!run) return <React.Fragment key={index}>{part}</React.Fragment>;
    const lead = part.slice(0, part.length - part.trimStart().length);
    const trail = part.slice(part.trimEnd().length);
-   return <React.Fragment key={index}>{lead}<bdi lang="en" dir="ltr" className="mx-1 inline-block max-w-full rounded border border-amber-200/20 bg-amber-200/5 px-1 align-top text-left [overflow-wrap:anywhere]">{run}</bdi>{trail}</React.Fragment>;
+   return <React.Fragment key={index}>{lead}<bdi key={index} lang="en" dir="ltr" className="mx-1 inline-block max-w-full rounded border border-amber-200/20 bg-amber-200/5 px-1 align-top text-left [overflow-wrap:anywhere]">{run}</bdi>{trail}</React.Fragment>;
  })}</span>;
 }
