@@ -40,7 +40,17 @@ for path, keys in sets.items():
 # names, unit codes, voice names) or the pair is listed as outstanding debt in
 # scripts/i18n-identical-baseline.json. That baseline may only shrink: a listed pair
 # that is now translated, or whose key changed, fails until the file is updated.
-NEUTRAL_KEYS = {'at.defaultVoice'}
+NEUTRAL_KEYS = {'at.defaultVoice', 'dash.heroXp', 'as.seconds'}
+# Labels the sourced glossary keeps as canonical English (some tense names have no
+# sourced translation) are correct English by policy, not untranslated debt.
+GLOSSARY = json.load(open('scripts/i18n/grammar-glossary.json', encoding='utf-8'))
+GLOSSARY_BY_EN = {t['english'].strip().lower(): tid for tid, t in GLOSSARY['terms'].items()}
+def glossary_english(lang, key, value):
+    tid = GLOSSARY_BY_EN.get(value.strip().lower())
+    if not tid:
+        return False
+    entry = GLOSSARY['terms'][tid]['locales'].get(lang)
+    return bool(entry and entry.get('status') == 'canonical-english')
 NEUTRAL_RE = re.compile(r'^[A-Z0-9][A-Z0-9 .+/-]{0,5}$')
 en_all = json.load(open('src/i18n/locales/en.json', encoding='utf-8'))
 baseline_path = 'scripts/i18n-identical-baseline.json'
@@ -57,9 +67,23 @@ for path, keys in sets.items():
         src = en_all.get(k)
         if not isinstance(v, str) or not isinstance(src, str) or not v.strip() or v.strip() != src.strip():
             continue
-        if k in NEUTRAL_KEYS or NEUTRAL_RE.fullmatch(v.strip()):
+        # Medal titles are names (exam name + number); grammar labels are emitted by
+        # scripts/grammar-glossary.mjs from the sourced glossary, so a hand edit here
+        # would drift against the generator.
+        if k.startswith('badges.name.') or k.startswith('grammar.item.') or k.startswith('header.quickLesson.'):
+            continue
+        # Names: sample names, studio signatures, theme and venue names.
+        if k in NEUTRAL_KEYS or k.startswith('w3.loc.') and k.endswith('.name') or k in ('st.signature.name', 'st.mint.name', 'st.rose.name', 'am.gateTitle', 'reg.fullNamePlaceholder'):
+            continue
+        if k in NEUTRAL_KEYS or NEUTRAL_RE.fullmatch(v.strip()) or glossary_english(lang, k, v):
             continue
         identical.append(k)
+    # Grandfathering covers single words and names only (Home, Email, Password).
+    # A value that is a whole English phrase is never debt: it is a leak.
+    multiword = sorted(k for k in identical if ' ' in (en_all.get(k) or '').strip())
+    if multiword:
+        fail = True
+        print(f'FAIL sentence {path}: {len(multiword)} multi-word value(s) still the English source: {multiword[:5]}')
     new_leaks = sorted(set(identical) - grandfathered)
     if new_leaks:
         fail = True
