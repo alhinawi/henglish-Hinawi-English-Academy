@@ -129,6 +129,9 @@ const TITLE_VERBS = new Set([
 const TITLE_INFINITIVE_MARKERS = new Set([
   'para', 'pour', 'à', 'zu', 'um', 'для', 'на', 'to', 'per', 'om', 'att', 'for', 'dla', 'pro', 'за',
   'щоб', 'için', 'për', 'a', 'al', 'de', 'di', 'da', 'do', 'na', 'v', 've', 'y',
+  // determiners: "Lista de la compra" is a noun phrase even though compra is also a verb form
+  'la', 'el', 'los', 'las', 'un', 'una', 'unos', 'unas', 'lo', 'il', 'i', 'gli', 'le', 'les', 'l',
+  'der', 'die', 'das', 'den', 'dem', 'des', 'een', 'het', 'et',
 ]);
 // A word after an opening verb that keeps the title nominal: the verb there is a
 // noun that takes a prepositional phrase, as in "Compra en el supermercado" or
@@ -160,8 +163,10 @@ function titleReadsAsInstruction(title) {
   }
   if (TITLE_VERBS.has(lower[0]) && lower.length > 1 && !TITLE_PREPOSITIONS.has(lower[1])) return `opens with the verb "${lower[0]}"`;
   // Scripts written without spaces need their own shape.
-  if (/\p{Script=Han}/u.test(clean)) return /^[买订点访描]/.test(clean) ? 'opens with a verb' : '';
+  // Japanese mixes kanji with kana, so the kana test has to run first: a title made
+  // of kanji plus a kana ending would otherwise leave through the Han branch.
   if (/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(clean)) return /[うくぐすつぬぶむる]$/.test(clean) ? 'ends with a dictionary-form verb' : '';
+  if (/\p{Script=Han}/u.test(clean)) return /^[买订点访描]/.test(clean) ? 'opens with a verb' : '';
   if (/\p{Script=Hangul}/u.test(clean)) return /다$/.test(clean) ? 'ends with a dictionary-form verb' : '';
   return '';
 }
@@ -203,6 +208,7 @@ const rejects = [
   ['ru.json', 'Купить одежду', /reads as an instruction/],
   ['tr.json', 'Kıyafet satın almak', /reads as an instruction/],
   ['es.json', 'comprar ropa', /reads as an instruction/],
+  ['ja.json', '医師に症状を伝える', /ends with a dictionary-form verb/],
   ['es.json', 'compras en el supermercado', /starts with a lowercase letter/],
 ];
 for (const [file, title, expected] of rejects) {
@@ -217,6 +223,8 @@ const accepts = [
   ['es.json', 'Compra en el supermercado'],
   ['es.json', 'Visita a la farmacia e instrucciones del medicamento'],
   ['es.json', 'Ropa para probar'],
+  ['es.json', 'Lista de la compra'],
+  ['ja.json', 'スーパーマーケットでの買い物'],
 ];
 for (const [file, title] of accepts) {
   const candidate = JSON.parse(JSON.stringify(titleScenarios));
