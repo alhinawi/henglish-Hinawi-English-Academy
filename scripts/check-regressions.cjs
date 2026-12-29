@@ -19,6 +19,7 @@ const checks = [
   'check-speaking-catalog-mobile-width.cjs',
   'check-pronunciation-trainer-mobile-width.cjs',
   'check-real-life-catalog-mobile-width.cjs',
+  'check-real-life-scene-header-width.cjs',
   'check-translation-prompt-mobile-width.cjs',
   'check-translation-practice-writing-width.cjs',
   'check-translation-model-mobile-reading.cjs',

@@ -282,7 +282,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
 
       {/* Focused top bar: back to list + progress */}
       <div className="sticky top-20 z-30 -mx-2 px-2 py-3 bg-[#0c0b20]/95 backdrop-blur-md border-b border-white/10">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <button
             onClick={handleBackToList}
             className="shrink-0 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5"
@@ -291,7 +291,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
             <span>{t('rle.allScenarios')}</span>
           </button>
 
-          <div className="flex-1 min-w-0">
+          <div className="order-3 w-full min-w-0 sm:order-none sm:w-auto sm:flex-1">
             <h1 className="text-sm font-black leading-snug text-white [overflow-wrap:anywhere]">{txText(appText, scenario.titleAr)}</h1>
             <div className="text-[10px] font-mono text-[#b9b6d5]" dir="ltr">
               {scenarioCompleted ? scenario.turns.length : currentTurnIdx + 1} / {scenario.turns.length}
