@@ -328,9 +328,9 @@ function assertQuotedEnglishIntact(maps, english, label = '') {
     }
   }
 }
-// The stage-2b overlays are the ones this pass rewrote; the other fourteen get the
-// same punctuation pass in their own PR, so the guard covers these until then.
-const QUOTED_ENGLISH_LOCALES = ['zh', 'ja', 'id', 'ms', 'vi', 'uk', 'hi', 'sw', 'he', 'ko', 'ur', 'bn', 'fa', 'th'];
+// These overlays carry the punctuation pass. The rest get it with their own
+// translation batch, so the guard covers these until then.
+const QUOTED_ENGLISH_LOCALES = ['zh', 'ja', 'id', 'ms', 'vi', 'uk', 'hi', 'sw', 'he', 'ko', 'ur', 'bn', 'fa', 'th', 'es', 'fr', 'tr'];
 const quotedEnglishMaps = Object.fromEntries(QUOTED_ENGLISH_LOCALES.map(locale => [locale, overlayMaps[locale]]));
 assertQuotedEnglishIntact(quotedEnglishMaps, en);
 // Self-check: the guard must reject each shape QA found in the stage-2b overlays,
@@ -356,6 +356,12 @@ assertQuotedEnglishIntact(quotedEnglishMaps, en);
     broken[locale][key] = value;
     assert.throws(() => assertQuotedEnglishIntact(broken, en), expected, `guard must reject ${name}`);
   }
+  const esInjected = clone();
+  esInjected.es[curlyKey] = 'La redacción es emotiva. Describe los síntomas en lugar de pedir "medicina más fuerte".';
+  assert.throws(() => assertQuotedEnglishIntact(esInjected, en), /does not carry the English phrase/, 'guard must reject a translated phrase in Spanish');
+  const trInjected = clone();
+  trInjected.tr[straightKey] = 'Bu ifade duygusal. "en güçlü ilaç" istemek yerine belirtilerinizi anlatın.';
+  assert.throws(() => assertQuotedEnglishIntact(trInjected, en), /does not carry the English phrase/, 'guard must reject a translated phrase in Turkish');
   const cjk = clone();
   cjk.zh[curlyKey] = '该措辞情绪化，而不是要求"the strongest medicine".';
   assert.throws(() => assertQuotedEnglishIntact(cjk, en), /Latin period/, 'guard must reject a Latin period closing a Chinese sentence');
