@@ -52,6 +52,11 @@ for(const lang of glossary.languages){
  const app=JSON.parse(fs.readFileSync(appPath,'utf8')),ui=JSON.parse(fs.readFileSync(uiPath,'utf8'));const appOverride={},uiOverride={};
  for(const r of titles){const v=heading(r.titleEn,lang);if(v){appOverride[r.titleAr]=v;protectedTitles++;}}
  for(const [k,v] of Object.entries(en)){
+  // grammar.item.relativeClauses is a compound heading ("Pronouns & relative
+  // clauses"): the glossary term is singular, so the generated heading would read
+  // "Pronouns & proposition relative". It is translated per locale instead, and the
+  // generator must not overwrite that.
+  if(k==='grammar.item.relativeClauses')continue;
   if(k.startsWith('grammar.item.')||k.startsWith('header.quickLesson.')||aliases.some(a=>a.a.toLowerCase()===v.toLowerCase())){const term=heading(v,lang);if(term){uiOverride[k]=term;protectedUi++;}}
  }
  for(const [dict,expected] of [[app,check?(previous[lang]?.app??{}):appOverride],[ui,check?(previous[lang]?.ui??{}):uiOverride]])for(const [k,v] of Object.entries(expected))if(dict[k]!==v){changes++;dict[k]=v;}
