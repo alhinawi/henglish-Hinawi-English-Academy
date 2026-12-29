@@ -280,19 +280,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
           
         },
         {
-          label: 'Idioms',
+          label: 'nav.idioms',
           labelEn: 'Idioms Bank',
           route: 'idioms',
           icon: Quote,
         },
         {
-          label: 'Slang',
+          label: 'nav.slang',
           labelEn: 'Slang Bank',
           route: 'slang',
           icon: MessagesSquare,
         },
         {
-          label: 'Gen Z',
+          label: 'nav.genz',
           labelEn: 'Gen Z Slang',
           route: 'genz',
           icon: Zap,

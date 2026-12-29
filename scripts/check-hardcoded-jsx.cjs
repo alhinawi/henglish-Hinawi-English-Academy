@@ -14,6 +14,9 @@
  * copy. Existing sites are listed in scripts/i18n-hardcoded-baseline.json, which may
  * only shrink: a listed site that is gone fails until the entry is removed.
  *
+ * Limit: covers JSX text nodes only; strings inside data arrays and object literals
+ * are reviewed by hand, because flagging every literal would bury the real hits.
+ *
  * Usage: node scripts/check-hardcoded-jsx.cjs [--update]
  */
 const fs = require('fs');

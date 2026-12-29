@@ -214,7 +214,7 @@ export const PhraseBankPanel: React.FC<PhraseBankPanelProps> = ({ bank, titleAr,
         <p dir="auto" className="text-sm text-[#b9b6d5] leading-relaxed" style={{ textAlign: 'start' }}>{blurbAr}</p>
         {total !== null && total > 0 && (
           <p className="text-xs font-bold text-[#ffd166]">
-            {total.toLocaleString('en')} {bank === 'idioms' ? 'Idiom' : bank === 'slang' ? 'Slang' : 'Gen Z'} {t('pb.verifiedSuffix')}
+            {total.toLocaleString('en')} {bank === 'idioms' ? t('pb.unitIdioms') : bank === 'slang' ? t('pb.unitSlang') : t('pb.unitGenZ')} {t('pb.verifiedSuffix')}
           </p>
         )}
       </div>

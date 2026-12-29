@@ -182,6 +182,13 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return () => clearTimeout(timer);
   }, [lang, loadedLang]);
 
+  // The browser tab and any share of an open tab follow the page language, not the
+  // Arabic default that ships in the prerendered HTML.
+  useEffect(() => {
+    const title = messages?.['meta.title'];
+    if (typeof title === 'string' && title.trim()) document.title = title;
+  }, [messages]);
+
   // The prerendered splash belongs to the app once React is running: drop it only
   // when the language is actually ready, never on mount.
   useEffect(() => {
