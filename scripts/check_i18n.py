@@ -41,6 +41,12 @@ for path, keys in sets.items():
 # scripts/i18n-identical-baseline.json. That baseline may only shrink: a listed pair
 # that is now translated, or whose key changed, fails until the file is updated.
 NEUTRAL_KEYS = {'at.defaultVoice', 'dash.heroXp', 'as.seconds'}
+# Keys scripts/grammar-glossary.mjs writes into the locale files. Read from its own
+# overrides file so a newly generated key is covered without editing this gate.
+GENERATED_KEYS = set()
+if os.path.exists('scripts/i18n/grammar-overrides.json'):
+    for _entry in json.load(open('scripts/i18n/grammar-overrides.json', encoding='utf-8')).values():
+        GENERATED_KEYS.update((_entry.get('ui') or {}).keys())
 # Labels the sourced glossary keeps as canonical English (some tense names have no
 # sourced translation) are correct English by policy, not untranslated debt.
 GLOSSARY = json.load(open('scripts/i18n/grammar-glossary.json', encoding='utf-8'))
@@ -67,10 +73,12 @@ for path, keys in sets.items():
         src = en_all.get(k)
         if not isinstance(v, str) or not isinstance(src, str) or not v.strip() or v.strip() != src.strip():
             continue
-        # Medal titles are names (exam name + number); grammar labels are emitted by
-        # scripts/grammar-glossary.mjs from the sourced glossary, so a hand edit here
-        # would drift against the generator.
-        if k.startswith('badges.name.') or k.startswith('grammar.item.') or k.startswith('header.quickLesson.'):
+        # Medal titles are names (exam name + number); grammar and quick-lesson labels
+        # are emitted by scripts/grammar-glossary.mjs from the sourced glossary, so a hand
+        # edit there would drift against the generator. Only the keys the generator
+        # actually owns are skipped: anything it leaves to the locales, such as
+        # grammar.item.relativeClauses, is checked like every other string.
+        if k.startswith('badges.name.') or k.startswith('header.quickLesson.') or k in GENERATED_KEYS:
             continue
         # Names: sample names, studio signatures, theme and venue names.
         if k in NEUTRAL_KEYS or k.startswith('w3.loc.') and k.endswith('.name') or k in ('st.signature.name', 'st.mint.name', 'st.rose.name', 'am.gateTitle', 'reg.fullNamePlaceholder'):
