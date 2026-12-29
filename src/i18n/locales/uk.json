@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "Виживання в побуті",
   "pb.unitIdioms": "ідіома",
   "pb.unitSlang": "сленговий вислів",
-  "pb.unitGenZ": "вислів покоління Z"
+  "pb.unitGenZ": "вислів покоління Z",
+  "rle.scenario.sim-airport-checkin": "Реєстрація в аеропорту та здача багажу",
+  "rle.scenario.sim-restaurant-ordering": "Замовлення в ресторані високої кухні",
+  "rle.scenario.sim-doctor-appointment": "Як описати симптоми лікарю",
+  "rle.scenario.sim-job-interview": "Співбесіда в міжнародній ІТ-компанії",
+  "rle.scenario.sim-coffee-shop": "Замовлення в кав’ярні та дружня розмова",
+  "rle.scenario.sim-hotel-checkin": "Заселення в готель і прохання щодо номера",
+  "rle.scenario.sim-pharmacy-visit": "Візит до аптеки та інструкції до ліків",
+  "rle.scenario.sim-clothing-shopping": "Купівля одягу",
+  "rle.scenario.sim-supermarket-shopping": "Покупки в супермаркеті"
 }

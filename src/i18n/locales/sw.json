@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "Kiingereza cha maisha ya kila siku",
   "pb.unitIdioms": "nahau",
   "pb.unitSlang": "msemo wa mitaani",
-  "pb.unitGenZ": "msemo wa kizazi Z"
+  "pb.unitGenZ": "msemo wa kizazi Z",
+  "rle.scenario.sim-airport-checkin": "Kujiandikisha uwanja wa ndege na kuwasilisha mizigo",
+  "rle.scenario.sim-restaurant-ordering": "Kuagiza katika mkahawa wa hali ya juu",
+  "rle.scenario.sim-doctor-appointment": "Kueleza dalili kwa daktari",
+  "rle.scenario.sim-job-interview": "Usaili wa kazi katika kampuni ya teknolojia ya kimataifa",
+  "rle.scenario.sim-coffee-shop": "Kuagiza kahawa na mazungumzo ya kirafiki",
+  "rle.scenario.sim-hotel-checkin": "Kujiandikisha hotelini na maombi ya chumba",
+  "rle.scenario.sim-pharmacy-visit": "Ziara ya duka la dawa na maelekezo ya dawa",
+  "rle.scenario.sim-clothing-shopping": "Kununua nguo",
+  "rle.scenario.sim-supermarket-shopping": "Kununua bidhaa dukani"
 }

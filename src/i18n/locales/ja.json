@@ -3748,5 +3748,14 @@
   "dash.acad.realLife.badge": "実生活で使える英語",
   "pb.unitIdioms": "イディオム",
   "pb.unitSlang": "スラング表現",
-  "pb.unitGenZ": "Z 世代の表現"
+  "pb.unitGenZ": "Z 世代の表現",
+  "rle.scenario.sim-airport-checkin": "空港のチェックインと手荷物預け",
+  "rle.scenario.sim-restaurant-ordering": "高級レストランでの注文",
+  "rle.scenario.sim-doctor-appointment": "医師に症状を伝える",
+  "rle.scenario.sim-job-interview": "グローバルIT企業の面接",
+  "rle.scenario.sim-coffee-shop": "カフェでの注文と気さくな雑談",
+  "rle.scenario.sim-hotel-checkin": "ホテルのチェックインと部屋のリクエスト",
+  "rle.scenario.sim-pharmacy-visit": "薬局での相談と薬の説明",
+  "rle.scenario.sim-clothing-shopping": "服の買い物",
+  "rle.scenario.sim-supermarket-shopping": "スーパーでの買い物"
 }

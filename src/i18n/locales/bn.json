@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "দৈনন্দিন টিকে থাকার ইংরেজি",
   "pb.unitIdioms": "বাগধারা",
   "pb.unitSlang": "স্ল্যাং প্রকাশ",
-  "pb.unitGenZ": "জেন-জি প্রকাশ"
+  "pb.unitGenZ": "জেন-জি প্রকাশ",
+  "rle.scenario.sim-airport-checkin": "বিমানবন্দরে চেক-ইন ও ব্যাগ জমা দেওয়া",
+  "rle.scenario.sim-restaurant-ordering": "অভিজাত রেস্টুরেন্টে খাবার অর্ডার",
+  "rle.scenario.sim-doctor-appointment": "ডাক্তারকে উপসর্গ বোঝানো",
+  "rle.scenario.sim-job-interview": "আন্তর্জাতিক টেক কোম্পানিতে ইন্টারভিউ",
+  "rle.scenario.sim-coffee-shop": "ক্যাফেতে অর্ডার ও বন্ধুত্বপূর্ণ আলাপ",
+  "rle.scenario.sim-hotel-checkin": "হোটেলে চেক-ইন ও রুমের অনুরোধ",
+  "rle.scenario.sim-pharmacy-visit": "ফার্মেসিতে যাওয়া ও ওষুধের নির্দেশনা",
+  "rle.scenario.sim-clothing-shopping": "জামাকাপড় কেনা",
+  "rle.scenario.sim-supermarket-shopping": "সুপারমার্কেটে কেনাকাটা"
 }

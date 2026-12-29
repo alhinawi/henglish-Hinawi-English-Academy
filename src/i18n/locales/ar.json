@@ -3747,5 +3747,14 @@
   "dash.acad.realLife.badge": "إنجليزية النجاة اليومية",
   "pb.unitIdioms": "تعبير",
   "pb.unitSlang": "تعبير عامي",
-  "pb.unitGenZ": "تعبير جيل Z"
+  "pb.unitGenZ": "تعبير جيل Z",
+  "rle.scenario.sim-airport-checkin": "إنهاء إجراءات المطار وتسليم الحقائب",
+  "rle.scenario.sim-restaurant-ordering": "طلب الطعام وحجز الطاولة في مطعم راقٍ",
+  "rle.scenario.sim-doctor-appointment": "وصف الأعراض في زيارة للدكتورة",
+  "rle.scenario.sim-job-interview": "مقابلة عمل رسمية في شركة برمجيات وتكنولوجيا دولية",
+  "rle.scenario.sim-coffee-shop": "طلب القهوة والدردشة الودية في الكافيه",
+  "rle.scenario.sim-hotel-checkin": "الحجز والاستقبال في الفندق",
+  "rle.scenario.sim-pharmacy-visit": "زيارة الصيدلية وتعليمات الدواء",
+  "rle.scenario.sim-clothing-shopping": "شراء الملابس",
+  "rle.scenario.sim-supermarket-shopping": "تسوق السوبر ماركت"
 }

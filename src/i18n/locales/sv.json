@@ -2152,5 +2152,14 @@
   "dash.acad.realLife.badge": "Engelska för vardagen",
   "pb.unitIdioms": "idiom",
   "pb.unitSlang": "slanguttryck",
-  "pb.unitGenZ": "uttryck från generation Z"
+  "pb.unitGenZ": "uttryck från generation Z",
+  "rle.scenario.sim-airport-checkin": "Incheckning på flygplatsen och bagageinlämning",
+  "rle.scenario.sim-restaurant-ordering": "Beställa på en fin restaurang",
+  "rle.scenario.sim-doctor-appointment": "Beskriva symtom hos läkaren",
+  "rle.scenario.sim-job-interview": "Anställningsintervju på ett globalt techföretag",
+  "rle.scenario.sim-coffee-shop": "Beställning på kaféet och vänligt småprat",
+  "rle.scenario.sim-hotel-checkin": "Incheckning på hotellet och önskemål om rummet",
+  "rle.scenario.sim-pharmacy-visit": "Besök på apoteket och läkemedelsinstruktioner",
+  "rle.scenario.sim-clothing-shopping": "Köpa kläder",
+  "rle.scenario.sim-supermarket-shopping": "Handla i mataffären"
 }

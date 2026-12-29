@@ -3748,5 +3748,14 @@
   "dash.acad.realLife.badge": "Günlük hayatta hayatta kalma",
   "pb.unitIdioms": "deyim",
   "pb.unitSlang": "argo ifade",
-  "pb.unitGenZ": "Z kuşağı ifadesi"
+  "pb.unitGenZ": "Z kuşağı ifadesi",
+  "rle.scenario.sim-airport-checkin": "Havalimanında check-in ve bagaj teslimi",
+  "rle.scenario.sim-restaurant-ordering": "Seçkin bir restoranda sipariş verme",
+  "rle.scenario.sim-doctor-appointment": "Doktora belirtileri anlatma",
+  "rle.scenario.sim-job-interview": "Küresel bir teknoloji şirketinde iş görüşmesi",
+  "rle.scenario.sim-coffee-shop": "Kafede sipariş ve samimi sohbet",
+  "rle.scenario.sim-hotel-checkin": "Otele giriş ve oda talepleri",
+  "rle.scenario.sim-pharmacy-visit": "Eczane ziyareti ve ilaç talimatları",
+  "rle.scenario.sim-clothing-shopping": "Kıyafet alışverişi",
+  "rle.scenario.sim-supermarket-shopping": "Süpermarkette alışveriş"
 }

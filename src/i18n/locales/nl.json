@@ -3748,5 +3748,14 @@
   "dash.acad.realLife.badge": "Overleven in het dagelijks leven",
   "pb.unitIdioms": "uitdrukking",
   "pb.unitSlang": "slanguitdrukking",
-  "pb.unitGenZ": "Gen Z-uitdrukking"
+  "pb.unitGenZ": "Gen Z-uitdrukking",
+  "rle.scenario.sim-airport-checkin": "Inchecken op het vliegveld en bagage afgeven",
+  "rle.scenario.sim-restaurant-ordering": "Bestellen in een chique restaurant",
+  "rle.scenario.sim-doctor-appointment": "Klachten beschrijven bij de dokter",
+  "rle.scenario.sim-job-interview": "Sollicitatiegesprek bij een wereldwijd techbedrijf",
+  "rle.scenario.sim-coffee-shop": "Bestellen in het café en vriendelijk kletsen",
+  "rle.scenario.sim-hotel-checkin": "Inchecken in het hotel en kamerwensen",
+  "rle.scenario.sim-pharmacy-visit": "Bezoek aan de apotheek en uitleg over het medicijn",
+  "rle.scenario.sim-clothing-shopping": "Kleren kopen",
+  "rle.scenario.sim-supermarket-shopping": "Boodschappen doen in de supermarkt"
 }
