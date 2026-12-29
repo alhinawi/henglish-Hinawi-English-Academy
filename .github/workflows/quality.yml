@@ -45,6 +45,9 @@ jobs:
       - name: i18n gates (locale key parity + no new hardcoded Arabic UI strings)
         run: python3 scripts/check_i18n.py
 
+      - name: English copy hardcoded in JSX
+        run: node scripts/check-hardcoded-jsx.cjs
+
       - name: Offline safety and skills regression checks
         run: pnpm test:regressions
 
