@@ -60,6 +60,12 @@ for path, keys in sets.items():
         if k in NEUTRAL_KEYS or NEUTRAL_RE.fullmatch(v.strip()):
             continue
         identical.append(k)
+    # Grandfathering covers single words and names only (Home, Email, Password).
+    # A value that is a whole English phrase is never debt: it is a leak.
+    multiword = sorted(k for k in identical if ' ' in (en_all.get(k) or '').strip())
+    if multiword:
+        fail = True
+        print(f'FAIL sentence {path}: {len(multiword)} multi-word value(s) still the English source: {multiword[:5]}')
     new_leaks = sorted(set(identical) - grandfathered)
     if new_leaks:
         fail = True
