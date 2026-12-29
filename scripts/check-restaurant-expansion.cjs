@@ -94,6 +94,6 @@ for (const file of localeFiles) {
   assert(typeof value === 'string' && value.length > 3, `${file} glossary heading missing`);
   assert(!AUTOMATIC.test(value), `${file} still calls the glossary words automatic: ${value}`);
 }
-assert.equal(JSON.parse(fs.readFileSync('src/i18n/locales/en.json', 'utf8'))['rle.glossaryTitle'], 'Top key words and phrases for');
+assert.equal(JSON.parse(fs.readFileSync('src/i18n/locales/en.json', 'utf8'))['rle.glossaryTitle'], 'Key words and phrases for');
 
 console.log('Restaurant scene: 4 turns, 16 choices with rotated keys, Egyptian Arabic feedback, dialogue-matched glossary, generated order photo and waiter avatar, 29 clean overlays, every scenario at three stops or more: PASS');

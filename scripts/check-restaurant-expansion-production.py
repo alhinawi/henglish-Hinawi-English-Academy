@@ -4,6 +4,7 @@ import http.server
 import json
 import os
 import pathlib
+import re
 import threading
 
 from playwright.sync_api import expect, sync_playwright
@@ -100,6 +101,10 @@ def exercise(browser, origin, width, lang):
                     return left === (getComputedStyle(button).direction === 'rtl');
                 }""")
                 expect(advance).to_be_enabled()
+                if lang == 'ar':
+                    for node in page.locator('span[data-scenario-tip-text]').all():
+                        tip_text = node.inner_text()
+                        assert not re.search(r'[A-Za-z][\u0621-\u064A]|[\u0621-\u064A][A-Za-z]', tip_text), 'glued Latin/Arabic: ' + tip_text
                 expect(page.get_by_text(meaning(chosen['feedbackAr']), exact=True).first).to_be_visible()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 if correct and i == len(VISIT['turns']) - 1:
