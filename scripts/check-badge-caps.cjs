@@ -21,23 +21,24 @@ const path = require('path');
 const LOCALES = path.join(__dirname, '..', 'src', 'i18n', 'locales');
 const ALLOWLIST = path.join(__dirname, 'i18n-badge-caps-allowlist.json');
 
-// Real marks and codes that are legitimately identical in every language.
+const allowlist = fs.existsSync(ALLOWLIST)
+  ? JSON.parse(fs.readFileSync(ALLOWLIST, 'utf8'))
+  : {};
+const exceptions = allowlist.exceptions || [];
+const allowed = (key, locale) => exceptions.some(
+  (e) => e.key === key && (!e.locales || e.locales.includes(locale)),
+);
+
+// Real marks that are legitimately identical in every language, plus short codes.
 const MARKS = new Set([
-  'HENGLISH', 'HINAWI', 'GAMEVERSE', 'CEFR', 'MCER', 'CECR', 'QCER',
-  'IPA', 'IELTS', 'TOEFL', 'TOEIC', 'SAT', 'GRE',
-  'V3', 'PRO', 'AI', '3D', 'US', 'UK', 'EU', 'PDF', 'MP3', 'MP4',
+  ...(allowlist.marks || []).map((m) => m.toUpperCase()),
+  'SAT', 'GRE', 'AI', 'US', 'UK', 'EU', 'PDF', 'MP3', 'MP4',
 ]);
 const LEVEL = /^[A-C][12]$/;
 const CAPS_TOKEN = /[A-Z][A-Z0-9'’-]{1,}/g;
 // Anything outside ASCII and the Latin script blocks counts as another script.
 const NON_LATIN = /[^\x00-\x7F\u00A0-\u024F\u1E00-\u1EFF]/;
 
-const allowlist = fs.existsSync(ALLOWLIST)
-  ? JSON.parse(fs.readFileSync(ALLOWLIST, 'utf8'))
-  : [];
-const allowed = (key, locale) => allowlist.some(
-  (e) => e.key === key && (!e.locales || e.locales.includes(locale)),
-);
 
 const files = fs.readdirSync(LOCALES).filter((f) => f.endsWith('.json'));
 const failures = [];
