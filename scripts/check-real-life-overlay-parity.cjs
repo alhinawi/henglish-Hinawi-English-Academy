@@ -287,4 +287,67 @@ assertOverlayCoverage(overlayMaps, en);
   assert.throws(() => assertOverlayCoverage(broken, en), /th\.json is missing 1 English line/, 'guard must reject a dropped English line');
 }
 
-console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note in text or feedback, no copied feedback, every scene title in all 29 overlays, no title that ends like a sentence or reads as an instruction, no Arabic source inside a translation, every English line present in all 28 translated overlays: PASS');
+// A quoted English practice phrase is the line the learner is meant to say, so a
+// translation may not translate it, re-punctuate it, or wrap it in foreign
+// quotes. The English source's own closing period stays outside the quote, three
+// dots stay three dots, and no backslash or CJK punctuation may touch it.
+const QUOTE_SPAN = /"([^"]{2,90})"/g;
+const LATIN_ONLY = /^[A-Za-z][ -~]*$/;
+const FOREIGN_QUOTES = /[“«「『]([^”»」』]*)[”»」』]/g;
+const isEnglishQuote = value => LATIN_ONLY.test(value.trim()) && /[A-Za-z]{2,}/.test(value);
+const sourceQuotes = text => [...text.replace(/\\/g, '').matchAll(QUOTE_SPAN)].map(match => match[1]);
+// The source's sentence period closes the translation sentence, not the quote.
+const corePhrase = phrase => (phrase.endsWith('...') ? phrase : phrase.replace(/\.$/, ''));
+
+function assertQuotedEnglishIntact(maps, english, label = '') {
+  for (const [locale, map] of Object.entries(maps)) {
+    for (const [source, value] of Object.entries(english)) {
+      const text = map[source];
+      const where = `${label}${locale}.json "${String(text).slice(0, 70)}"`;
+      assert(!/\\/.test(text), `${where} carries a backslash`);
+      assert(!/(?<!\.)\.\.(?!\.)/.test(text), `${where} carries a doubled period`);
+      assert(!/"\.(?=[^\s"»])/.test(text), `${where} puts a period inside the quote mid-sentence`);
+      assert(!/[。、]"[^"]*"|"[^"]*"[。、]/.test(text), `${where} puts CJK punctuation against a quoted English phrase`);
+      for (const match of text.matchAll(FOREIGN_QUOTES)) {
+        assert(!isEnglishQuote(match[1]), `${where} wraps an English phrase in foreign quotes`);
+      }
+      for (const phrase of sourceQuotes(value)) {
+        const core = corePhrase(phrase);
+        assert(text.includes(core), `${where} does not carry the English phrase "${core}"`);
+        assert(!(phrase.endsWith('.') && !phrase.endsWith('...') && text.includes(`"${phrase}"`)), `${where} keeps the source period inside the quote`);
+      }
+      if (value.includes('I am looking for...')) {
+        assert(text.includes('I am looking for...'), `${where} breaks the three dots of "I am looking for..."`);
+      }
+    }
+  }
+}
+// The stage-2b overlays are the ones this pass rewrote; the other fourteen get the
+// same punctuation pass in their own PR, so the guard covers these until then.
+const QUOTED_ENGLISH_LOCALES = ['zh', 'ja', 'id', 'ms', 'vi', 'uk', 'hi', 'sw', 'he', 'ko', 'ur', 'bn', 'fa', 'th'];
+const quotedEnglishMaps = Object.fromEntries(QUOTED_ENGLISH_LOCALES.map(locale => [locale, overlayMaps[locale]]));
+assertQuotedEnglishIntact(quotedEnglishMaps, en);
+// Self-check: the guard must reject each shape QA found in the stage-2b overlays.
+{
+  const clone = () => JSON.parse(JSON.stringify(quotedEnglishMaps));
+  const medicineKey = Object.keys(en).find(key => en[key].includes('"strongest medicine."'));
+  const rejects = [
+    ['a doubled period', '... bukan meminta "strongest medicine"..', /doubled period/],
+    ['a period inside the quote mid-sentence', '"strongest medicine".을 요구', /period inside the quote/],
+    ['a backslash', '... "strongest medicine\\"', /backslash/],
+    ['a translated phrase', '... "أقوى دواء".', /does not carry the English phrase/],
+    ['CJK punctuation against the quote', '... "strongest medicine"。', /CJK punctuation/],
+    ['the source period kept inside the quote', '... "strongest medicine."', /keeps the source period inside the quote/],
+    ['foreign quotes around the phrase', '... «strongest medicine».', /wraps an English phrase in foreign quotes/],
+  ];
+  for (const [name, value, expected] of rejects) {
+    const broken = clone();
+    broken.th[medicineKey] = value;
+    assert.throws(() => assertQuotedEnglishIntact(broken, en), expected, `guard must reject ${name}`);
+  }
+  const good = clone();
+  good.th[medicineKey] = 'ถ้อยคำนี้ไม่เหมาะกับสถานการณ์ทางการแพทย์ ลองอธิบายอาการแทนการขอ "strongest medicine".';
+  assert.doesNotThrow(() => assertQuotedEnglishIntact(good, en), 'guard must accept a correctly quoted English phrase');
+}
+
+console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note in text or feedback, no copied feedback, every scene title in all 29 overlays, no title that ends like a sentence or reads as an instruction, no Arabic source inside a translation, every English line present in all 28 translated overlays, every quoted English phrase intact with the source period outside the quote: PASS');
