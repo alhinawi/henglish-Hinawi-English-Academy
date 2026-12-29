@@ -6,5 +6,5 @@ for(const locale of ['en-US','de-DE','fr','es-MX','ur-PK','en-US-x-EG','en-US-u-
 for(const locale of [undefined,'',' ', '???'])assert.equal(pick(null,null,locale),'ar');
 assert.equal(pick(null,'ar','en-US'),'ar');assert.equal(pick(null,'en','ar-EG'),'en');assert.equal(pick(null,'de','ar-EG'),'de');assert.equal(pick('fr','ar','ar-EG'),'fr');assert.equal(pick('bad','bad','ar-EG'),'ar');assert.equal(pick(null,'bad','en-US'),'en');
 assert.equal(pick(null,'en','en-EG'),'en');assert.equal(pick('de','ar','en-EG'),'de');
-const provider=fs.readFileSync('src/i18n/LanguageContext.tsx','utf8');assert(provider.includes('STATIC[lang] ?? STATIC[FALLBACK_LANG]'));assert(!provider.includes('localStorage.setItem(STORAGE_KEY, lang)'));assert(provider.includes('localStorage.setItem(STORAGE_KEY, code)'));
+const provider=fs.readFileSync('src/i18n/LanguageContext.tsx','utf8');assert(provider.includes('STATIC[lang] ?? null'));assert(provider.includes('messages ?? (STATIC[FALLBACK_LANG] as Messages)'));assert(!provider.includes('localStorage.setItem(STORAGE_KEY, lang)'));assert(provider.includes('localStorage.setItem(STORAGE_KEY, code)'));
 console.log('First visit defaults Arabic for Arabic/Egypt-region/no browser signal,English for other locales;valid URL and saved explicit choices override;invalid storage ignored,automatic detection not persisted: PASS');
