@@ -3704,5 +3704,10 @@
   "tpr.wordReview.check.0": "Ik heb het oefenwoord gebruikt in een zin die ik zelf schreef.",
   "tpr.wordReview.check.1": "De woordvorm past bij de zin die ik bedoelde.",
   "tpr.wordReview.check.2": "Mijn zin geeft genoeg context om de betekenis duidelijk te maken.",
-  "tpr.wordReview.clear": "Alleen de controles van de zin met het woord wissen"
+  "tpr.wordReview.clear": "Alleen de controles van de zin met het woord wissen",
+  "rle.badgePrefix": "Immersieve leefsimulator",
+  "lp.goldenFormulaPrefix": "De gouden formule",
+  "lp.miniQuizPrefix": "Korte kennischeck",
+  "at.badgePrefix": "Henglish-leerassistent",
+  "slp.badgePrefix": "Henglish-spreekacademie"
 }

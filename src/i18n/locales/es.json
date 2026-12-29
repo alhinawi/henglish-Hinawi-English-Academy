@@ -3704,5 +3704,10 @@
   "sa.status.all": "Todas las lecciones",
   "sa.status.new": "Sin completar",
   "sa.status.done": "Completadas",
-  "sa.status.note": "Basado en la finalización de lecciones guardada, no en una prueba de expresión oral. Los recuentos abarcan toda la academia; los filtros de nivel y búsqueda siguen aplicándose a los resultados. Abrir una lección no la completa."
+  "sa.status.note": "Basado en la finalización de lecciones guardada, no en una prueba de expresión oral. Los recuentos abarcan toda la academia; los filtros de nivel y búsqueda siguen aplicándose a los resultados. Abrir una lección no la completa.",
+  "rle.badgePrefix": "Simulador de vida inmersivo",
+  "lp.goldenFormulaPrefix": "La fórmula dorada",
+  "lp.miniQuizPrefix": "Comprobación rápida de conocimientos",
+  "at.badgePrefix": "Asistente de aprendizaje de Henglish",
+  "slp.badgePrefix": "Academia de conversación de Henglish"
 }

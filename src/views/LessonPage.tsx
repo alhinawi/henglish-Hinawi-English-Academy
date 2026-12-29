@@ -160,7 +160,7 @@ export const LessonPage: React.FC<LessonPageProps> = ({
         <section className="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-4">
           <div className="flex items-center gap-2 text-xs font-black text-[#41e7ff] uppercase tracking-wider">
             <Sparkles className="w-4 h-4" />
-            <span>THE GOLDEN FORMULA • {t('lp.goldenFormula')}</span>
+            <span>{t('lp.goldenFormulaPrefix')} • {t('lp.goldenFormula')}</span>
           </div>
           
           <div className="en flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 p-4 sm:p-6 rounded-2xl bg-black/40 border border-white/10 text-center">
@@ -318,7 +318,7 @@ export const LessonPage: React.FC<LessonPageProps> = ({
         <section className="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6">
           <div className="flex items-center gap-2 text-xs font-black text-[#ffd166] uppercase tracking-wider">
             <HelpCircle className="w-4 h-4" />
-            <span>MINI KNOWLEDGE CHECK • {t('lp.miniQuiz')}</span>
+            <span>{t('lp.miniQuizPrefix')} • {t('lp.miniQuiz')}</span>
           </div>
 
           <div className="space-y-6">

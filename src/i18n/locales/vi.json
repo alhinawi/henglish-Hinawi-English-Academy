@@ -2107,5 +2107,10 @@
   "lp.noteSavedLocal": "Đã lưu trong trình duyệt này.",
   "ts.vocabReviewPartial": "Đã lưu vào từ vựng trên thiết bị này, nhưng chưa lưu được lịch ôn tập. Hãy cho phép lưu trữ và lưu lại.",
   "sc.reviewPartial": "Đánh giá đã được lưu, nhưng không cập nhật được danh sách câu khó, các lần ôn gần đây hoặc thống kê học tập. Đừng đánh giá lại để thử các cập nhật đó.",
-  "vi.removeLine": "Xóa dòng"
+  "vi.removeLine": "Xóa dòng",
+  "rle.badgePrefix": "Trình mô phỏng cuộc sống nhập vai",
+  "lp.goldenFormulaPrefix": "Công thức vàng",
+  "lp.miniQuizPrefix": "Kiểm tra kiến thức nhanh",
+  "at.badgePrefix": "Trợ lý học tập Henglish",
+  "slp.badgePrefix": "Học viện nói Henglish"
 }

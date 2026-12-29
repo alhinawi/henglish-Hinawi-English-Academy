@@ -160,7 +160,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
             <div className="max-w-2xl space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black bg-[#ff4f9a]/20 text-[#ff8bb9] border border-[#ff4f9a]/40 shadow-sm">
                 <Compass className="w-4 h-4" />
-                <span>IMMERSIVE LIVING SIMULATOR • {t('rle.badge')}</span>
+                <span>{t('rle.badgePrefix')} • {t('rle.badge')}</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight">
