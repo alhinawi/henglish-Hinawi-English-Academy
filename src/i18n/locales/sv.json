@@ -2107,5 +2107,10 @@
   "lp.noteSavedLocal": "Sparat i den här webbläsaren.",
   "ts.vocabReviewPartial": "Sparat i ordförrådet på denna enhet, men inte i repetitionsschemat. Tillåt lagring och spara igen.",
   "sc.reviewPartial": "Din bedömning sparades, men listan med svåra meningar, senaste repetitionerna eller studiestatistiken kunde inte uppdateras. Upprepa inte bedömningen för att försöka göra dessa uppdateringar igen.",
-  "vi.removeLine": "Ta bort rad"
+  "vi.removeLine": "Ta bort rad",
+  "rle.badgePrefix": "Immersiv livssimulator",
+  "lp.goldenFormulaPrefix": "Den gyllene formeln",
+  "lp.miniQuizPrefix": "Kort kunskapskontroll",
+  "at.badgePrefix": "Henglish-inlärningsassistent",
+  "slp.badgePrefix": "Henglish-talakademi"
 }
