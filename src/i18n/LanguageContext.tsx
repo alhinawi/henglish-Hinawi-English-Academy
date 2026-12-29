@@ -64,6 +64,16 @@ async function loadMessages(code: string): Promise<Messages | null> {
 
 const SPLASH_ID = 'boot-splash';
 
+// One place that keeps <html> in step with the language actually being painted.
+// Both failure paths call it, so English copy can never sit inside lang="es" or
+// inside an RTL shell.
+const applyDocumentLanguage = (code: string) => {
+  const info = languageInfo(code);
+  document.documentElement.lang = info.code;
+  document.documentElement.dir = info.dir;
+  document.documentElement.setAttribute('data-lang', info.code);
+};
+
 // Shown while the requested language table is loading, on the first visit and on
 // every runtime switch. It replaces the prerendered splash so the page never sits
 // blank and never paints another language's copy.
@@ -141,12 +151,18 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
     loadMessages(lang).then((m) => {
       if (cancelled) return;
-      setMessages(m ?? (STATIC[FALLBACK_LANG] as Messages));
+      if (!m) {
+        // The chunk failed outright (abort, offline, bad build). Paint the fallback
+        // and say so on the document, exactly like the timeout path.
+        setMessages(STATIC[FALLBACK_LANG] as Messages);
+        setLoadedLang(lang);
+        applyDocumentLanguage(FALLBACK_LANG);
+        return;
+      }
+      setMessages(m);
       setLoadedLang(lang);
     });
-    const info = languageInfo(lang);
-    document.documentElement.lang = info.code;
-    document.documentElement.dir = info.dir;
+    applyDocumentLanguage(lang);
     return () => {
       cancelled = true;
     };
@@ -161,10 +177,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       // otherwise English copy can sit inside lang="es" or inside an RTL shell.
       setMessages(STATIC[FALLBACK_LANG] as Messages);
       setBootTimedOut(true);
-      const info = languageInfo(FALLBACK_LANG);
-      document.documentElement.lang = info.code;
-      document.documentElement.dir = info.dir;
-      document.documentElement.setAttribute('data-lang', info.code);
+      applyDocumentLanguage(FALLBACK_LANG);
     }, 4000);
     return () => clearTimeout(timer);
   }, [lang, loadedLang]);

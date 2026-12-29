@@ -113,8 +113,15 @@ const removeAt = ctx.indexOf("document.getElementById(SPLASH_ID)?.remove()");
 assert(ctx.lastIndexOf('if (!messages) return;', removeAt) > ctx.lastIndexOf('useEffect', removeAt), 'the splash may only be removed when the table is in memory');
 assert(ctx.includes('if (!messages) return <LocaleSplash />;'), 'the wait must show a splash, not a blank page');
 assert(/setMessages\(STATIC\[FALLBACK_LANG\] as Messages\);\s*\n\s*setBootTimedOut\(true\);/.test(ctx), 'the fallback must render the fallback table');
-assert(ctx.includes('document.documentElement.lang = info.code;'), 'the fallback must correct the document language');
-assert(ctx.includes('const info = languageInfo(FALLBACK_LANG);'), 'the fallback must use the fallback language direction');
+// Both failure paths (a chunk that never lands, and a chunk that fails outright)
+// must put the document on the fallback language.
+assert(ctx.includes('const applyDocumentLanguage = (code: string) => {'), 'one helper must own the document language');
+assert(ctx.includes("document.documentElement.setAttribute('data-lang', info.code);"), 'the helper must set lang, dir and data-lang');
+const failureAt = ctx.indexOf('if (!m) {');
+const timeoutAt = ctx.indexOf('setBootTimedOut(true);');
+assert(failureAt > -1, 'the load path must handle a failed chunk');
+assert(ctx.slice(failureAt, failureAt + 400).includes('applyDocumentLanguage(FALLBACK_LANG);'), 'a failed chunk must correct the document language');
+assert(ctx.slice(timeoutAt, timeoutAt + 200).includes('applyDocumentLanguage(FALLBACK_LANG);'), 'the timeout must correct the document language');
 assert(/if \(!STATIC\[lang\]\) \{\s*\n\s*setMessages\(null\);/.test(ctx), 'a runtime switch to a lazy locale must clear the table first');
 
 console.log(`Locale settled before first paint, boot script agrees with initialUiLanguage on ${CASES.length} cases, splash until ready, fallback corrects lang/dir, switches gated: PASS`);
