@@ -232,10 +232,30 @@ for (const [file, title] of accepts) {
   assert.doesNotThrow(() => assertTitleStyle(candidate, 'self-check: '), `guard must accept ${file} "${title}"`);
 }
 
+// A translated value may quote an English phrase, but it may not carry a run of
+// Arabic words: that is the source leaking through a half-done translation, which
+// is what QA found in ms ("Maaf mendengarnya." followed by the Arabic source).
+// Arabic-script locales (ar, fa, ur) are excluded, their own text is the script.
+const ARABIC_RUN = /(?:[\u0600-\u06ff]+[\s،.؟!]*){3,}/;
+const ARABIC_SCRIPT_LOCALES = new Set(['ar', 'fa', 'ur']);
+for (const file of overlays) {
+  const locale = file.replace('.json', '');
+  if (locale === 'en' || ARABIC_SCRIPT_LOCALES.has(locale)) continue;
+  const map = JSON.parse(fs.readFileSync(`public/data/app-i18n/realLifeSimulationsData/${file}`, 'utf8'));
+  for (const [source, value] of Object.entries(map)) {
+    assert(!ARABIC_RUN.test(value), `${file} leaves Arabic source inside "${String(value).slice(0, 60)}" for "${source.slice(0, 40)}"`);
+  }
+}
+// Self-check: the guard must reject the mixed line QA found.
+{
+  assert(ARABIC_RUN.test('Maaf mendengarnya. هل لديك حساسية من أي دواء، أو بتاخد أي أدوية تانية حالياً؟'), 'guard must see the Arabic run in the mixed ms line');
+  assert(!ARABIC_RUN.test('Maaf mendengarnya. Adakah anda alah kepada apa-apa ubat?'), 'guard must accept a fully translated line');
+}
+
 // German still covers the three rewritten supermarket replies.
 const de = JSON.parse(fs.readFileSync('public/data/app-i18n/realLifeSimulationsData/de.json', 'utf8'));
 for (const text of ['اللبن فين؟', 'السعر ده على المحل كله؟', 'عايز فلوس ورق؟']) {
   assert(typeof de[text] === 'string' && de[text].length > 5, 'de missing ' + text);
 }
 
-console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note in text or feedback, no copied feedback, every scene title in all 29 overlays, no title that ends like a sentence or reads as an instruction: PASS');
+console.log('Real-Life overlays: every English value equals its source, no Arabic key carries two meanings, no generic reply note in text or feedback, no copied feedback, every scene title in all 29 overlays, no title that ends like a sentence or reads as an instruction, no Arabic source inside a translation: PASS');
