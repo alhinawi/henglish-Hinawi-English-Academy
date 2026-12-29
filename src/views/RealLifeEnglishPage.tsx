@@ -329,7 +329,7 @@ export const RealLifeEnglishPage: React.FC<RealLifeEnglishPageProps> = ({ onNavi
             </div>
 
             <div className={topicPhoto ? 'px-4 pb-2 pt-3' : 'absolute bottom-4 right-6 left-6'}>
-              <span className="text-xs text-[#ffd166] font-bold">{t('rle.scene')} {currentTurnIdx + 1} {t('rle.of')} {scenario.turns.length}</span>
+              <h2 className="text-xs text-[#ffd166] font-bold">{t('rle.scene')} {currentTurnIdx + 1} {t('rle.of')} {scenario.turns.length}</h2>
             </div>
           </div>
 
