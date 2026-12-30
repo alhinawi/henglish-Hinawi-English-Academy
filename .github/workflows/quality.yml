@@ -54,6 +54,9 @@ jobs:
       - name: Locale digits are Latin
         run: node scripts/check-latin-digits.cjs
 
+      - name: Term fidelity (unit nouns, wrong-sense terms, English unit keys)
+        run: node scripts/check-term-fidelity.mjs --check
+
       - name: Offline safety and skills regression checks
         run: pnpm test:regressions
 
