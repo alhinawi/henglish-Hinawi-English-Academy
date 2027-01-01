@@ -11,7 +11,7 @@
  * language before anything is reported — a language with no sourced term is not a
  * defect.
  *
- * A gate that checks nothing must not report success: this script prints how many
+ * This is a gate: a hit fails the build, and a gate that checks nothing must not report success: this script prints how many
  * locales and headings it read, and exits non-zero when that is zero. `--self-test`
  * feeds the detector a known-bad value and fails if it stays quiet.
  *
@@ -122,3 +122,6 @@ if (localesScanned === 0 || headingsChecked === 0 || titles.size === 0) {
   console.error(`gate checked nothing: ${localesScanned} locale(s), ${headingsChecked} heading(s), ${titles.size} title(s) parsed. Run it inside the repo; an empty run is a failure, not a pass.`);
   process.exit(1);
 }
+// A hit is now a failure: main is at zero, so any new mixed heading is a
+// regression rather than known debt.
+if (hits.length) process.exit(1);
