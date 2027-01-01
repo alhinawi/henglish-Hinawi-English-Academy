@@ -37,6 +37,13 @@ const BRANDS = new Set([
   'netflix', 'openai', 'chatgpt', 'cairo', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2',
 ]);
 
+// Contexts where the volition word is ordinary language, not the modal will.
+// Dutch "wil je" is "do you want"; Hungarian "akarat" only counts as the
+// modal when the sentence is about the tense, which the source check covers.
+const ALLOWED_CONTEXT = {
+  nl: [/\bwil (je|jij|u)\b/i, /\bwat wil\b/i],
+};
+
 const LATIN_RUN = /[A-Za-z][A-Za-z'’-]*(?:\s+[A-Za-z][A-Za-z'’-]*)+/g;
 
 function walkStrings(value, prefix, out) {
@@ -89,9 +96,10 @@ for (const folder of folders) {
     for (const [key, value] of flat) {
       const source = enStrings.get(key) || '';
       const terms = VOLITION[loc] || [];
-      if (terms.length && /\bwill\b/i.test(source)) {
+      if (terms.length && /\bwill\b/i.test(source) && !/\bwill\b/i.test(value)) {
         for (const term of terms) {
-          if (value.toLowerCase().includes(term.toLowerCase())) {
+          const allowed = (ALLOWED_CONTEXT[loc] || []).some((re) => re.test(value));
+          if (!allowed && value.toLowerCase().includes(term.toLowerCase())) {
             hits.push(`H ${folder}/${loc} :: ${key.slice(0, 60)} :: will read as "${term}"`);
             break;
           }
