@@ -45,9 +45,9 @@ jobs:
       - name: i18n gates (locale key parity + no new hardcoded Arabic UI strings)
         run: python3 scripts/check_i18n.py
 
-      # Report-only until main is at zero, then it becomes a gate. The self-test runs
+      # A gate since main reached zero. The self-test runs
       # first: a clean number from a scanner that reads nothing is worse than no gate.
-      - name: Heading Latin labels (report-only)
+      - name: Heading Latin labels
         run: |
           node scripts/check-heading-latin.cjs --self-test
           node scripts/check-heading-latin.cjs
