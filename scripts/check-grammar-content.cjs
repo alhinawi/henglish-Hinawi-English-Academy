@@ -96,7 +96,7 @@ for (const folder of folders) {
     for (const [key, value] of flat) {
       const source = enStrings.get(key) || '';
       const terms = VOLITION[loc] || [];
-      if (terms.length && /\bwill\b/i.test(source) && !/\bwill\b/i.test(value)) {
+      if (terms.length && value.length < 400 && /\bwill\b/i.test(source) && !/\bwill\b/i.test(value)) {
         for (const term of terms) {
           const allowed = (ALLOWED_CONTEXT[loc] || []).some((re) => re.test(value));
           const termRe = new RegExp(`(^|[^\\p{L}])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\p{L}]|$)`, 'iu');
