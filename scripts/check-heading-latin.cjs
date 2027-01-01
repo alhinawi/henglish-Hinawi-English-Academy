@@ -16,6 +16,14 @@
  * feeds the detector a known-bad value and fails if it stays quiet.
  *
  * Run from anywhere: paths resolve from this file, not from the working directory.
+ *
+ * Known coverage gap, measured 1 Jan 2027: strings under public/data/app-i18n/**
+ * that are not rule titles parsed from src/data/allGrammarRules.ts are not scanned.
+ * That measurement found 84 Latin-label matches across 13 locales, every one of them
+ * `canonical-english` in the glossary (the language itself uses the English term),
+ * so 0 defects. Widening the scan to them would add thousands of rows and 84 declared
+ * exceptions to catch nothing, which teaches people to ignore the gate. If a heading
+ * starts living outside allGrammarRules.ts, extend this file instead of widening it.
  */
 const fs = require('node:fs');
 const path = require('node:path');
