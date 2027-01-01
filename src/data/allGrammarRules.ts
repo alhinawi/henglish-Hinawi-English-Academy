@@ -1495,7 +1495,7 @@ export const ALL_GRAMMAR_RULES: GrammarRuleItem[] = [
         question: 'There ______ a small cinema in our street, but it closed years ago.',
         options: ['would be', 'used to be', 'was used to be', 'use to be'],
         correct: 1,
-        explanation: 'الجملة عن حالة (وجود سينما) انتهت، وأفعال الحالة تأخذ used to وليس would.'
+        explanation: 'جملة الحالة (زي: كان فيه سينما هنا) بتاخد used to مش would.'
       },
       {
         question: 'Every Friday, we ______ visit our relatives and have lunch together.',
@@ -1531,7 +1531,7 @@ export const ALL_GRAMMAR_RULES: GrammarRuleItem[] = [
       'صفة من مقطع واحد: + er / the + est (tall / taller / the tallest).',
       'صفة طويلة (مقطعين فأكثر): more / the most (more beautiful / the most beautiful).',
       'صفة منتهية بـ y: تتحول لـ ier / iest (happy / happier / the happiest).',
-      'الشواذ المحفوظة: good/better/best, bad/worse/worst, far/further/furthest.'
+      'الصيغ الشاذة المحفوظة: good/better/best, bad/worse/worst, far/further/furthest.'
     ],
     egyptianTips: [
       'قاعدة سريعة: الصفة القصيرة تاخد er، والطويلة تاخد more. لو شكيت، more غالباً صح.',
@@ -1541,7 +1541,7 @@ export const ALL_GRAMMAR_RULES: GrammarRuleItem[] = [
     commonTraps: [
       'فخ جمع الاثنين: الخطأ more taller، الصح: taller (اختار طريقة واحدة بس).',
       'فخ نسيان the مع التفضيل: الخطأ Cairo is biggest city، الصح: Cairo is the biggest city.',
-      'فخ الشواذ: الخطأ gooder / baddest، الصح: better / worst.'
+      'فخ الصيغ الشاذة: الخطأ gooder / baddest، الصح: better / worst.'
     ],
     examples: [
       {
@@ -1586,7 +1586,7 @@ export const ALL_GRAMMAR_RULES: GrammarRuleItem[] = [
         question: 'My new phone is ______ than my old one, but the camera is ______.',
         options: ['gooder / worse', 'better / worse', 'better / badder', 'best / worst'],
         correct: 1,
-        explanation: 'الشواذ: good تعطي better و bad تعطي worse في المقارنة.'
+        explanation: 'الصيغ الشاذة: good تعطي better و bad تعطي worse في المقارنة.'
       }
     ]
   },
@@ -2976,7 +2976,7 @@ export const ALL_GRAMMAR_RULES: GrammarRuleItem[] = [
     imageAlt: "An artist painting on a canvas",
     keyUsagePoints: [
       'التكوين: صفة + ly (quick-quickly, careful-carefully)',
-      'الشواذ المهمة: good -> well / fast -> fast / hard -> hard / late -> late',
+      'الصيغ الشاذة المهمة: good -> well / fast -> fast / hard -> hard / late -> late',
       'المكان: بعد الفعل أو بعد المفعول (She sings beautifully / She closed the door quietly)',
       'الصفات المنتهية بـ y تتحول لـ ily (easy-easily) والمنتهية بـ le تتحول لـ ly (gentle-gently)'
     ],
