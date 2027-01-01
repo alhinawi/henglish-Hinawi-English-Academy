@@ -298,7 +298,7 @@
   "badges.description.ielts-10": "IELTS 서버 테스트를 통해 10가지 개별 항목에 대한 숙달도를 확인하세요.",
   "badges.description.ielts-100": "IELTS 서버 테스트를 통해 100개 개별 항목의 숙달 여부를 확인하세요.",
   "badges.description.ielts-50": "IELTS 서버 테스트를 통해 50가지 개별 항목에 대한 숙달도를 확인하세요.",
-  "badges.description.lessons-1": "1개의 다른 레슨에 대해 서버 체크포인트를 통과하세요.",
+  "badges.description.lessons-1": "1개의 레슨에 대해 서버 체크포인트를 통과하세요.",
   "badges.description.lessons-10": "10개의 다양한 레슨에 대한 서버 체크포인트를 통과하세요.",
   "badges.description.lessons-100": "100개의 다양한 레슨에 대한 서버 체크포인트를 통과하세요.",
   "badges.description.lessons-25": "25개의 다양한 레슨에 대한 서버 체크포인트를 통과하세요.",
@@ -804,7 +804,7 @@
   "grammar.item.futureContinuous": "Future Continuous",
   "grammar.item.futurePerfect": "미래완료",
   "grammar.item.futurePerfectContinuous": "Future Perfect Continuous",
-  "grammar.item.futureSimpleWill": "Future Simple (의지)",
+  "grammar.item.futureSimpleWill": "Future Simple (Will)",
   "grammar.item.modals": "Modal Verb",
   "grammar.item.passive": "수동태",
   "grammar.item.pastContinuous": "Past Continuous",
@@ -1083,9 +1083,9 @@
   "ms.cuesAria": "동기화된 장면 라인",
   "ms.ended": "짧은 장면이 끝났습니다. 다시 시작을 눌러 검토하세요.",
   "ms.headerBadge": "HENGLISH 시네마 및 비디오 스튜디오 • 스마트 시네마 및 비디오 스튜디오",
-  "ms.heroSubA": "영어 동영상 클립을 살펴보세요. 재생 가능 여부와 대본 검토 상태는 클립마다 다릅니다.",
-  "ms.heroSubB": "",
-  "ms.heroSubStrong": "",
+  "ms.heroSubA": "영어 비디오 클립을 살펴보고 ",
+  "ms.heroSubB": "로 연습하세요. 재생 가능 여부와 스크립트 검수는 클립마다 다릅니다.",
+  "ms.heroSubStrong": "검수된 스크립트",
   "ms.heroTitle": "오픈 영어 비디오 및 영화 스튜디오",
   "ms.hideFusha": "푸샤 숨기기",
   "ms.holdHint": "일시적으로 감속하려면 속도 버튼을 길게 누르세요.",
@@ -3756,6 +3756,5 @@
   "tpr.wordReview.check.0": "연습 단어를 내가 쓴 문장에 사용했습니다.",
   "tpr.wordReview.check.1": "단어 형태가 의도한 문장에 맞습니다.",
   "tpr.wordReview.check.2": "내 문장이 의미를 분명히 할 만큼 충분한 맥락을 줍니다.",
-  "tpr.wordReview.clear": "단어 문장 점검만 지우기",
-  "at.askPost": "또는 여기에 대화를 입력하세요..."
+  "tpr.wordReview.clear": "단어 문장 점검만 지우기"
 }
