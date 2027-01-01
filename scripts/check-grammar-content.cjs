@@ -41,7 +41,7 @@ const BRANDS = new Set([
 // Dutch "wil je" is "do you want"; Hungarian "akarat" only counts as the
 // modal when the sentence is about the tense, which the source check covers.
 const ALLOWED_CONTEXT = {
-  nl: [/\bwil (je|jij|u)\b/i, /\bwat wil\b/i],
+  nl: [/\bwil (je|jij|u)\b/i, /\bwat wil\b/i, /\bGod het wil\b/i, /\bwil (thee|koffie)\b/i],
 };
 
 const LATIN_RUN = /[A-Za-z][A-Za-z'’-]*(?:\s+[A-Za-z][A-Za-z'’-]*)+/g;
@@ -99,7 +99,8 @@ for (const folder of folders) {
       if (terms.length && /\bwill\b/i.test(source) && !/\bwill\b/i.test(value)) {
         for (const term of terms) {
           const allowed = (ALLOWED_CONTEXT[loc] || []).some((re) => re.test(value));
-          if (!allowed && value.toLowerCase().includes(term.toLowerCase())) {
+          const termRe = new RegExp(`(^|[^\\p{L}])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\p{L}]|$)`, 'iu');
+          if (!allowed && termRe.test(value)) {
             hits.push(`H ${folder}/${loc} :: ${key.slice(0, 60)} :: will read as "${term}"`);
             break;
           }
