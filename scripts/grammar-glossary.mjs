@@ -44,6 +44,13 @@ function visit(n){
 }
 visit(sf);
 const previous=fs.existsSync('scripts/i18n/grammar-overrides.json')?JSON.parse(fs.readFileSync('scripts/i18n/grammar-overrides.json','utf8')):{};
+// Hand-maintained headings that must win over the generator. The generator builds
+// a heading by substituting the glossary term into an English template, so a
+// compound title can keep an English term inside a Czech or Romanian sentence.
+// This file is an input, not a record: whatever it names is written last, so a
+// later run cannot quietly put the English term back.
+const manualPath='scripts/i18n/grammar-heading-overrides.json';
+const manual=fs.existsSync(manualPath)?JSON.parse(fs.readFileSync(manualPath,'utf8')):{};
 const en=JSON.parse(fs.readFileSync('src/i18n/locales/en.json','utf8'));
 let changes=0,protectedTitles=0,protectedUi=0;const overrides={};
 function write(path,dict){fs.writeFileSync(path,JSON.stringify(dict,null,path.startsWith('public/data/')?0:2)+(path.startsWith('public/data/')?'':'\n'));}
@@ -59,6 +66,12 @@ for(const lang of glossary.languages){
   if(k==='grammar.item.relativeClauses')continue;
   if(k.startsWith('grammar.item.')||k.startsWith('header.quickLesson.')||aliases.some(a=>a.a.toLowerCase()===v.toLowerCase())){const term=heading(v,lang);if(term){uiOverride[k]=term;protectedUi++;}}
  }
+ // Manual headings are applied before the comparison, so the run stays
+ // idempotent: a second run finds nothing to change instead of counting the
+ // generated value it would have written and then overwriting it again.
+ const m=manual[lang]||{};
+ for(const [k,v] of Object.entries(m.app||{})){app[k]=v;appOverride[k]=v;}
+ for(const [k,v] of Object.entries(m.ui||{})){ui[k]=v;uiOverride[k]=v;}
  for(const [dict,expected] of [[app,check?(previous[lang]?.app??{}):appOverride],[ui,check?(previous[lang]?.ui??{}):uiOverride]])for(const [k,v] of Object.entries(expected))if(dict[k]!==v){changes++;dict[k]=v;}
  overrides[lang]={app:appOverride,ui:uiOverride};
  if(!check){write(appPath,app);write(uiPath,ui);}
