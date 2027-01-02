@@ -60,6 +60,7 @@ const COGNATE = new Set([
   'it|pg.quizUnit',     // quiz = Italian
   'nl|pg.quizUnit',     // quiz = Dutch
   'tr|pg.quizUnit',     // quiz = Turkish
+  'sv|pg.quizUnit',     // quiz = Swedish (SAOL headword)
 ]);
 const ALLOW = new Set([]);
 
