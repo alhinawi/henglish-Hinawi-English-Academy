@@ -45,7 +45,7 @@ NEUTRAL_KEYS = {'at.defaultVoice', 'dash.heroXp', 'as.seconds'}
 # vocabulary, not untranslated copy. Declared here so the exception is explicit and
 # reviewable instead of hiding as a per-locale line in the baseline file.
 COGNATE = {
-    'sport', 'model', 'media', 'video', 'slang', 'bronze', 'leaderboard',
+    'sport', 'model', 'media', 'video', 'slang', 'bronze',
     'hindi', 'quiz', 'avatar',
 }
 # Keys scripts/grammar-glossary.mjs writes into the locale files. Read from its own
