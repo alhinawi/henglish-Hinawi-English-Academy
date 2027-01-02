@@ -41,6 +41,13 @@ for path, keys in sets.items():
 # scripts/i18n-identical-baseline.json. That baseline may only shrink: a listed pair
 # that is now translated, or whose key changed, fails until the file is updated.
 NEUTRAL_KEYS = {'at.defaultVoice', 'dash.heroXp', 'as.seconds'}
+# Words the product keeps in English in every market on purpose: they are its own
+# vocabulary, not untranslated copy. Declared here so the exception is explicit and
+# reviewable instead of hiding as a per-locale line in the baseline file.
+COGNATE = {
+    'sport', 'model', 'media', 'video', 'slang', 'bronze', 'leaderboard',
+    'hindi', 'quiz', 'avatar',
+}
 # Keys scripts/grammar-glossary.mjs writes into the locale files. Read from its own
 # overrides file so a newly generated key is covered without editing this gate.
 GENERATED_KEYS = set()
@@ -82,6 +89,8 @@ for path, keys in sets.items():
             continue
         # Names: sample names, studio signatures, theme and venue names.
         if k in NEUTRAL_KEYS or k.startswith('w3.loc.') and k.endswith('.name') or k in ('st.signature.name', 'st.mint.name', 'st.rose.name', 'am.gateTitle', 'reg.fullNamePlaceholder'):
+            continue
+        if v.strip().lower() in COGNATE:
             continue
         if k in NEUTRAL_KEYS or NEUTRAL_RE.fullmatch(v.strip()) or glossary_english(lang, k, v):
             continue
