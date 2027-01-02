@@ -243,7 +243,7 @@ export const GrammarAcademyPage: React.FC<GrammarAcademyPageProps> = ({ onNaviga
                           </span>
                         </div>
 
-                        <h3 className="text-xl sm:text-2xl font-black text-white hover:text-[#41e7ff] transition-colors">
+                        <h3 className="text-xl sm:text-2xl font-black text-white hover:text-[#41e7ff] transition-colors first-letter:uppercase">
                           <a
                             href={`#grammar/${rule.id}`}
                             onClick={e => {
